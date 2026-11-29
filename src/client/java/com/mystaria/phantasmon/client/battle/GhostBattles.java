@@ -224,6 +224,7 @@ public final class GhostBattles {
 
 	/** Called by {@code PokemonBattleSpectatorMixin} for every spectator update of every battle on this client. */
 	public static void onSpectatorUpdate(PokemonBattle battle, NetworkPacket<?> packet) {
+		com.mystaria.phantasmon.client.replay.ReplayRecorder.onSpectatorUpdate(battle, packet);
 		Consumer<NetworkPacket<?>> route = SPECTATOR_ROUTES.get(battle.getBattleId());
 		if (route != null) {
 			route.accept(packet);

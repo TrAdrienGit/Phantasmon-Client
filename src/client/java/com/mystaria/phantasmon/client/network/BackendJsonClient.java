@@ -50,6 +50,15 @@ public final class BackendJsonClient {
 		return send(authorize(builder, bearerToken), responseType);
 	}
 
+	/** {@code POST} of a large JSON body (a battle replay, up to a few MiB), with a longer timeout than JSON calls. */
+	public <T> CompletableFuture<T> postLarge(URI uri, Object requestBody, String bearerToken, Class<T> responseType) {
+		HttpRequest.Builder builder = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(60))
+				.header("Accept", "application/json")
+				.header("Content-Type", "application/json")
+				.POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(requestBody)));
+		return send(authorize(builder, bearerToken), responseType);
+	}
+
 	/** {@code POST} with no request body (e.g. {@code /pokemon/{uuid}/clone}). */
 	public <T> CompletableFuture<T> postNoBody(URI uri, String bearerToken, Class<T> responseType) {
 		HttpRequest.Builder builder = baseBuilder(uri).POST(HttpRequest.BodyPublishers.noBody());

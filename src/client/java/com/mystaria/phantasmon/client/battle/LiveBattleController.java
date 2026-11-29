@@ -5,6 +5,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -896,11 +897,20 @@ public final class LiveBattleController implements LiveBattleListener {
 		holdHostUntil = BattleCinematic.introEndsAt();
 		// Admin solo battle: the guest is a mirror played by Cobblemon's AI here, nothing is relayed to anyone.
 		java.util.function.Consumer<NetworkPacket<?>> guestSink = solo ? packet -> { } : this::relayToGuest;
+		// Two players (no solo mirror, no NPC): the battle is recorded for both (replays).
+		com.mystaria.phantasmon.client.replay.ReplayRecorder.Setup replay = solo ? null
+				: new com.mystaria.phantasmon.client.replay.ReplayRecorder.Setup(currentBattle, self, selfName, opponentUuid,
+						opponentName, data.get("format") instanceof Map<?, ?> format ? stringKeys(format) : null,
+						Objects.toString(data.get("ambiance"), ""), Objects.toString(data.get("field"), ""),
+						Objects.toString(data.get("intro"), ""));
 		GhostBattles.startHostedBattle(self, selfName, ownTeam, opponentUuid, opponentName, opponentTeam,
 				battleRules(data.get("format")), adjustLevel(data.get("format")), doubles(data.get("format")),
 				pickedTeamSize(data.get("format")), randomFormat(data.get("format")), this::deliverToHostUi, guestSink, solo ? soloAi : null, new GhostBattles.HostCallbacks() {
 					@Override
 					public void started(UUID id) {
+						if (replay != null) {
+							com.mystaria.phantasmon.client.replay.ReplayRecorder.begin(replay, id);
+						}
 						Minecraft.getInstance().execute(() -> {
 							if (currentBattle.equals(battleUuid)) {
 								cobblemonBattleId = id;
@@ -931,6 +941,7 @@ public final class LiveBattleController implements LiveBattleListener {
 
 					@Override
 					public void effect(ActionEffectEvent event) {
+						com.mystaria.phantasmon.client.replay.ReplayRecorder.onExtra(ActionEffectEvent.PACKET_ID, event.toBytes());
 						if (!solo) {
 							relayEffectToGuest(currentBattle, event);
 						}
@@ -945,6 +956,7 @@ public final class LiveBattleController implements LiveBattleListener {
 						// Here after the packets held during the intro: a Terastallization from the start (2026-11-24)
 						// came before the battle's start, which then wiped its Tera glow.
 						Runnable visual = () -> BattleVisuals.transform(change);
+						com.mystaria.phantasmon.client.replay.ReplayRecorder.onExtra(FormeChangeVisual.PACKET_ID, change.toBytes());
 						if (System.currentTimeMillis() < holdHostUntil || !hostHeld.isEmpty()) {
 							hostHeld.add(visual);
 						} else {
@@ -1107,6 +1119,13 @@ public final class LiveBattleController implements LiveBattleListener {
 		}
 		String reason = string(data.get("reason"));
 		UUID winner = uuid(data.get("winner_uuid"));
+		if (host) {
+			// The backend has closed the battle: its replay can be sent (recorded only between two players).
+			Map<String, Object> replay = com.mystaria.phantasmon.client.replay.ReplayRecorder.finish(battleUuid);
+			if (replay != null) {
+				com.mystaria.phantasmon.client.replay.ReplayClient.submit(replay);
+			}
+		}
 		endLocally();
 		// Victory / defeat jingle from the music resource pack, if it has one (else the music just fades out).
 		if (winner != null && !"PARTNER_DISCONNECTED".equals(reason)) {
@@ -1300,6 +1319,14 @@ public final class LiveBattleController implements LiveBattleListener {
 				player.displayClientMessage(message, false);
 			}
 		});
+	}
+
+	/** A JSON object of the backend with its keys as strings (the format, for the replay's header). */
+	private static Map<String, Object> stringKeys(Map<?, ?> map) {
+		Map<String, Object> copy = new java.util.LinkedHashMap<>();
+		// The WebSocket's JSON reads every number as a double: whole ones back to whole (12, not 12.0).
+		map.forEach((key, value) -> copy.put(String.valueOf(key), value instanceof Double d && d == Math.rint(d) ? (Object) d.longValue() : value));
+		return copy;
 	}
 
 	private static String string(Object value) {

@@ -49,12 +49,15 @@ public class PhantasmonClient implements ClientModInitializer {
 			com.mystaria.phantasmon.client.admin.AdminSession.refresh(adminClient, authSession);
 			// Reserved intros and ambiances won (TODO-37), shown by Showtime only to their owners.
 			com.mystaria.phantasmon.client.pokemon.RewardContent.refresh();
+			// Battle replays recorded while the backend was out of reach.
+			com.mystaria.phantasmon.client.replay.ReplayClient.sendPending();
 		});
 		com.mystaria.phantasmon.client.admin.AdminSession.bind(adminClient, authSession);
 		ghostSession.setLiveTradeListener(liveTrade);
 		ghostSession.setLiveBattleListener(liveBattle);
 		ghostSession.setHubListener(hub);
 		com.mystaria.phantasmon.client.api.PhantasmonApi.init(hub, ghostSession, httpClient, authSession);
+		com.mystaria.phantasmon.client.replay.ReplayClient.init(httpClient, authSession);
 		com.mystaria.phantasmon.client.api.PhantasmonApi.bindLiveBattle(liveBattle);
 		com.mystaria.phantasmon.client.voice.HubVoice.bind(ghostSession);
 

@@ -426,6 +426,14 @@ public final class GhostSession {
 			// An admin gave or took back a reward (TODO-37): won intros and ambiances show at once in the menus.
 			case "RewardsChanged" -> Minecraft.getInstance().execute(com.mystaria.phantasmon.client.pokemon.RewardContent::refresh);
 			case "AdminChanged" -> com.mystaria.phantasmon.client.admin.AdminSession.refreshNow();
+			// Someone shared a battle replay with this player: it waits in their "shared with me" list.
+			case "ReplayShared" -> Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.getChat().addMessage(
+					net.minecraft.network.chat.Component.translatable("phantasmon.replay.shared_received",
+							String.valueOf(data.get("from_name")), String.valueOf(data.get("player_a_name")),
+							String.valueOf(data.get("player_b_name"))).withStyle(net.minecraft.ChatFormatting.AQUA)));
+			case "ReplaysChanged" -> {
+				// The replay menu reads its lists when it opens; nothing to do until then.
+			}
 			case "TradeProposed" -> Minecraft.getInstance().execute(() -> tradeListener.onTradeProposed(data));
 			case "TradeAccepted" -> Minecraft.getInstance().execute(() -> tradeListener.onTradeAccepted(data));
 			case "TradeCancelled" -> Minecraft.getInstance().execute(() -> tradeListener.onTradeCancelled(data));

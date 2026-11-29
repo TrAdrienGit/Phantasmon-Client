@@ -686,5 +686,6 @@
   "cobblemon.ability.firemane": "Fire Mane",
   "cobblemon.ability.firemane.desc": "Augmente la puissance des capacités de type Feu.",
   "cobblemon.ability.spicyspray": "Spicy Spray",
-  "cobblemon.ability.spicyspray.desc": "Brûle l'attaquant quand le Pokémon est touché par une capacité."
+  "cobblemon.ability.spicyspray.desc": "Brûle l'attaquant quand le Pokémon est touché par une capacité.",
+  "phantasmon.replay.shared_received": "%s t'a partagé le replay %s contre %s : il t'attend dans « Partagés avec moi »."
 }
