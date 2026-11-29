@@ -324,9 +324,43 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 		field = which == Modal.RENAME && entry.title != null ? entry.title : "";
 	}
 
+	/** Downloads the recording (or reads it from the cache), then plays it on the spot, the menu closed. */
 	private void launch(ReplayEntry entry) {
-		// The player comes with the next step (R3): the button is here, the playback not yet.
-		say(Component.translatable("phantasmon.replay.player_soon").getString(), CYAN);
+		if (busy) {
+			return;
+		}
+		String refusal = com.mystaria.phantasmon.client.replay.ReplayPlayer.refusal();
+		if (refusal != null) {
+			say(Component.translatable(refusal).getString(), ERROR_TEXT);
+			return;
+		}
+		say(Component.translatable("phantasmon.replay.player.loading").getString(), CYAN);
+		busy = true;
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.load(entry.replayUuid)
+				.whenComplete((contents, failure) -> Minecraft.getInstance().execute(() -> {
+					busy = false;
+					if (failure != null) {
+						if (ReplayClient.errorCode(failure) != null) {
+							sayError(failure);
+						} else {
+							say(Component.translatable("phantasmon.replay.error.unreadable").getString(), ERROR_TEXT);
+						}
+						return;
+					}
+					String now = com.mystaria.phantasmon.client.replay.ReplayPlayer.refusal();
+					if (now != null) {
+						say(Component.translatable(now).getString(), ERROR_TEXT);
+						return;
+					}
+					if (Minecraft.getInstance().screen == this) {
+						onClose();
+					}
+					if (!com.mystaria.phantasmon.client.replay.ReplayPlayer.start(contents)
+							&& Minecraft.getInstance().player != null) {
+						Minecraft.getInstance().player.displayClientMessage(Component.translatable("phantasmon.replay.error.unreadable")
+								.withStyle(net.minecraft.ChatFormatting.RED), false);
+					}
+				}));
 	}
 
 	/** Names to offer when sharing: the players of this server and the Global Hub, matching what is typed. */

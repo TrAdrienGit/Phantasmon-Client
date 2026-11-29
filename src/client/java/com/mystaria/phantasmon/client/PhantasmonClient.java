@@ -94,6 +94,7 @@ public class PhantasmonClient implements ClientModInitializer {
 			com.mystaria.phantasmon.client.battle.TrainerProfiles.tick();
 			liveTrade.tick();
 			liveBattle.tick();
+			com.mystaria.phantasmon.client.replay.ReplayPlayer.tick();
 			hub.tick();
 			com.mystaria.phantasmon.client.hub.HubPlacement.tick();
 			com.mystaria.phantasmon.client.voice.HubVoice.tick();
@@ -108,6 +109,8 @@ public class PhantasmonClient implements ClientModInitializer {
 				com.mystaria.phantasmon.client.hub.HubDebugBorders.render(context, hub::anchorsHere));
 		WorldRenderEvents.AFTER_TRANSLUCENT.register(com.mystaria.phantasmon.client.hub.HubPlacement::render);
 		HudRenderCallback.EVENT.register((graphics, tickCounter) -> ghostPartyHud.render(graphics));
+		HudRenderCallback.EVENT.register((graphics, tickCounter) -> com.mystaria.phantasmon.client.replay.ReplayPlayer.renderHud(graphics));
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.bindBusy(liveBattle::busy);
 
 		com.mystaria.phantasmon.client.battle.ShowtimeBridge.register(liveBattle);
 		com.mystaria.phantasmon.client.battle.GhostVirtualItems.register();

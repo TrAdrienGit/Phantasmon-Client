@@ -712,7 +712,6 @@
   "phantasmon.replay.result.draw": "Pas de vainqueur",
   "phantasmon.replay.result.interrupted": "Combat interrompu",
   "phantasmon.replay.launch": "Lancer le replay",
-  "phantasmon.replay.player_soon": "Le lecteur de replays arrive à la prochaine étape.",
   "phantasmon.replay.share": "Partager",
   "phantasmon.replay.rename": "Renommer",
   "phantasmon.replay.favourite": "Favori",
@@ -746,5 +745,12 @@
   "phantasmon.replay.error.duplicate": "Ce combat est déjà enregistré.",
   "phantasmon.replay.error.too_large": "Replay trop lourd.",
   "phantasmon.replay.error.battle_not_found": "Combat introuvable.",
-  "phantasmon.replay.error.battle_not_over": "Le combat n'est pas terminé."
+  "phantasmon.replay.error.battle_not_over": "Le combat n'est pas terminé.",
+  "phantasmon.replay.player.loading": "Chargement du replay…",
+  "phantasmon.replay.player.started": "Replay : %s contre %s. Le bouton Retour de l'écran de combat l'arrête.",
+  "phantasmon.replay.player.stopped": "Replay arrêté.",
+  "phantasmon.replay.player.turn": "Tour %s / %s",
+  "phantasmon.replay.error.busy": "Impossible pendant un combat, un lobby ou en spectateur.",
+  "phantasmon.replay.error.no_world": "Il faut être dans un monde pour lancer un replay.",
+  "phantasmon.replay.error.unreadable": "Ce replay ne peut pas être lu."
 }

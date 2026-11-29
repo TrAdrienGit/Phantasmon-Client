@@ -184,8 +184,12 @@ retrouvent leur état normal après le combat.
 joueurs en reçoivent une copie. Le menu Replays a deux onglets : « Mes replays » (les 20 plus récents, plus les
 favoris ★, jamais remplacés, 50 au plus) et « Partagés avec moi » (une pastille compte les nouveaux). Cliquez un replay
 pour voir le décor, les deux équipes, la durée et le vainqueur ; les boutons permettent de le partager à un joueur par
-son pseudo (20 partages par 24 heures), de le renommer, de le mettre en favori ou de le supprimer. Le lecteur
-(« Lancer le replay ») arrive à l'étape suivante.
+son pseudo (20 partages par 24 heures), de le renommer, de le mettre en favori ou de le supprimer.
+
+« Lancer le replay » rejoue le combat sur place : deux dresseurs apparaissent devant vous avec les skins des deux
+joueurs, et le combat se déroule comme pour un spectateur (caméra, attaques, musique, ambiance). Le temps de réflexion
+est raccourci. Une barre en bas de l'écran montre le tour en cours ; le bouton Retour de l'écran de combat arrête le
+replay. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
 
 ## 7. Le Global Hub (Phantasmon Network)
 

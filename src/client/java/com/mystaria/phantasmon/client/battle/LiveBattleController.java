@@ -335,9 +335,15 @@ public final class LiveBattleController implements LiveBattleListener {
 		}
 	}
 
+	/** Whether a Ghost battle, its lobby or a spectated battle is going on: no replay then. */
+	public boolean busy() {
+		return battleUuid != null || lobby != null || spectatingUuid != null;
+	}
+
 	/** The ambiance imposed on the Ghost battle being played or watched (from the lobby), or null: each player's own. */
 	public String battleAmbiance() {
-		String ambiance = battleUuid != null ? battleAmbiance : spectatingUuid != null ? spectatingAmbiance : null;
+		String ambiance = battleUuid != null ? battleAmbiance : spectatingUuid != null ? spectatingAmbiance
+				: com.mystaria.phantasmon.client.replay.ReplayPlayer.ambiance();
 		return ambiance == null || ambiance.isEmpty() ? null : ambiance;
 	}
 
@@ -617,6 +623,7 @@ public final class LiveBattleController implements LiveBattleListener {
 
 	/** Spectator: the backend accepted; the host's catch-up and stream follow. */
 	private void onSpectateStarted(Map<String, Object> data) {
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(false);
 		spectatingUuid = uuid(data.get("battle_uuid"));
 		spectatingHost = uuid(data.get("host_uuid"));
 		spectatingAmbiance = string(data.get("ambiance"));
@@ -724,6 +731,8 @@ public final class LiveBattleController implements LiveBattleListener {
 			return;
 		}
 		if (lobby == null || !lobby.lobbyUuid().equals(lobbyUuid)) {
+			// An invitation accepted: a replay playing stops (specifications/replays-cahier-des-charges.md §6).
+			com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(true);
 			lobby = new BattleLobbyState(lobbyUuid);
 			pendingInviteUuid = null;
 			lobbyScreenRequested = true;
@@ -823,6 +832,7 @@ public final class LiveBattleController implements LiveBattleListener {
 	}
 
 	private void onSessionStarted(Map<String, Object> data) {
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(false);
 		battleUuid = uuid(data.get("battle_uuid"));
 		battleAmbiance = data.get("ambiance") == null ? null : data.get("ambiance").toString();
 		host = "HOST".equals(data.get("role"));
