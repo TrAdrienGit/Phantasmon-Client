@@ -180,6 +180,13 @@ dresseurs ; le bouton Retour arrête. Les joueurs voient « X regarde le combat 
 Abandonner donne la victoire à l'adversaire ; une déconnexion annule le combat sans vainqueur. Les Pokémon
 retrouvent leur état normal après le combat.
 
+**Revoir ses combats (touche K)** : chaque combat Ghost entre deux joueurs est enregistré à la fin du combat, et les deux
+joueurs en reçoivent une copie. Le menu Replays a deux onglets : « Mes replays » (les 20 plus récents, plus les
+favoris ★, jamais remplacés, 50 au plus) et « Partagés avec moi » (une pastille compte les nouveaux). Cliquez un replay
+pour voir le décor, les deux équipes, la durée et le vainqueur ; les boutons permettent de le partager à un joueur par
+son pseudo (20 partages par 24 heures), de le renommer, de le mettre en favori ou de le supprimer. Le lecteur
+(« Lancer le replay ») arrive à l'étape suivante.
+
 ## 7. Le Global Hub (Phantasmon Network)
 
 Le Global Hub réunit des joueurs Phantasmon de **serveurs Minecraft différents**, sans rien installer sur les

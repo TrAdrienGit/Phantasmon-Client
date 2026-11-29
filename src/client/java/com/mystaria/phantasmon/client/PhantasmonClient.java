@@ -100,7 +100,7 @@ public class PhantasmonClient implements ClientModInitializer {
 			com.mystaria.phantasmon.client.battle.BattleFieldScenes.tick();
 			ghostPartyHud.tick();
 			com.mystaria.phantasmon.client.compat.BattleExtrasCompat.tick();
-			PhantasmonKeybinds.tick(pcOpener, this::openHubManager);
+			PhantasmonKeybinds.tick(pcOpener, this::openHubManager, this::openReplays);
 		});
 
 		WorldRenderEvents.AFTER_ENTITIES.register(hub::renderWorld);
@@ -163,5 +163,19 @@ public class PhantasmonClient implements ClientModInitializer {
 		// H again while placing an anchor: placing stops, the manager opens.
 		com.mystaria.phantasmon.client.hub.HubPlacement.cancel();
 		mc.setScreen(new com.mystaria.phantasmon.client.gui.menu.PhantasmonMenuScreen(null, com.mystaria.phantasmon.client.gui.menu.PhantasmonMenuScreen.Category.HUBS));
+	}
+
+	/** Key K: the replay menu (2026-11-29); not logged in: a message, the lists live on the backend. */
+	private void openReplays() {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.player == null || mc.screen != null) {
+			return;
+		}
+		if (!authSession.isAuthenticated()) {
+			mc.player.displayClientMessage(net.minecraft.network.chat.Component.translatable("phantasmon.replay.not_connected")
+					.withStyle(net.minecraft.ChatFormatting.GRAY), true);
+			return;
+		}
+		mc.setScreen(new com.mystaria.phantasmon.client.gui.PhantasmonReplayScreen());
 	}
 }

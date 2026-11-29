@@ -30,6 +30,8 @@ public final class PhantasmonKeybinds {
 			net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("leagueway") ? GLFW.GLFW_KEY_U : GLFW.GLFW_KEY_P, CATEGORY);
 	/** The Phantasmon menu (renamed 2026-11-18): H, on the Hubs; without a connection, on the Settings. Rebindable, one key. */
 	private static final KeyMapping OPEN_HUB_MANAGER = new KeyMapping("key.phantasmon.hub_manager", GLFW.GLFW_KEY_H, CATEGORY);
+	/** The replay menu (2026-11-29, specifications/replays-cahier-des-charges.md): K. */
+	private static final KeyMapping OPEN_REPLAYS = new KeyMapping("key.phantasmon.replays", GLFW.GLFW_KEY_K, CATEGORY);
 
 	private PhantasmonKeybinds() {
 	}
@@ -44,18 +46,32 @@ public final class PhantasmonKeybinds {
 		return OPEN_PC.matches(keyCode, scanCode);
 	}
 
+	/** Whether a key pressed in a screen is the replay menu's: pressed again, it closes the menu. */
+	public static boolean isReplayKey(int keyCode, int scanCode) {
+		return OPEN_REPLAYS.matches(keyCode, scanCode);
+	}
+
+	/** The replay menu's key as the player bound it, for the menu's hint. */
+	public static String replayKeyName() {
+		return OPEN_REPLAYS.getTranslatedKeyMessage().getString();
+	}
+
 	public static void register() {
 		KeyBindingHelper.registerKeyBinding(OPEN_PC);
 		KeyBindingHelper.registerKeyBinding(OPEN_HUB_MANAGER);
+		KeyBindingHelper.registerKeyBinding(OPEN_REPLAYS);
 	}
 
 	/** Called every client tick (see {@link PhantasmonClient}) — {@code consumeClick()} is the standard vanilla pattern for a keybind's action firing once per press, queued click included, regardless of how long the key is held. */
-	public static void tick(PcOpener pcOpener, Runnable openHubManager) {
+	public static void tick(PcOpener pcOpener, Runnable openHubManager, Runnable openReplays) {
 		while (OPEN_PC.consumeClick()) {
 			pcOpener.openPc();
 		}
 		while (OPEN_HUB_MANAGER.consumeClick()) {
 			openHubManager.run();
+		}
+		while (OPEN_REPLAYS.consumeClick()) {
+			openReplays.run();
 		}
 	}
 }
