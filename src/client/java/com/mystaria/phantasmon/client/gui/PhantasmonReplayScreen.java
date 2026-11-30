@@ -355,7 +355,7 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 					if (Minecraft.getInstance().screen == this) {
 						onClose();
 					}
-					if (!com.mystaria.phantasmon.client.replay.ReplayPlayer.start(contents)
+					if (!com.mystaria.phantasmon.client.replay.ReplayPlayer.start(contents, entry.winnerUuid)
 							&& Minecraft.getInstance().player != null) {
 						Minecraft.getInstance().player.displayClientMessage(Component.translatable("phantasmon.replay.error.unreadable")
 								.withStyle(net.minecraft.ChatFormatting.RED), false);
@@ -810,7 +810,9 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 		ZonedDateTime when = playedAt(entry);
 		String info = (when == null ? "" : when.format(DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm", locale()))) + "   ·   "
 				+ Component.translatable("phantasmon.replay.turns_long", entry.turns, duration(entry.durationMs)).getString()
-				+ "   ·   " + formatLabel(entry.format);
+				+ "   ·   " + formatLabel(entry.format)
+				// Its real size, to set the caps from real battles (spec §3).
+				+ (entry.sizeBytes > 0 ? "   ·   " + String.format(Locale.ROOT, "%.0f Ko", entry.sizeBytes / 1024f) : "");
 		drawText(g, fitText(info, IN_W, 2f, false, 0f), IN_X, INFO_Y, 2f, WHITE, false, 0f);
 		String result;
 		int resultColor;
@@ -828,7 +830,15 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 		if (entry.sharedByName != null) {
 			result += "   ·   " + Component.translatable("phantasmon.replay.from", entry.sharedByName).getString();
 		}
-		drawText(g, fitText(result, IN_W, 1.5f, false, 0f), IN_X, INFO_Y + 26, 1.5f, resultColor, false, 0f);
+		float resultRoom = IN_W;
+		if (ReplayClient.otherVersion(entry.versions)) {
+			// Recorded with another Cobblemon or Showtime: it plays all the same, but may look different.
+			String warning = Component.translatable("phantasmon.replay.other_version").getString();
+			float warningWidth = textWidth(warning, 1.5f, false, 0f);
+			drawText(g, warning, IN_X + IN_W - warningWidth, INFO_Y + 26, 1.5f, ERROR_TEXT, false, 0f);
+			resultRoom = IN_W - warningWidth - 20;
+		}
+		drawText(g, fitText(result, resultRoom, 1.5f, false, 0f), IN_X, INFO_Y + 26, 1.5f, resultColor, false, 0f);
 
 		renderTeam(g, entry, "a", entry.playerAUuid, entry.playerAName, TEAM_A_Y);
 		renderTeam(g, entry, "b", entry.playerBUuid, entry.playerBName, TEAM_B_Y);

@@ -746,6 +746,7 @@
   "phantasmon.replay.error.too_large": "Replay too large.",
   "phantasmon.replay.error.battle_not_found": "Battle not found.",
   "phantasmon.replay.error.battle_not_over": "The battle is not over.",
+  "phantasmon.replay.other_version": "Other version: it may look different",
   "phantasmon.replay.player.loading": "Loading the replay…",
   "phantasmon.replay.player.turn": "Turn %s / %s",
   "phantasmon.replay.player.hint.previous": "Previous action (held: previous turn)",
@@ -754,7 +755,7 @@
   "phantasmon.replay.player.hint.speed_1": "Normal speed",
   "phantasmon.replay.player.hint.speed_2": "Speed ×2",
   "phantasmon.replay.player.hint.speed_5": "Speed ×5",
-  "phantasmon.replay.player.hint.quit": "Quit the replay",
+  "phantasmon.replay.player.hint.quit": "Quit the replay (Esc)",
   "phantasmon.replay.error.busy": "Not during a battle, a lobby or while spectating.",
   "phantasmon.replay.error.no_world": "You must be in a world to play a replay.",
   "phantasmon.replay.error.unreadable": "This replay cannot be played."

@@ -183,16 +183,20 @@ retrouvent leur état normal après le combat.
 **Revoir ses combats (touche K)** : chaque combat Ghost entre deux joueurs est enregistré à la fin du combat, et les deux
 joueurs en reçoivent une copie. Le menu Replays a deux onglets : « Mes replays » (les 20 plus récents, plus les
 favoris ★, jamais remplacés, 50 au plus) et « Partagés avec moi » (une pastille compte les nouveaux). Cliquez un replay
-pour voir le décor, les deux équipes, la durée et le vainqueur ; les boutons permettent de le partager à un joueur par
+pour voir le décor, les deux équipes, la durée, la taille et le vainqueur (« Autre version » s'il a été enregistré avec
+une autre version de Cobblemon ou de Showtime : il se lance quand même, l'affichage peut différer) ; les boutons permettent de le partager à un joueur par
 son pseudo (20 partages par 24 heures), de le renommer, de le mettre en favori ou de le supprimer.
 
 « Lancer le replay » rejoue le combat sur place : le terrain autour de vous devient plat le temps du replay (pour vous
 seul, tout revient à la fin), deux dresseurs apparaissent devant vous avec les skins des deux joueurs, et le combat se déroule comme pour un spectateur (caméra, attaques, musique, ambiance). Le temps de réflexion
 est raccourci. Une barre en bas de l'écran montre le tour en cours et porte les contrôles : le bouton « pour l'action
 précédente, » pour la suivante (maintenus : le tour), pause, vitesses ×1, ×2 et ×5, ✕ pour quitter ; un clic sur la barre saute
-au tour visé. Au clavier : Espace met en pause, ← → changent d'action, Maj + ← → de tour, ↑ ↓ la vitesse. Le bouton
+au tour visé. La barre se range après 3 secondes sans bouger la souris et revient au moindre mouvement (elle reste en
+pause et à la fin). Au clavier : Espace met en pause, ← → changent d'action, Maj + ← → de tour, ↑ ↓ la vitesse, Échap
+quitte. Le bouton
 Retour de l'écran de combat arrête aussi le replay. La fin du combat ne ferme pas le replay : il reste sur le dernier
-moment, d'où l'on peut revenir en arrière, et ▶ le relance depuis le début. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
+moment, avec la musique de victoire (de défaite pour le joueur qui l'a perdu), d'où l'on peut revenir en arrière, et ▶
+le relance depuis le début. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
 
 ## 7. Le Global Hub (Phantasmon Network)
 

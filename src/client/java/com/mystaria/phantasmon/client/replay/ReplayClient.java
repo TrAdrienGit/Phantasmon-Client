@@ -60,6 +60,30 @@ public final class ReplayClient {
 		return FabricLoader.getInstance().getGameDir().resolve("phantasmon").resolve("replays").resolve(name);
 	}
 
+	/**
+	 * Whether a replay was recorded with another Cobblemon or Showtime than this client's (major.minor: every build
+	 * raises the patch number): it plays all the same, but may look different (spec §5).
+	 */
+	public static boolean otherVersion(Map<String, Object> recorded) {
+		if (recorded == null) {
+			return false;
+		}
+		Map<String, Object> now = ReplayRecorder.versions();
+		for (String mod : List.of("cobblemon", "cobblemon_battle_showtime")) {
+			Object then = recorded.get(mod);
+			Object mine = now.get(mod);
+			if (then != null && mine != null && !majorMinor(then.toString()).equals(majorMinor(mine.toString()))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static String majorMinor(String version) {
+		String[] parts = version.split("[.+-]");
+		return parts.length >= 2 ? parts[0] + "." + parts[1] : version;
+	}
+
 	// ---- Sending ----
 
 	/** Keeps a recorded battle ({@link ReplayRecorder#finish}) and sends it, with whatever else waits. */

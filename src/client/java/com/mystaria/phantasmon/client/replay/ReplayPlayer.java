@@ -96,7 +96,8 @@ public final class ReplayPlayer {
 	/** Each side's team as recorded (species, form, "shiny", level): Battle Extras' two columns. */
 	private final List<String[]> teamA;
 	private final List<String[]> teamB;
-	/** Player B's uuid (the header's), to know which side of the battle is theirs. */
+	/** The players' uuids (the header's): which side of the battle is whose, who lost. */
+	private final String uuidA;
 	private final String uuidB;
 	/**
 	 * Battle Extras' left column holds side 2 (the local player's name is on it: they watch their own battle), so the
@@ -125,6 +126,10 @@ public final class ReplayPlayer {
 	private Button pressed;
 	/** The flat ground the replay stands on (put back when it ends). */
 	private ReplayGround ground;
+	/** Who won (the backend's entry), null for a draw or an interrupted battle: the music of the end. */
+	private UUID winner;
+	/** The victory (or defeat) music played at the end; going back plays the battle music again. */
+	private boolean outcomePlayed;
 	private long pressedAt;
 
 	private ReplayPlayer(ClientLevel level, JsonObject header, List<Step> steps) {
@@ -134,6 +139,7 @@ public final class ReplayPlayer {
 		this.nameB = name(header, "player_b");
 		this.teamA = team(header, "a");
 		this.teamB = team(header, "b");
+		this.uuidA = header.has("player_a") && header.get("player_a").isJsonObject() ? text(header.getAsJsonObject("player_a"), "uuid") : "";
 		this.uuidB = header.has("player_b") && header.get("player_b").isJsonObject() ? text(header.getAsJsonObject("player_b"), "uuid") : "";
 		this.steps = steps;
 		int maxTurn = 0;
@@ -197,6 +203,11 @@ public final class ReplayPlayer {
 
 	/** Client thread: plays {@code contents} now (any replay playing is stopped first). False if it cannot be played. */
 	public static boolean start(ReplayFile.Contents contents) {
+		return start(contents, null);
+	}
+
+	/** The same, knowing who won ({@code winner}, null for none): the end plays the victory or the defeat music. */
+	public static boolean start(ReplayFile.Contents contents, UUID winner) {
 		stop();
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null || Minecraft.getInstance().player == null) {
@@ -209,6 +220,7 @@ public final class ReplayPlayer {
 				return false;
 			}
 			ReplayPlayer player = new ReplayPlayer(level, header, steps);
+			player.winner = winner;
 			active = player;
 			player.begin(header);
 			return true;
@@ -402,6 +414,14 @@ public final class ReplayPlayer {
 			// The end does not close the replay (2026-11-30): it waits there, to be watched again or quit.
 			ended = true;
 			clock = Math.min(clock, length);
+			if (!outcomePlayed && winner != null) {
+				// Showtime's victory music, as at the end of the battle; the defeat's for the player who lost it.
+				outcomePlayed = true;
+				UUID me = Minecraft.getInstance().player.getUUID();
+				boolean lost = !winner.equals(me) && (me.toString().equals(uuidB) || me.toString().equals(uuidA));
+				com.mystaria.showtime.audio.BattleMusic.play(lost ? com.mystaria.showtime.audio.BattleMusic.Track.DEFEAT
+						: com.mystaria.showtime.audio.BattleMusic.Track.VICTORY);
+			}
 		}
 	}
 
@@ -569,6 +589,13 @@ public final class ReplayPlayer {
 		next = target;
 		clock = steps.get(target).at();
 		ended = false;
+		if (outcomePlayed) {
+			outcomePlayed = false;
+			com.mystaria.showtime.audio.BattleMusic.play(com.mystaria.showtime.audio.BattleMusic.Track.BATTLE);
+		}
+		// Battle Extras' turn counter: back to 1 with the reloaded battle, else (2026-11-30).
+		int shownTurn = Math.max(1, turn);
+		mc.execute(() -> com.mystaria.phantasmon.client.compat.BattleExtrasCompat.replayTurn(shownTurn));
 	}
 
 	/** The mark (an action or a turn) playing now: the last one reached. */
@@ -830,6 +857,15 @@ public final class ReplayPlayer {
 		}
 	}
 
+	/** The bar hides after this long without the mouse moving or a key pressed. */
+	private static final long BAR_IDLE_MS = 3000;
+	private static double lastMouseX = -1;
+	private static double lastMouseY = -1;
+	private static long lastActivity = System.currentTimeMillis();
+	private static long lastFrame;
+	/** 0: the bar shown, 1: hidden below the screen. Render thread only. */
+	private static float hidden;
+
 	/**
 	 * In the PC screen's look (2026-11-30): a header plate with the spaced uppercase title and the turn, a panel with
 	 * the progress and the keys, thin edges, centred labels, the red close key.
@@ -838,8 +874,28 @@ public final class ReplayPlayer {
 		ReplayPlayer player = active;
 		Layout layout = Layout.of(guiWidth, guiHeight);
 		Button hovered = layout.at(mx, my);
+		// Out of the way after a few seconds without the mouse moving, back at the least movement (spec §6): it slides
+		// down and out, and stays while paused, at the end, or under the mouse.
+		Minecraft mc = Minecraft.getInstance();
+		long nowMs = System.currentTimeMillis();
+		double rawX = mc.mouseHandler.xpos();
+		double rawY = mc.mouseHandler.ypos();
+		if (rawX != lastMouseX || rawY != lastMouseY) {
+			lastMouseX = rawX;
+			lastMouseY = rawY;
+			lastActivity = nowMs;
+		}
+		boolean keep = player.paused || player.ended || hovered != null || player.pressed != null || nowMs - lastActivity < BAR_IDLE_MS;
+		float fade = Math.min(1f, (nowMs - lastFrame) / 250f);
+		lastFrame = nowMs;
+		hidden = keep ? Math.max(0f, hidden - fade) : Math.min(1f, hidden + fade);
+		if (hidden >= 1f) {
+			return;
+		}
 		MenuUi.Palette c = MenuUi.p();
 		FinePaint.begin(g);
+		float eased = hidden * hidden * (3f - 2f * hidden);
+		g.pose().translate(0, Math.round(eased * (layout.height() + 60)), 0);
 		int x = layout.x();
 		int y = layout.y();
 		int w = layout.width();
@@ -1003,7 +1059,7 @@ public final class ReplayPlayer {
 			return false;
 		}
 		Layout layout = Layout.of(screen.width, screen.height);
-		Button hit = layout.at(mx, my);
+		Button hit = hidden > 0.5f ? null : layout.at(mx, my);
 		if (hit == null) {
 			return false;
 		}
@@ -1048,8 +1104,10 @@ public final class ReplayPlayer {
 			return false;
 		}
 		boolean shift = (modifiers & org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT) != 0;
+		lastActivity = System.currentTimeMillis();
 		switch (key) {
 			case org.lwjgl.glfw.GLFW.GLFW_KEY_SPACE -> player.togglePause();
+			case org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE -> stop();
 			case org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT -> player.previous(shift);
 			case org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT -> player.nextMark(shift);
 			case org.lwjgl.glfw.GLFW.GLFW_KEY_UP -> player.speed = SPEEDS[Math.min(SPEEDS.length - 1, speedIndex(player.speed) + 1)];

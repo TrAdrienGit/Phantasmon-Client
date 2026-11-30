@@ -184,6 +184,21 @@ public final class BattleExtrasCompat {
 		guest.forEach(species -> OPPONENT_FAINTED.add(speciesKey(species)));
 	}
 
+	/**
+	 * A replay set back to another turn: Battle Extras' turn counter shows it. Reloading the battle put the counter back
+	 * to 1, and the turns caught up to without their animations don't move it (2026-11-30).
+	 */
+	public static void replayTurn(int turn) {
+		if (!PRESENT) {
+			return;
+		}
+		try {
+			Class.forName("name.modid.client.TurnCounterRenderer").getMethod("setTurn", int.class).invoke(null, turn);
+		} catch (ReflectiveOperationException | RuntimeException ex) {
+			LOG.debug("Battle Extras' turn counter can't be set", ex);
+		}
+	}
+
 	/** A Pokémon to draw a portrait from: species, form, "shiny" and level (each but the species optional). */
 	private static com.cobblemon.mod.common.pokemon.Pokemon model(String[] member) {
 		com.cobblemon.mod.common.pokemon.Species species = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(
