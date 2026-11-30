@@ -128,7 +128,10 @@ public final class BattleVisuals {
 		try {
 			if (packet instanceof BattleInitializePacket init) {
 				boolean inProgress = joining;
-				clear();
+				// A replay going back or ahead: the same battle set back, its camera keeps filming from where it is.
+				boolean keepCamera = reloading && BattleCameraDirector.stage() == STAGE;
+				reloading = false;
+				clear(keepCamera);
 				com.mystaria.phantasmon.client.compat.BattleExtrasCompat.phantasmonBattleStarted();
 				UUID player = Minecraft.getInstance().player == null ? null : Minecraft.getInstance().player.getUUID();
 				viewpoint = null;
@@ -143,7 +146,9 @@ public final class BattleVisuals {
 				}
 				// Right after the launch intro, the send-outs are staged for the camera: the opponent's first, then ours.
 				boolean staged = !inProgress && stageSendOuts();
-				BattleCameraDirector.start(STAGE);
+				if (!keepCamera) {
+					BattleCameraDirector.start(STAGE);
+				}
 				UUID self = viewpoint;
 				for (var side : new BattleInitializePacket.BattleSideDTO[] { init.getSide1(), init.getSide2() }) {
 					for (var actor : side.getActors()) {
@@ -165,6 +170,11 @@ public final class BattleVisuals {
 						}
 					}
 				}
+			} else if (quiet && packet instanceof BattleSwitchPokemonPacket switchPacket) {
+				remove(switchPacket.getPnx());
+				sendOut(switchPacket.getPnx(), switchPacket.getNewPokemon(), true);
+			} else if (quiet && packet instanceof BattleFaintPacket faint) {
+				remove(faint.getPnx());
 			} else if (packet instanceof BattleSwitchPokemonPacket switchPacket) {
 				boolean recalled = recall(switchPacket.getPnx());
 				String pnx = switchPacket.getPnx();
@@ -290,10 +300,17 @@ public final class BattleVisuals {
 
 	/** World left / connection lost: drop everything at once, no animation. */
 	public static void clear() {
+		reloading = false;
+		clear(false);
+	}
+
+	private static void clear(boolean keepCamera) {
 		generation++;
 		viewpoint = null;
 		joining = false;
-		BattleCameraDirector.stop();
+		if (!keepCamera) {
+			BattleCameraDirector.stop();
+		}
 		BattleShowtime.clear();
 		ClientLevel level = Minecraft.getInstance().level;
 		Set<PokemonEntity> all = new HashSet<>(entities.values());
@@ -314,6 +331,36 @@ public final class BattleVisuals {
 
 	public static void joinInProgress() {
 		joining = true;
+	}
+
+	/**
+	 * The next battle start sets the same battle back to another moment (a replay going back or ahead, 2026-11-30):
+	 * like {@link #joinInProgress()}, and Showtime's camera goes on from where it is instead of starting over from
+	 * the player's eyes.
+	 */
+	private static boolean reloading;
+
+	public static void reloadInPlace() {
+		joining = true;
+		reloading = true;
+	}
+
+	/**
+	 * A replay catching up to a moment (going back, or a step ahead): switches and faints happen at once, with no throw,
+	 * recall nor camera move. Client thread.
+	 */
+	private static boolean quiet;
+
+	public static void setQuiet(boolean on) {
+		quiet = on;
+	}
+
+	private static void remove(String pnx) {
+		PokemonEntity entity = entities.remove(pnx);
+		ClientLevel level = Minecraft.getInstance().level;
+		if (entity != null && level != null) {
+			level.removeEntity(entity.getId(), Entity.RemovalReason.DISCARDED);
+		}
 	}
 
 	private static void sendOut(String pnx, BattleInitializePacket.ActiveBattlePokemonDTO dto, boolean instant) {
@@ -379,6 +426,9 @@ public final class BattleVisuals {
 		entity.setYRot(yaw);
 		entity.setYBodyRot(yaw);
 		entity.setYHeadRot(yaw);
+		// Its previous position too: else, until its first tick, it is drawn (and filmed) from the world's origin, and
+		// Showtime's camera flew there and back when a replay set the battle back (2026-11-30).
+		entity.setOldPosAndRot();
 		entity.getEntityData().set(PokemonEntity.getSPAWN_DIRECTION(), yaw);
 
 		if (instant) {
@@ -462,8 +512,9 @@ public final class BattleVisuals {
 		return true;
 	}
 
-	/** Runs {@code task} on the client thread after {@code seconds}, unless the scene was cleared meanwhile. */
+	/** Runs {@code task} on the client thread after {@code seconds} (shorter in a faster replay), unless the scene was cleared meanwhile. */
 	private static void later(float seconds, Runnable task) {
+		seconds /= com.mystaria.phantasmon.client.replay.ReplayPlayer.speed();
 		int scheduledFor = generation;
 		TIMER.schedule(() -> Minecraft.getInstance().execute(() -> {
 			if (scheduledFor == generation) {

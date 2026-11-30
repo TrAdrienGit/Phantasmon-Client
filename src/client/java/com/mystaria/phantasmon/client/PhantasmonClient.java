@@ -111,6 +111,20 @@ public class PhantasmonClient implements ClientModInitializer {
 		HudRenderCallback.EVENT.register((graphics, tickCounter) -> ghostPartyHud.render(graphics));
 		HudRenderCallback.EVENT.register((graphics, tickCounter) -> com.mystaria.phantasmon.client.replay.ReplayPlayer.renderHud(graphics));
 		com.mystaria.phantasmon.client.replay.ReplayPlayer.bindBusy(liveBattle::busy);
+		// The replay's bar takes its clicks and keys over Cobblemon's battle screen (where a replay is watched).
+		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+			if (!(screen instanceof com.cobblemon.mod.common.client.gui.battle.BattleGUI)) {
+				return;
+			}
+			net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterRender(screen).register((s, graphics, mx, my, tickDelta) ->
+					com.mystaria.phantasmon.client.replay.ReplayPlayer.renderOverScreen(s, graphics, mx, my));
+			net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(screen).register((s, mx, my, button) ->
+					!com.mystaria.phantasmon.client.replay.ReplayPlayer.mouseClicked(s, mx, my, button));
+			net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseRelease(screen).register((s, mx, my, button) ->
+					!com.mystaria.phantasmon.client.replay.ReplayPlayer.mouseReleased(mx, my, button));
+			net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents.allowKeyPress(screen).register((s, key, scancode, modifiers) ->
+					!com.mystaria.phantasmon.client.replay.ReplayPlayer.keyPressed(key, modifiers));
+		});
 
 		com.mystaria.phantasmon.client.battle.ShowtimeBridge.register(liveBattle);
 		com.mystaria.phantasmon.client.battle.GhostVirtualItems.register();

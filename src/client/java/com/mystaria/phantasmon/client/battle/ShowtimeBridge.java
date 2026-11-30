@@ -19,21 +19,27 @@ public final class ShowtimeBridge {
 	private ShowtimeBridge() {
 	}
 
-	private static final BattlePanelStyle COBBLEMON = style(MenuUi.Palette.COBBLEMON, 0xFF5A5A5A);
-	private static final BattlePanelStyle V1 = style(MenuUi.Palette.V1, 0xFF24395F);
+	private static final BattlePanelStyle COBBLEMON = style(MenuUi.Palette.COBBLEMON);
+	private static final BattlePanelStyle V1 = style(MenuUi.Palette.V1);
 
 	private static BattlePanelStyle panelStyle() {
 		return MenuUi.p() == MenuUi.Palette.COBBLEMON ? COBBLEMON : V1;
 	}
 
-	/** The menu's colours on Showtime's panel: its card, keys, accent, good and danger colours. */
-	private static BattlePanelStyle style(MenuUi.Palette c, int hover) {
-		return new BattlePanelStyle(0xE0000000 | (c.dark() & 0xFFFFFF), c.edge(), c.raised(), c.panel(), hover, c.raised(),
-				c.black(), c.accent(), c.good(), c.light(), c.danger(), c.white());
+	/**
+	 * The menu's colours on Showtime's panel, as its own windows and buttons use them (2026-11-30: the panel's colours
+	 * were not the menu's): the window's dark background, keys from edge to raised (light to edge hovered), the
+	 * accent for the states (lighter when on), the danger red.
+	 */
+	private static BattlePanelStyle style(MenuUi.Palette c) {
+		return new BattlePanelStyle(c.dark(), c.edge(), c.edge(), c.raised(), c.light(), c.edge(), c.black(), c.accent(),
+				c.accentHot(), c.light(), c.danger(), c.white());
 	}
 
 	public static void register(LiveBattleController controller) {
 		ShowtimeHooks.setPlayerResolver(HubAvatars::playerOrAvatar);
+		// A replay at ×2 / ×5: Showtime's effects keep up.
+		ShowtimeHooks.setEffectSpeed(com.mystaria.phantasmon.client.replay.ReplayPlayer::speed);
 		ShowtimeHooks.setGlowKeeper(BattleFieldScenes::owns);
 		// Showtime's menu (key N) and settings open the Phantasmon menu on its Music page.
 		ShowtimeHooks.setMusicScreen(com.mystaria.phantasmon.client.gui.menu.PhantasmonMenuScreen::music);

@@ -156,10 +156,80 @@ public final class BattleExtrasCompat {
 		ownModels = java.util.List.of();
 	}
 
+	/**
+	 * A replay's two teams (2026-11-30): the host's in the left column, the guest's in the right one under the actor
+	 * {@code guest} (its stand-in id), each slot species, form, shininess and level as recorded.
+	 */
+	public static void replayTeams(java.util.UUID guest, java.util.List<String[]> hostTeam, java.util.List<String[]> guestTeam) {
+		opponentTeam(guest, guestTeam);
+		ownTeam = java.util.List.of();
+		java.util.List<com.cobblemon.mod.common.pokemon.Pokemon> models = new java.util.ArrayList<>();
+		for (String[] member : hostTeam) {
+			com.cobblemon.mod.common.pokemon.Pokemon pokemon = model(member);
+			if (pokemon != null) {
+				models.add(pokemon);
+			}
+		}
+		ownModels = models;
+	}
+
+	/**
+	 * A replay set back to another moment: the Pokémon K.O. by then on each side (species), since Cobblemon's battle,
+	 * rebuilt from a checkpoint, no longer shows those that fell before it.
+	 */
+	public static void replayFainted(java.util.Collection<String> host, java.util.Collection<String> guest) {
+		OWN_FAINTED.clear();
+		OPPONENT_FAINTED.clear();
+		host.forEach(species -> OWN_FAINTED.add(speciesKey(species)));
+		guest.forEach(species -> OPPONENT_FAINTED.add(speciesKey(species)));
+	}
+
+	/** A Pokémon to draw a portrait from: species, form, "shiny" and level (each but the species optional). */
+	private static com.cobblemon.mod.common.pokemon.Pokemon model(String[] member) {
+		com.cobblemon.mod.common.pokemon.Species species = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(
+				speciesKey(member[0]));
+		if (species == null) {
+			return null;
+		}
+		com.cobblemon.mod.common.pokemon.Pokemon pokemon = new com.cobblemon.mod.common.pokemon.Pokemon();
+		pokemon.setSpecies(species);
+		look(pokemon, com.mystaria.phantasmon.client.gui.PokemonGuiRendering.resolveForm(species,
+				member.length < 2 || member[1].isEmpty() ? null : member[1]), member.length > 2 && "shiny".equals(member[2]));
+		if (member.length > 3) {
+			try {
+				pokemon.setLevel(Integer.parseInt(member[3]));
+			} catch (RuntimeException ex) {
+				// level unknown: Cobblemon's default
+			}
+		}
+		return pokemon;
+	}
+
+	/**
+	 * A portrait's form and shininess. The form's aspects pick its model (Rotom's appliances, Arceus' plates...): setting
+	 * the form alone drew the base model (a Wash Rotom drawn plain, 2026-11-30). Forced aspects replace the computed ones,
+	 * so "shiny" is one of them (as for the Ghosts).
+	 */
+	private static void look(com.cobblemon.mod.common.pokemon.Pokemon pokemon, com.cobblemon.mod.common.pokemon.FormData form, boolean shiny) {
+		pokemon.setShiny(shiny);
+		java.util.Set<String> forced = new java.util.HashSet<>();
+		if (form != null) {
+			pokemon.setForm(form);
+			forced.addAll(form.getAspects());
+		}
+		if (shiny) {
+			forced.add("shiny");
+		}
+		pokemon.setForcedAspects(forced);
+	}
+
 	/** What Battle Extras takes for the local party (its {@code LocalBattlePartyTracker}), or null: its own reading. */
 	public static java.util.List<com.cobblemon.mod.common.pokemon.Pokemon> ownParty() {
-		if (!phantasmonBattle || ownTeam.isEmpty()) {
+		if (!phantasmonBattle || ownTeam.isEmpty() && ownModels.isEmpty()) {
 			return null;
+		}
+		if (ownTeam.isEmpty()) {
+			return ownModels; // a replay's host team
 		}
 		if (ownModels.isEmpty()) {
 			java.util.List<com.cobblemon.mod.common.pokemon.Pokemon> models = new java.util.ArrayList<>();
@@ -301,11 +371,8 @@ public final class BattleExtrasCompat {
 				}
 				com.cobblemon.mod.common.pokemon.Pokemon pokemon = new com.cobblemon.mod.common.pokemon.Pokemon();
 				pokemon.setSpecies(species);
-				com.cobblemon.mod.common.pokemon.FormData form = com.mystaria.phantasmon.client.gui.PokemonGuiRendering.resolveForm(species, member[1].isEmpty() ? null : member[1]);
-				if (form != null) {
-					pokemon.setForm(form);
-				}
-				pokemon.setShiny("shiny".equals(member.length > 2 ? member[2] : ""));
+				look(pokemon, com.mystaria.phantasmon.client.gui.PokemonGuiRendering.resolveForm(species, member[1].isEmpty() ? null : member[1]),
+						"shiny".equals(member.length > 2 ? member[2] : ""));
 				models.add(pokemon);
 			}
 			opponentModels = models;

@@ -157,13 +157,14 @@ public final class ActionEffectPlayer {
 		return CompletableFuture.completedFuture(null);
 	}
 
-	/** Completes on the client thread after {@code seconds}. */
+	/** Completes on the client thread after {@code seconds}, shortened when a replay plays faster. */
 	private static CompletableFuture<Void> delay(float seconds) {
 		if (!(seconds > 0)) {
 			return done();
 		}
 		CompletableFuture<Void> future = new CompletableFuture<>();
-		TIMER.schedule(() -> Minecraft.getInstance().execute(() -> future.complete(null)), (long) (seconds * 1000), TimeUnit.MILLISECONDS);
+		long millis = (long) (seconds * 1000 / com.mystaria.phantasmon.client.replay.ReplayPlayer.speed());
+		TIMER.schedule(() -> Minecraft.getInstance().execute(() -> future.complete(null)), millis, TimeUnit.MILLISECONDS);
 		return future;
 	}
 

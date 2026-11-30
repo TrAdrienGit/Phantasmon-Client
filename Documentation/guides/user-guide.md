@@ -186,10 +186,13 @@ favoris ★, jamais remplacés, 50 au plus) et « Partagés avec moi » (une pas
 pour voir le décor, les deux équipes, la durée et le vainqueur ; les boutons permettent de le partager à un joueur par
 son pseudo (20 partages par 24 heures), de le renommer, de le mettre en favori ou de le supprimer.
 
-« Lancer le replay » rejoue le combat sur place : deux dresseurs apparaissent devant vous avec les skins des deux
-joueurs, et le combat se déroule comme pour un spectateur (caméra, attaques, musique, ambiance). Le temps de réflexion
-est raccourci. Une barre en bas de l'écran montre le tour en cours ; le bouton Retour de l'écran de combat arrête le
-replay. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
+« Lancer le replay » rejoue le combat sur place : le terrain autour de vous devient plat le temps du replay (pour vous
+seul, tout revient à la fin), deux dresseurs apparaissent devant vous avec les skins des deux joueurs, et le combat se déroule comme pour un spectateur (caméra, attaques, musique, ambiance). Le temps de réflexion
+est raccourci. Une barre en bas de l'écran montre le tour en cours et porte les contrôles : le bouton « pour l'action
+précédente, » pour la suivante (maintenus : le tour), pause, vitesses ×1, ×2 et ×5, ✕ pour quitter ; un clic sur la barre saute
+au tour visé. Au clavier : Espace met en pause, ← → changent d'action, Maj + ← → de tour, ↑ ↓ la vitesse. Le bouton
+Retour de l'écran de combat arrête aussi le replay. La fin du combat ne ferme pas le replay : il reste sur le dernier
+moment, d'où l'on peut revenir en arrière, et ▶ le relance depuis le début. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
 
 ## 7. Le Global Hub (Phantasmon Network)
 

@@ -623,7 +623,7 @@ public final class LiveBattleController implements LiveBattleListener {
 
 	/** Spectator: the backend accepted; the host's catch-up and stream follow. */
 	private void onSpectateStarted(Map<String, Object> data) {
-		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(false);
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop();
 		spectatingUuid = uuid(data.get("battle_uuid"));
 		spectatingHost = uuid(data.get("host_uuid"));
 		spectatingAmbiance = string(data.get("ambiance"));
@@ -732,7 +732,7 @@ public final class LiveBattleController implements LiveBattleListener {
 		}
 		if (lobby == null || !lobby.lobbyUuid().equals(lobbyUuid)) {
 			// An invitation accepted: a replay playing stops (specifications/replays-cahier-des-charges.md §6).
-			com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(true);
+			com.mystaria.phantasmon.client.replay.ReplayPlayer.stop();
 			lobby = new BattleLobbyState(lobbyUuid);
 			pendingInviteUuid = null;
 			lobbyScreenRequested = true;
@@ -832,7 +832,7 @@ public final class LiveBattleController implements LiveBattleListener {
 	}
 
 	private void onSessionStarted(Map<String, Object> data) {
-		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop(false);
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop();
 		battleUuid = uuid(data.get("battle_uuid"));
 		battleAmbiance = data.get("ambiance") == null ? null : data.get("ambiance").toString();
 		host = "HOST".equals(data.get("role"));
