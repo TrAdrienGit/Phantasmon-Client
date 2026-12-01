@@ -21,7 +21,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Cobblemon Battle Extras' own team column (optional, Adrien 2026-11-08): in a Phantasmon battle every slot shows its
+ * Cobblemon Battle Extras' own team column (optional, 2026-11-08): in a Phantasmon battle every slot shows its
  * Pokémon, not a Poké Ball; a K.O. one's portrait turns red (2026-11-25). Phantasmon's virtual items show in the
  * tooltip. Targets are Battle Extras' runtime (intermediary) names: nothing here is remapped.
  */

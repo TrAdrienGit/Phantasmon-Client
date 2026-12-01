@@ -41,6 +41,7 @@ bin/
 .DS_Store
 Thumbs.db
 Desktop.ini
+*.lnk
 
 # === JVM ===
 hs_err_pid*

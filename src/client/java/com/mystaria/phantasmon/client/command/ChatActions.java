@@ -11,7 +11,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
 /**
- * Clickable chat buttons that run client code directly (Adrien 2026-10-30: as few commands as possible): the button
+ * Clickable chat buttons that run client code directly (2026-10-30: as few commands as possible): the button
  * carries {@code phantasmon-action:<name>} instead of a command, {@code ScreenChatActionMixin} catches the click and
  * runs the action registered under that name — nothing is typed, sent to the server, nor shown in the commands'
  * completion.

@@ -16,7 +16,7 @@ import com.google.gson.JsonParser;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * Phantasmon's look (Adrien 2026-11-08), chosen in its settings: {@link #V1}, the cyan-on-navy first look, or
+ * Phantasmon's look (2026-11-08), chosen in its settings: {@link #V1}, the cyan-on-navy first look, or
  * {@link #COBBLEMON}, Cobblemon's own greys and teal as Showtime's menu uses them, to sit well beside Cobblemon and
  * Cobblemon Battle Extras. Stored in {@code config/phantasmon-ui.json}. Client thread.
  */

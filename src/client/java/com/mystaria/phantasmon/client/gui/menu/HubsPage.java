@@ -115,7 +115,7 @@ final class HubsPage implements MenuPage {
 		}
 	};
 
-	/** Players: Phantasmon's classic hubs only, never an add-on's (Adrien 2026-11-10). */
+	/** Players: Phantasmon's classic hubs only, never an add-on's (2026-11-10). */
 	private List<HubManagerTab> tabs() {
 		List<HubManagerTab> tabs = new ArrayList<>();
 		tabs.add(coreTab);

@@ -63,7 +63,7 @@ backend (chapitre 15).
   `drawProfilePokemon`, et ne change jamais l'échelle interne (4.5).
 - **Cause** : on agrandissait via le paramètre interne, qui n'est pas linéaire et décale le modèle.
 - **Correction** : reproduire exactement l'enchaînement de Cobblemon, régler la taille par l'échelle extérieure
-  seulement. Pour le cadrage fin, une commande de debug temporaire a permis à Adrien de régler la valeur en jeu, puis
+  seulement. Pour le cadrage fin, une commande de debug temporaire a permis de régler la valeur en jeu, puis
   elle a été retirée et la valeur figée.
 - **Leçon** : quand on reproduit le comportement d'un code existant, copier **tout** l'enchaînement observé, pas
   seulement l'appel principal. Pour un réglage visuel, un outil de réglage en direct vaut mieux que des allers-retours.

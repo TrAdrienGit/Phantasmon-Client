@@ -15,7 +15,7 @@ import com.mystaria.phantasmon.client.hub.HubClient;
 import com.mystaria.phantasmon.client.hub.HubController;
 
 /**
- * The Phantasmon menu (redesign, Adrien 2026-11-10), built like Cobblemon Battle Showtime's: a header, a sidebar of
+ * The Phantasmon menu (redesign, 2026-11-10), built like Cobblemon Battle Showtime's: a header, a sidebar of
  * categories — Hubs (the hub manager), the add-ons' pages ({@code PhantasmonApi.registerMenuPage}: Phantasmon Events'
  * Tournaments), Rewards, Music, Settings — and the selected category's page. Opened by H (Hubs), Mod Menu
  * (Settings) and the battle lobby or Showtime's N key (Music). Colours from the chosen look ({@link MenuUi#p()}).

@@ -43,7 +43,7 @@ import com.mystaria.showtime.battle.BattleShowtime;
 
 /**
  * Puts each side's active Pokémon in the world in front of its trainer during a Ghost battle, with Cobblemon's
- * own send-out and recall animations (Adrien 2026-10-03): the trainer swings, the ball is thrown
+ * own send-out and recall animations (2026-10-03): the trainer swings, the ball is thrown
  * ({@code POKE_BALL_THROW}), the send-out beam plays, then the cry and the shiny ring; on a switch or a KO the
  * Pokémon is recalled in a beam ({@code POKE_BALL_RECALL}) and the replacement comes out once the recall is
  * over — Cobblemon's own order for a trainer (see {@code SwitchInstruction}/{@code FaintInstruction}).
@@ -406,7 +406,7 @@ public final class BattleVisuals {
 		// guest's send-outs). apply() only sets the visual properties, like the Ghost entities do.
 		Pokemon pokemon = new Pokemon();
 		dto.getProperties().apply(pokemon);
-		// The shiny model is chosen from the Pokémon's shiny flag, not only from the aspect (Adrien: sent-out
+		// The shiny model is chosen from the Pokémon's shiny flag, not only from the aspect (sent-out
 		// shinies were drawn normal).
 		pokemon.setShiny(dto.getAspects().contains("shiny"));
 		pokemon.setForcedAspects(new HashSet<>(dto.getAspects()));

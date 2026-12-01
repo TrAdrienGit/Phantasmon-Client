@@ -24,7 +24,7 @@ import com.mystaria.phantasmon.client.trade.LiveTradeController;
 /**
  * The Phantasmon entries of Cobblemon's player-interaction wheel (R on a player): Ghost Trade and Ghost Battle,
  * each inviting the player the wheel is open on, and Watch Ghost battle (spectating the Ghost battle they play in,
- * Adrien 2026-10-07) — the same invites as the G and B keybinds, which
+ * 2026-10-07) — the same invites as the G and B keybinds, which
  * use the crosshair instead. Cobblemon's own trade/battle entries are untouched: they act on real Cobblemon
  * Pokémon, ours on Ghost Pokémon.
  *
@@ -89,7 +89,7 @@ public final class GhostWheelOptions {
 	}
 
 	/**
-	 * Cobblemon's interaction wheel opened locally with these entries (Phantasmon Events' trainer NPCs, Adrien
+	 * Cobblemon's interaction wheel opened locally with these entries (Phantasmon Events' trainer NPCs,
 	 * 2026-11-02): {@code orientation} one of Cobblemon's ({@code NORTH}, {@code NORTHEAST}…).
 	 */
 	public static void openCustom(Component title, java.util.List<Entry> entries) {

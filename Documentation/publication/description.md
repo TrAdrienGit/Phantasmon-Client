@@ -164,7 +164,7 @@ assets and no music.
 - Mod source and issues: https://github.com/TrAdrienGit/Phantasmon-Client
 - Backend source: https://github.com/TrAdrienGit/Phantasmon-Backend
 - License: Apache 2.0
-- Author: Mystaria. Contact: the issue tracker, https://github.com/TrAdrienGit/Phantasmon-Client/issues
+- Author: MystAria. Contact: the issue tracker, https://github.com/TrAdrienGit/Phantasmon-Client/issues
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 

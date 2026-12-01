@@ -27,7 +27,7 @@ import com.mystaria.phantasmon.client.voice.HubVoice;
 
 /**
  * Hub avatars (other servers' players) get Simple Voice Chat's icon left of their name — speaking, whispering, muted,
- * voice off, no voice ({@link HubVoice#iconOf}, Adrien 2026-11-10) — drawn like the name tag itself: same anchor,
+ * voice off, no voice ({@link HubVoice#iconOf}, 2026-11-10) — drawn like the name tag itself: same anchor,
  * facing the camera, faint through walls.
  */
 @Mixin(EntityRenderer.class)

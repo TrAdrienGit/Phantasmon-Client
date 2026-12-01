@@ -23,10 +23,10 @@ import com.mystaria.phantasmon.client.pokemon.showdown.CobblemonIdentifiers;
  *
  * <p>Sourced from Cobblemon's own {@code #cobblemon:held/is_held_item} item tag — the exact list
  * Cobblemon itself uses to know an item is a real battle-effect held item, as opposed to a
- * utility item/block that merely happens to be a {@code cobblemon:}-namespaced item (Adrien:
- * 2026-09-29 — filtering by namespace alone let non-battle items through). An earlier attempt
+ * utility item/block that merely happens to be a {@code cobblemon:}-namespaced item
+ * (2026-09-29 — filtering by namespace alone let non-battle items through). An earlier attempt
  * filtered on the {@code HeldItemEffectComponent} data component instead, assuming it was set as
- * a default {@link Item} component; that returned zero items (Adrien confirmed: no item was found
+ * a default {@link Item} component; that returned zero items (checked in game: no item was found
  * at all, in either language), meaning it's not populated that way — the item tag is the actual
  * data-driven source of truth here and is much simpler besides.
  */

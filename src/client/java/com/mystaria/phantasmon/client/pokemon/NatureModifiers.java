@@ -54,7 +54,7 @@ public final class NatureModifiers {
 	 * Localized nature name (e.g. "Adamant"/its translation) via Cobblemon's own
 	 * {@code Natures.getNature(id)} — {@link Nature#getDisplayName()} returns the raw
 	 * translation key (e.g. "cobblemon.nature.adamant"), not resolved text, same as
-	 * {@code AbilityTemplate#getDisplayName()} (Adrien: 2026-09-29, both the read-only
+	 * {@code AbilityTemplate#getDisplayName()} (2026-09-29, both the read-only
 	 * detail panel and the edit screen's Nature dropdown were still showing the raw
 	 * capitalized id). Falls back to a capitalized id if the lookup fails.
 	 */

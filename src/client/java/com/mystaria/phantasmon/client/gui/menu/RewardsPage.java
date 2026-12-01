@@ -20,7 +20,7 @@ import com.mystaria.phantasmon.client.network.BackendErrorMessages;
 import com.mystaria.phantasmon.client.pokemon.PokemonLook;
 
 /**
- * Rewards, admins only (TODO-37, Adrien 2026-11-11): looks are won, not picked. An admin loads a player by name, sees
+ * Rewards, admins only (TODO-37, 2026-11-11): looks are won, not picked. An admin loads a player by name, sees
  * what they won, gives a filter, an aura or the right to resize — for all their Pokémon or one species — with a note
  * (the event, the tournament), and takes one back. A look sealed on one Pokémon is set in that Pokémon's editor
  * (admin PC). The player then picks among their rewards in the editor's LOOK window. A reward may also be a reserved

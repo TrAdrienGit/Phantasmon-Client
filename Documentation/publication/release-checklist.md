@@ -17,11 +17,11 @@ and with it the game would crash (`NoSuchMethodError`).
 
 | Point | Decision |
 |---|---|
-| Sounds `pc_login.ogg`, `pc_logout.ogg`, `pressing_a.ogg` | Checked by Adrien: fine to publish. |
+| Sounds `pc_login.ogg`, `pc_logout.ogg`, `pressing_a.ogg` | Checked by the author: fine to publish. |
 | Default backend address | **None** (changed 2026-11-25): the player enters their community's on the Settings page; the mod connects nowhere until then. |
 | Age | No age statement on the page, as Simple Voice Chat (decided 2026-11-25). |
-| Author | Mystaria on both sites; GitHub links stay on the source account (decided 2026-11-25). |
-| Icon | Made by hand by Adrien. |
+| Author | MystAria on both sites; GitHub links stay on the source account (decided 2026-11-25). |
+| Icon | Made by hand by MystAria. |
 | Opening the menu | **H** opens the Phantasmon menu (hubs tab first, then rewards, music, settings). |
 | Version | The current `version` of `gradle.properties` (0.1.66 or later, not 0.1.0: Phantasmon Events requires `>=0.1.66`), **Beta** channel. |
 | Order | Cobblemon Battle Showtime (1.7.30+) first, then Phantasmon, then Phantasmon Events. |

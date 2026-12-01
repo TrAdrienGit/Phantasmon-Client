@@ -46,7 +46,7 @@ import com.mystaria.phantasmon.client.pokemon.showdown.ShowdownPokemon;
 
 /**
  * Full Pokémon editor, rebuilt on 2026-10-02 on the trade/PC design system
- * ({@link PhantasmonCanvasScreen}) — Adrien: "refaire le menu éditer dans la
+ * ({@link PhantasmonCanvasScreen}) — the request: "refaire le menu éditer dans la
  * même idée".
  *
  * <p>Layout (shared 1600×900 px canvas): the same Pokémon card as the PC and

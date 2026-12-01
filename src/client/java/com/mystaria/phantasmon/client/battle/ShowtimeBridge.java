@@ -55,7 +55,7 @@ public final class ShowtimeBridge {
 		com.mystaria.phantasmon.client.pokemon.RewardContent.register();
 		// The battle panel (music, camera, timer) in the look chosen in the Phantasmon menu (2026-11-25).
 		ShowtimeHooks.setPanelStyle(ShowtimeBridge::panelStyle);
-		// Once on, the timer button becomes the countdown (Adrien 2026-10-05).
+		// Once on, the timer button becomes the countdown (2026-10-05).
 		ShowtimeHooks.addButton(new BattleButton(BattleButton.CAMERA_ORDER + 10, BattleVisuals::filmed,
 				() -> {
 					long left = controller.timerSecondsLeft();

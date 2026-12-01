@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Copies what stands in an anchor's zone into a Sponge {@code .schem} v3 of the hub's size (Adrien 2026-11-10: admins
+ * Copies what stands in an anchor's zone into a Sponge {@code .schem} v3 of the hub's size (2026-11-10: admins
  * build a hub in the game instead of in WorldEdit / Litematica). Schematic block {@code (x, y, z)} is read at
  * {@link HubBuildLayout#toWorld} and turned back by the anchor's quarter turns, so the copy is the build as the anchor
  * shows it, whatever way it faces. The bottom layer is the ground under the anchor (the floor layer, D-34), copied too.

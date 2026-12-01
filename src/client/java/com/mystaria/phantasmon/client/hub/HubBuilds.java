@@ -121,7 +121,7 @@ public final class HubBuilds {
 	private final Set<Long> dirtyChunks = new LinkedHashSet<>();
 	/**
 	 * Chunks just built → ticks since: their sections are drawn again {@link #REDRAW_AT} ticks later. Joining a world
-	 * right inside a hub, its blocks were there (collisions) but invisible until F3+T (Adrien 2026-11-10): the renderer
+	 * right inside a hub, its blocks were there (collisions) but invisible until F3+T (2026-11-10): the renderer
 	 * (Sodium) had not taken the chunk yet when they were set, and missed them.
 	 */
 	private final java.util.Map<Long, Integer> redraw = new java.util.HashMap<>();
@@ -405,7 +405,7 @@ public final class HubBuilds {
 	/**
 	 * Whether the chunk's lighting is on. A chunk the server sends is loaded at once but its light is applied and
 	 * turned on a little later ({@code ClientPacketListener} queues it, {@code ClientLevel.queueLightUpdate}): blocks
-	 * set in between are never lit — a quarter of the build black, with or without shaders (Adrien 2026-11-10).
+	 * set in between are never lit — a quarter of the build black, with or without shaders (2026-11-10).
 	 */
 	private boolean lightReady(long chunk, long anyKey) {
 		return level.getChunkSource().getLightEngine()

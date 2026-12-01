@@ -22,7 +22,7 @@ import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * The PC boxes' own settings, per PC owner (Adrien 2026-11-11): which are "team" boxes (TODO-36: a team box shows its
+ * The PC boxes' own settings, per PC owner (2026-11-11): which are "team" boxes (TODO-36: a team box shows its
  * rows apart, each row a team, and a double click on a row swaps it with the player's team; the others stay "loose"
  * boxes) and their names (TODO-38: a format, a theme...); in a team box, each row's own name and battle format
  * (2026-11-28: the row is checked against it). Only how a box looks here: kept in

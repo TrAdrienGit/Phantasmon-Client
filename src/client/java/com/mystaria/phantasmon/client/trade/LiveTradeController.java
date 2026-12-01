@@ -17,7 +17,7 @@ import com.mystaria.phantasmon.client.network.BackendErrorMessages;
 import com.mystaria.phantasmon.client.pokemon.PokemonDto;
 
 /**
- * Client side of the live trade (graphical trade screen, Adrien 2026-10-02):
+ * Client side of the live trade (graphical trade screen, 2026-10-02):
  * turns player actions (invite command/keybind, chat [Accept]/[Decline],
  * clicks on {@link PhantasmonTradeScreen}) into WebSocket messages, and the
  * backend's answers into a {@link LiveTradeState} the screen renders every

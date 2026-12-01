@@ -9,7 +9,7 @@ import com.mystaria.phantasmon.client.pokemon.showdown.CobblemonIdentifiers;
 
 /**
  * The battle items Cobblemon has no Minecraft item for: Mega Stones, Z-Crystals, Plates, Memories, Drives, signature
- * masks and orbs, Booster Energy (Adrien 2026-11-07: Cobblemon stays our only dependency). A client-only mod can't add
+ * masks and orbs, Booster Energy (2026-11-07: Cobblemon stays our only dependency). A client-only mod can't add
  * items, so a Ghost holds one "virtually": its {@code held_item} names it (Showdown id, or the {@code firium_z} form an
  * import stores), {@code GhostVirtualItems} hands it to the battle engine, which knows them all, and Phantasmon draws
  * its own icon ({@code tools/held_item_icons.py}).

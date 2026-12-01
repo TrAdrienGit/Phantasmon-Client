@@ -24,14 +24,14 @@ import com.mystaria.phantasmon.client.network.PingToggle;
 import com.mystaria.phantasmon.client.pokemon.PcOpener;
 
 /**
- * {@code /phantasmon admin ...} (TODO-25, Adrien 2026-10-06), only offered to the players of the backend's admin file
+ * {@code /phantasmon admin ...} (TODO-25, 2026-10-06), only offered to the players of the backend's admin file
  * ({@link AdminSession}; the backend checks each request again):
  * <ul>
  *   <li>{@code pc <player>} — that player's PC, handled as if it were one's own;</li>
  *   <li>{@code stopbattle <player>} — ends the battle (draw) or cancels the lobby that player is in;</li>
  *   <li>{@code reboot} — restarts the backend, after a click on the [Confirm] chat button;</li>
  *   <li>{@code battle solo} — a live Ghost battle against a mirror of one's own team, played by Cobblemon's AI
- *   (Adrien 2026-10-07): spectatable, never stored;</li>
+ *   (2026-10-07): spectatable, never stored;</li>
  *   <li>{@code ping} — moved here from the players' commands;</li>
  *   <li>{@code hub mute <player> <duration>}, {@code hub unmute <player>}, {@code hub lock} — hub chat moderation
  *   (TODO-31): a timed mute ({@code 30m}, {@code 2h}, {@code 7d}; a bare number is minutes), the global chat lock

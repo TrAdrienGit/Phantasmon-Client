@@ -80,7 +80,7 @@ public final class LookTextures {
 				b = 255 - b;
 			}
 			case "obscure" -> {
-				// Shadow Pokémon (Adrien 2026-11-11: darker): almost black, a deep purple left in the light parts;
+				// Shadow Pokémon (2026-11-11: darker): almost black, a deep purple left in the light parts;
 				// the violet smoke of its shell does the rest.
 				float grey = luminance * 0.22f;
 				r = clamp(Math.round(grey * 0.9f + 10));

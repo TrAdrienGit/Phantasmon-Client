@@ -13,7 +13,7 @@ import com.mystaria.phantasmon.client.compat.BattleExtrasCompat;
 
 /**
  * Cobblemon Battle Extras (optional): in a Phantasmon battle its "local party" is the team fighting, not the Cobblemon
- * party (Adrien 2026-11-08). Skipped when Battle Extras isn't installed.
+ * party (2026-11-08). Skipped when Battle Extras isn't installed.
  */
 @Pseudo
 @Mixin(targets = "name.modid.client.LocalBattlePartyTracker", remap = false)

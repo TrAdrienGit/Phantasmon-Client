@@ -64,7 +64,7 @@ dependencies {
 	compileOnly "org.jetbrains.kotlin:kotlin-stdlib:2.0.21"
 
 	// Cobblemon Battle Showtime (D-37): films the Ghost battles (camera, intros, set pieces). Required, shipped as its own
-	// jar (Adrien: two separate jars), never bundled; Phantasmon only uses its API.
+	// jar (two separate jars), never bundled; Phantasmon only uses its API.
 	modImplementation "com.mystaria:cobblemon-battle-showtime:${project.showtime_version}"
 
 	// Simple Voice Chat: optional (D-36) — only its plugin API is compiled against, never bundled. The oldest 2.5 API, so

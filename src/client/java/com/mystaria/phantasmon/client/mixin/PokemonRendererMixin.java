@@ -16,7 +16,7 @@ import net.minecraft.network.chat.MutableComponent;
 import com.mystaria.phantasmon.client.ghost.PhantasmonEntities;
 
 /**
- * Ghost Pokémon are known to every player (Adrien, TODO-13): Cobblemon's label above a Pokémon shows "???" when
+ * Ghost Pokémon are known to every player (TODO-13): Cobblemon's label above a Pokémon shows "???" when
  * its species isn't registered in the player's Pokédex; for Phantasmon's own entities (Ghosts in the world,
  * Ghost battle send-outs) the real name — "[Ghost] Bichou" — is always shown. Real Cobblemon Pokémon keep the
  * Pokédex rule, and the player's Pokédex itself is never touched (it is synced by the server).
@@ -31,7 +31,7 @@ public abstract class PokemonRendererMixin {
 	private void phantasmon$ghostsAreAlwaysKnown(PokemonEntity entity, CallbackInfoReturnable<MutableComponent> cir) {
 		if (PhantasmonEntities.isPhantasmon(entity) && ServerSettings.INSTANCE.getDisplayEntityNameLabel()) {
 			// Built from the Pokémon itself, never entity.getName()/getTitledName(): other mods hook those too —
-			// catchindicator (in Adrien's modpack) turns them into "??? ♀" for species missing from the Pokédex.
+			// catchindicator (in the test modpack) turns them into "??? ♀" for species missing from the Pokédex.
 			Pokemon pokemon = entity.getPokemon();
 			Component name = pokemon.getNickname() != null ? pokemon.getNickname() : pokemon.getSpecies().getTranslatedName();
 			cir.setReturnValue(name.copy());

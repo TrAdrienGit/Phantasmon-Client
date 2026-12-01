@@ -33,7 +33,7 @@ import com.mystaria.phantasmon.client.pokemon.PokemonDto;
 import com.mystaria.phantasmon.client.pokemon.PokemonGender;
 
 /**
- * Ghost team overlay on the left of the screen (Adrien 2026-10-04/05), the Phantasmon counterpart of Cobblemon's
+ * Ghost team overlay on the left of the screen (2026-10-04/05), the Phantasmon counterpart of Cobblemon's
  * party overlay: same layout, sizes and positions as Cobblemon's ({@code PartyOverlay}: 62×30 slots every 34 px,
  * six positions, empty ones collapsed, level / held item / portrait / bar / name / gender / ball), in the
  * Phantasmon colours. The slot frames are Cobblemon's own textures, read from its jar at runtime and recoloured
@@ -137,7 +137,7 @@ public final class GhostPartyHud {
 
 	/**
 	 * The team may have changed (PC closed, trade done): re-read it on the next tick if the overlay shows, instead of
-	 * waiting for the periodic refresh (Adrien 2026-10-05: a Pokémon put in the team didn't appear).
+	 * waiting for the periodic refresh (2026-10-05: a Pokémon put in the team didn't appear).
 	 */
 	public static void teamChanged() {
 		if (instance != null) {

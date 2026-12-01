@@ -37,7 +37,7 @@ public final class AuthService {
 	private static final String MOD_ID = "phantasmon";
 
 	/**
-	 * Where a newer version is found: the project's GitHub releases (Adrien 2026-11-03), until it is published on
+	 * Where a newer version is found: the project's GitHub releases (2026-11-03), until it is published on
 	 * Modrinth or CurseForge (CAD Partie 3 §J).
 	 */
 	private static final String DOWNLOAD_URL_PLACEHOLDER = "https://github.com/TrAdrienGit/Phantasmon-Client/releases";
@@ -81,7 +81,7 @@ public final class AuthService {
 	}
 
 	/**
-	 * Auto-login on world/server join (Adrien: 2026-09-26) — a single
+	 * Auto-login on world/server join (2026-09-26) — a single
 	 * {@code GET /health} check, and only if it comes back fully {@code UP}
 	 * (backend + database) does it proceed to {@link #login()}. Deliberately
 	 * silent otherwise (no chat message): most world joins have nothing to do

@@ -13,7 +13,7 @@ import com.mystaria.phantasmon.client.wheel.GhostWheelOptions;
 
 /**
  * Adds "Ghost Trade" and "Ghost Battle" to the wheel Cobblemon opens when you press R on another player
- * (Adrien, 2026-10-03). Cobblemon builds that wheel from a closed enum filled in by its server, with no
+ * (2026-10-03). Cobblemon builds that wheel from a closed enum filled in by its server, with no
  * extension point, so the finished screen is topped up here instead — see {@link GhostWheelOptions}.
  *
  * <p>Targets Cobblemon internals ({@code createPlayerInteractGui}, 1.8.1): if a Cobblemon update renames or

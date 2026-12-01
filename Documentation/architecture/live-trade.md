@@ -45,6 +45,6 @@ types sous chaque attaque, couleurs +/- de la nature.
 
 ## 2. Échange asynchrone
 
-Retiré du client (TODO-22, Adrien 2026-10-05 : aucun échange par commande). L'API REST (`/trades`) et les
+Retiré du client (TODO-22, 2026-10-05 : aucun échange par commande). L'API REST (`/trades`) et les
 notifications WebSocket (`TradeProposed`, `TradeAccepted`, `TradeCancelled`) existent toujours côté backend ; le client
 affiche encore les notifications, sans commande pour y répondre.

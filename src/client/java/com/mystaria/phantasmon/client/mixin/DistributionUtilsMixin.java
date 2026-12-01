@@ -17,7 +17,7 @@ import com.mystaria.phantasmon.client.battle.BattleThread;
  * Pure-client Ghost battles (Phase 9). Cobblemon's battle engine hands every Showdown message to
  * {@code runOnServer}, which needs a {@code MinecraftServer}; on a client connected to a LAN or remote
  * server there is none, so each message was silently dropped and a battle hosted there never showed
- * anything (Adrien's second two-account test, 2026-10-03). Only for calls made from our private battle
+ * anything (second two-account test, 2026-10-03). Only for calls made from our private battle
  * thread, the block is queued on that same thread instead — exactly what {@code server.execute} does
  * for the integrated server. Every other caller keeps Cobblemon's behaviour.
  */

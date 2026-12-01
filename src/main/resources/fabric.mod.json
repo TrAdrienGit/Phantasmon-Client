@@ -5,7 +5,7 @@
 	"name": "Phantasmon",
 	"description": "Client-only Fabric addon for Cobblemon: create, trade, and battle custom ghost Pokémon via an external backend.",
 	"authors": [
-		"Mystaria"
+		"MystAria"
 	],
 	"contact": {
 		"homepage": "https://github.com/TrAdrienGit/Phantasmon-Client",

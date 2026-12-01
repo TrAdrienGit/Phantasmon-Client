@@ -4,7 +4,7 @@ Références visuelles des interfaces. Implémentation : [`architecture/gui-desi
 
 | Dossier | Contenu | Statut |
 |---|---|---|
-| [`trade-screen/`](trade-screen/SPEC_ECRAN_ECHANGE.md) | Maquette de l'écran d'échange (livrée par Adrien) : spécification cotée Z01-Z29, HTML de référence et son générateur Python, captures et mesures | **Référence active** : sa direction artistique (canevas 1600×900, couleurs, typographie) sert aux trois écrans (PC, éditeur, échange) |
+| [`trade-screen/`](trade-screen/SPEC_ECRAN_ECHANGE.md) | Maquette de l'écran d'échange : spécification cotée Z01-Z29, HTML de référence et son générateur Python, captures et mesures | **Référence active** : sa direction artistique (canevas 1600×900, couleurs, typographie) sert aux trois écrans (PC, éditeur, échange) |
 | [`pc-prototype/`](pc-prototype/prototype_pc.html) | Prototype HTML/CSS du PC au style « wisp » (flou, lueurs, fond animé) | **Historique** : base du premier PC (2026-09-27), remplacé le 2026-10-02 par la direction artistique de l'écran d'échange |
 
 ## Contenu de `trade-screen/`

@@ -24,7 +24,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Admin debug of the hubs (Adrien 2026-10-29): the six faces of a hub's box drawn with the world border's force field,
+ * Admin debug of the hubs (2026-10-29): the six faces of a hub's box drawn with the world border's force field,
  * for every anchor of that hub on this server, so its limits are plain to see. A toggle per hub, on this client only
  * ({@code /phantasmon admin hub debug <hub>}), forgotten when the game closes.
  */

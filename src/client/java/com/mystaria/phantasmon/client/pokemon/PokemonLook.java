@@ -7,7 +7,7 @@ import java.util.Map;
 import net.minecraft.network.chat.Component;
 
 /**
- * A Pokémon's look (TODO-37, Adrien 2026-11-11), in its data's {@code look}: a filter over its colours, an aura around
+ * A Pokémon's look (TODO-37, 2026-11-11), in its data's {@code look}: a filter over its colours, an aura around
  * it, its size (50 to 200 %), and whether an admin sealed it. Purely cosmetic. Looks are won (events, tournaments)
  * or given by an admin: a player picks only among their rewards ({@link Reward}).
  */

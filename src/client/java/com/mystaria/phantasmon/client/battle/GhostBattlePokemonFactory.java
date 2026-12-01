@@ -103,7 +103,7 @@ public final class GhostBattlePokemonFactory {
 			ItemStack stack = PokemonGuiRendering.heldItemStack(item.toString());
 			if (!stack.isEmpty()) {
 				// Set directly, not via swapHeldItem: that posts HeldItemEvent, whose MoLang context calls server()!! and
-				// crashed the battle start when the host is a pure client (LAN guest, Adrien 2026-10-04). A throwaway
+				// crashed the battle start when the host is a pure client (LAN guest, 2026-10-04). A throwaway
 				// battle copy needs no event. setHeldItem$common is the JVM name of Kotlin's internal setter.
 				pokemon.setHeldItem$common(stack);
 			} else if (com.mystaria.phantasmon.client.pokemon.VirtualItems.isVirtual(item.toString())) {

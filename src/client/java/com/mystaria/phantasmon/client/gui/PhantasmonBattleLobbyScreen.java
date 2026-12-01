@@ -25,7 +25,7 @@ import com.mystaria.phantasmon.client.network.BackendErrorMessages;
 import com.mystaria.phantasmon.client.pokemon.PokemonDto;
 
 /**
- * Battle lobby — team preview before a live battle (Adrien 2026-10-04), same look and layout as the trade screen
+ * Battle lobby — team preview before a live battle (2026-10-04), same look and layout as the trade screen
  * ({@link PhantasmonTradeScreen}): our team on the left rail (click = lead), the opponent's preview on the right
  * rail (models and names only), and in the middle one card per player with their 3D model, their team source,
  * and our lead (theirs stays hidden). Header: PRÊT; footer: lobby timer and QUITTER.

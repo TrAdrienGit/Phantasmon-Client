@@ -512,7 +512,7 @@ public final class GhostSession {
 	/** The fingerprint this client sends in {@code JoinServerGroup} (also keys the Hub Anchors of this server). */
 	/**
 	 * The server's address as every player of it writes it: {@code Play.Example.com.:25565} and {@code play.example.com}
-	 * are the same server (Adrien 2026-10-29: a player typing the address another way must meet the others).
+	 * are the same server (2026-10-29: a player typing the address another way must meet the others).
 	 */
 	static String normalizedAddress(String address) {
 		String normalized = address.strip().toLowerCase(java.util.Locale.ROOT);

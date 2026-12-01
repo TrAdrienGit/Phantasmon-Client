@@ -45,7 +45,7 @@ public final class ShowdownImportMapper {
 	}
 
 	/**
-	 * A Mega or Primal set is imported as its base form, since it transforms during the battle (Adrien 2026-11-07).
+	 * A Mega or Primal set is imported as its base form, since it transforms during the battle (2026-11-07).
 	 * Its ability is usually the transformed form's: unless the base form also has it, it becomes the base form's
 	 * first one. {@code baseAbilities}: a species' ability ids, from Cobblemon's data.
 	 */

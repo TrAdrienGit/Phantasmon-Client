@@ -47,7 +47,7 @@ clonage, suppression, recherche et boîtes d'équipe.
 
 ### Ghost
 
-Aucune commande ni touche dédiée (Adrien 2026-10-05) : touches d'équipe de Cobblemon sur l'overlay Ghost (haut / bas
+Aucune commande ni touche dédiée (2026-10-05) : touches d'équipe de Cobblemon sur l'overlay Ghost (haut / bas
 pour choisir, R pour sortir / rappeler). Caméra de combat, musique suivante et chrono : boutons de l'écran de combat.
 
 ### Échange en direct

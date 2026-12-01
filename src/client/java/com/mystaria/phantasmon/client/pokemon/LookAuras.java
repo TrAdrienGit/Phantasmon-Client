@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 /**
  * The size of a Pokémon's look (TODO-37) on Phantasmon's own entities (Ghosts, Ghost battle send-outs, hub Ghosts):
  * the entity's {@code scale} attribute, which Minecraft's renderer applies. Auras are glowing shells
- * ({@link LookShells}), no longer particles (Adrien 2026-11-11: not worthy of a reward). Client thread.
+ * ({@link LookShells}), no longer particles (2026-11-11: not worthy of a reward). Client thread.
  */
 public final class LookAuras {
 

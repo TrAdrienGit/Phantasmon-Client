@@ -47,7 +47,7 @@ import com.mystaria.phantasmon.client.network.BackendErrorMessages;
  * <li>Knows the Hub Anchors of the current server and dimension ({@code GET /hub/anchors}, refreshed every 30 s) —
  * shared by the players of that server, never seen from another one (D-30) — and draws their ground square in
  * particles and their name above the centre.</li>
- * <li>Entering any of them joins the Hub (Adrien 2026-10-29, replaces D-29's invitation); leaving the cube leaves
+ * <li>Entering any of them joins the Hub (2026-10-29, replaces D-29's invitation); leaving the cube leaves
  * the Hub.</li>
  * <li>While in the Hub, sends {@code HubMove} (anchor-relative coordinates, height above the local ground) up to
  * 10 times a second, only when something changed.</li>
@@ -186,7 +186,7 @@ public final class HubController implements HubListener {
 	}
 
 	/**
-	 * Entering an anchor's box always joins its hub (Adrien 2026-10-29: no more invitation), also when the player
+	 * Entering an anchor's box always joins its hub (2026-10-29: no more invitation), also when the player
 	 * appears inside it (joining the server, respawn); a join that failed is tried again while the player is inside.
 	 */
 	private void onEnterAnchor(HubAnchorDto anchor) {
@@ -610,7 +610,7 @@ public final class HubController implements HubListener {
 
 	/**
 	 * {@code copy} null: a copy in a single-player world, the source on a multiplayer server; true: a copy wherever it is
-	 * (Adrien 2026-11-02: our own dedicated server builds its copy with its server mod); false: the source.
+	 * (2026-11-02: our own dedicated server builds its copy with its server mod); false: the source.
 	 */
 	public void createMirrorAnchor(String hubName, Boolean forceCopy) {
 		LocalPlayer player = Minecraft.getInstance().player;
@@ -844,7 +844,7 @@ public final class HubController implements HubListener {
 	}
 
 	/**
-	 * Entering and leaving hubs, players coming and going: above the hotbar, not in the chat (Adrien 2026-10-29: a
+	 * Entering and leaving hubs, players coming and going: above the hotbar, not in the chat (2026-10-29: a
 	 * player walking in and out filled the chat).
 	 */
 	/**

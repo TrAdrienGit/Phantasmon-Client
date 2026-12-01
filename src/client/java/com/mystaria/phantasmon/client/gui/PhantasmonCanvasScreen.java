@@ -32,7 +32,7 @@ import com.mystaria.phantasmon.client.pokemon.PokemonDto;
 import com.mystaria.phantasmon.client.pokemon.PokemonGender;
 
 /**
- * Phantasmon's screen "design system" (Adrien 2026-10-02): everything the
+ * Phantasmon's screen "design system" (2026-10-02): everything the
  * live trade screen established — and that the PC screen now reuses so both
  * share one art direction — lives here.
  *
@@ -241,15 +241,15 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 		applyTheme();
 	}
 
-	/** The whole canvas is drawn at 80% of the spec's size (Adrien 2026-10-02: full-screen was too big), still centered. */
+	/** The whole canvas is drawn at 80% of the spec's size (2026-10-02: full-screen was too big), still centered. */
 	protected static final float MENU_SCALE = 0.8f;
-	/** Text scale of the card's values (item, nature, ability, moves, IV/EV) — scale 1 was too small to read (Adrien 2026-10-02). */
+	/** Text scale of the card's values (item, nature, ability, moves, IV/EV) — scale 1 was too small to read (2026-10-02). */
 	protected static final float VALUE_SCALE = 2f;
 	protected static final int NATURE_UP = 0xFFFF8A80;
 	protected static final int NATURE_DOWN = 0xFF80B4FF;
 
-	// ---- 3D model tuning (confirmed in game by Adrien on the trade screen, 2026-10-02) ----
-	/** Outer pose scale of a rail slot's model, in canvas px space (×1.5 after Adrien's first test). */
+	// ---- 3D model tuning (confirmed in game on the trade screen, 2026-10-02) ----
+	/** Outer pose scale of a rail slot's model, in canvas px space (×1.5 after the first in-game test). */
 	protected static final float SLOT_MODEL_SCALE = 5.5f * 1.5f;
 	/** Outer pose scale of a card's model (Z15), in canvas px space. */
 	protected static final float CARD_MODEL_SCALE = 19f;
@@ -260,7 +260,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	 * so the model stays centered when its scale changes.
 	 */
 	protected static final float MODEL_CENTER_K = 7.9f;
-	/** Extra downward shift in canvas px at the reference scales above — 20/40 confirmed in game by Adrien. Other slot sizes scale it proportionally. */
+	/** Extra downward shift in canvas px at the reference scales above — 20/40 confirmed in game. Other slot sizes scale it proportionally. */
 	protected static final float SLOT_MODEL_OFFSET = 20f;
 	protected static final float CARD_MODEL_OFFSET = 40f;
 
@@ -713,7 +713,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	}
 
 	/**
-	 * Z17-Z25, enlarged after Adrien's first trade test (2026-10-02): every
+	 * Z17-Z25, enlarged after the first in-game trade test (2026-10-02): every
 	 * value is drawn at {@link #VALUE_SCALE} and the boxes are re-spread over
 	 * the whole info block. Each move gets its type badge; the nature shows its
 	 * +/- stats, mirrored by colored stat labels in the IV/EV box.
@@ -737,7 +737,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 
 		// Z19 Nature (+ its boosted/lowered stats, small, after the name)
 		infoBox(g, 510 + dx, 361, 276, 56, "phantasmon.trade.screen.nature");
-		// +boosted (red) / -lowered (blue) at the same size as the value — scale 1 was unreadable (Adrien 2026-10-02).
+		// +boosted (red) / -lowered (blue) at the same size as the value — scale 1 was unreadable (2026-10-02).
 		NatureModifiers.Modifier modifier = NatureModifiers.get(pokemon.nature());
 		float modifierWidth = 0f;
 		if (modifier != null) {
@@ -1055,7 +1055,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	 * screen pixel. A literal 1 px canvas line is &lt;1 screen pixel wide once
 	 * the canvas is scaled down, and the rasterizer then drops it depending on
 	 * where it falls — that's what made whole panel edges and slot borders
-	 * disappear on Adrien's first PC capture (2026-10-02).
+	 * disappear on the first PC capture (2026-10-02).
 	 */
 	protected int hairline() {
 		float ppx = pixelsPerCanvasPx();
@@ -1140,7 +1140,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 
 	/**
 	 * A badge label's width. Badges are drawn without bold nor letter-spacing: their width is then exactly what the font
-	 * measures, so the label sits in the middle (Adrien 2026-11-11: with bold, the modpack's font draws wider than it
+	 * measures, so the label sits in the middle (2026-11-11: with bold, the modpack's font draws wider than it
 	 * measures, and no margin fits every case — labels went left, then over the right edge).
 	 */
 	private float labelWidth(String label, float textScale) {
@@ -1149,7 +1149,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 
 	/**
 	 * A badge's label, always in Minecraft's own font: its measured width is the drawn one, so the label is centred
-	 * (in Cobblemon's uniform font, the drawn label came out narrower than measured, pushed left — Adrien 2026-11-11).
+	 * (in Cobblemon's uniform font, the drawn label came out narrower than measured, pushed left — 2026-11-11).
 	 */
 	private void drawBadgeLabel(GuiGraphics g, String label, float x, float y, float textScale, int color) {
 		float effectiveScale = snapTextScale(textScale);
@@ -1171,7 +1171,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	}
 
 	/**
-	 * A move's row content (V2, Adrien 2026-11-11: the move boxes were half empty): its name, under it its power,
+	 * A move's row content (V2, 2026-11-11: the move boxes were half empty): its name, under it its power,
 	 * accuracy and PP; on the right its type badge and, under it, its category. {@code name} null: the move's own name.
 	 */
 	protected void renderMoveDetails(GuiGraphics g, int x, int y, int w, int h, String moveId, MoveTemplate template, ElementalType type,
@@ -1219,7 +1219,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	}
 
 	/**
-	 * Official type colors (Adrien 2026-10-02: "couleurs officielles") — the
+	 * Official type colors (2026-10-02: "couleurs officielles") — the
 	 * palette of the current games' type icons (Scarlet/Violet, Pokémon HOME),
 	 * as used by Bulbapedia's type templates. Cobblemon's own
 	 * {@code getPrimaryColor()} only for anything not listed (custom types).
@@ -1264,7 +1264,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 	 * Font scale actually used for a requested {@code textScale}: snapped so
 	 * one font pixel is a whole number of screen pixels (at least one). At a
 	 * non-integer ratio, nearest-neighbour sampling drops/duplicates font
-	 * columns and small text turns into an unreadable smear (Adrien's PC
+	 * columns and small text turns into an unreadable smear (PC screen
 	 * capture, 2026-10-02: buttons and the nature +/- text).
 	 */
 	protected float snapTextScale(float textScale) {
@@ -1389,7 +1389,7 @@ public abstract class PhantasmonCanvasScreen extends Screen {
 
 	/**
 	 * {@code uniform}: in Cobblemon's {@code uniform} font, as the Phantasmon menu (V2). It is only readable from two
-	 * screen pixels per font pixel; smaller text keeps Minecraft's font, sharp at one (Adrien 2026-11-11: small V2 texts
+	 * screen pixels per font pixel; smaller text keeps Minecraft's font, sharp at one (2026-11-11: small V2 texts
 	 * were unreadable).
 	 */
 	protected static MutableComponent styled(String text, boolean bold, boolean uniform) {

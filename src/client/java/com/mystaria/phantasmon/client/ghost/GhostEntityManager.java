@@ -58,7 +58,7 @@ import com.mystaria.phantasmon.client.gui.PokemonGuiRendering;
  * no sense for an entity with no real collision/interaction authority (CAD
  * §7.1 — Ghosts are cosmetic, never driven by their own decision-making).
  *
- * <p><b>Follow and roam (Adrien 2026-10-03)</b>: every client tick ({@link #tick()}) a Ghost is eased toward a
+ * <p><b>Follow and roam (2026-10-03)</b>: every client tick ({@link #tick()}) a Ghost is eased toward a
  * spot behind and beside its owner (collision-aware, jumping one-block steps, facing its travel direction).
  * The spot is anchored on the owner's <i>travel</i> heading, frozen while the owner stands still, so merely
  * turning the camera never moves the Ghost. After {@link #ROAM_IDLE_TICKS} without the owner moving, the

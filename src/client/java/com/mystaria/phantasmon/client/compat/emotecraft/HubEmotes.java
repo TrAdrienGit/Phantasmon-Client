@@ -16,7 +16,7 @@ import io.github.kosmx.emotes.api.events.client.ClientEmoteEvents;
 import io.github.kosmx.emotes.executor.emotePlayer.IEmotePlayerEntity;
 
 /**
- * Emotecraft in the hubs (Adrien 2026-11-10): the emote a player plays is sent to the hub — first its whole animation
+ * Emotecraft in the hubs (2026-11-10): the emote a player plays is sent to the hub — first its whole animation
  * (binary frame {@code [0x02][version int32][emote uuid][animation]}, playerAnimator's own {@link AnimationBinary}
  * encoding, as Emotecraft sends emotes through a Minecraft server), then {@code HubEmote} (its uuid) — and played on
  * their avatar by the others, even those who don't have that emote. Loaded only when Emotecraft is installed.

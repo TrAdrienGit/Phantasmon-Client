@@ -11,7 +11,7 @@ import com.mystaria.phantasmon.client.gui.PhantasmonPcScreen;
 /**
  * Opens the Phantasmon PC on the next client tick — from its key, or another player's for an admin (TODO-25). Not
  * right away: a screen opened while the chat closes after a command is closed with it. Everything else on the
- * Pokémon (import, export, edit, move, delete) is done in the PC itself (Adrien 2026-10-30: no commands).
+ * Pokémon (import, export, edit, move, delete) is done in the PC itself (2026-10-30: no commands).
  */
 public final class PcOpener {
 

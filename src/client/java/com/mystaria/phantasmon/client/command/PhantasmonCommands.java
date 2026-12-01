@@ -12,7 +12,7 @@ import com.mystaria.phantasmon.client.ghost.GhostSession;
 import com.mystaria.phantasmon.client.trade.LiveTradeController;
 
 /**
- * The players' commands (Adrien 2026-10-30: as few as possible, everything else in game — the interaction wheel, the
+ * The players' commands (2026-10-30: as few as possible, everything else in game — the interaction wheel, the
  * PC, the menus): only {@code /phantasmon login}, which triggers the auth flow (CAD Phase 5) or re-opens a dropped
  * presence connection. The hub's are in {@link com.mystaria.phantasmon.client.hub.HubCommands}, the admins' under
  * {@code /phantasmon admin} ({@link com.mystaria.phantasmon.client.admin.AdminCommands}).

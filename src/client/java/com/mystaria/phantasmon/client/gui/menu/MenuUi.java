@@ -308,7 +308,7 @@ public final class MenuUi {
 		draw(g, text, x, y, maxWidth, color, false, 1f);
 	}
 
-	/** Secondary text: same size (a smaller uniform font is blurred and unreadable, Adrien 2026-11-11), its colour tells it apart. */
+	/** Secondary text: same size (a smaller uniform font is blurred and unreadable, 2026-11-11), its colour tells it apart. */
 	public static void small(GuiGraphics g, Component text, int x, int y, int maxWidth, int color) {
 		draw(g, text, x, y, maxWidth, color, false, 1f);
 	}

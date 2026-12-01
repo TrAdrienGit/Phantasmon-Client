@@ -8,7 +8,7 @@ nature: étude (TODO-24), aucune implémentation
 
 # Étude — Régulations Smogon et clauses pour les combats Ghost (TODO-24)
 
-> Note de recherche (2026-10-06), dépôt client. Question d'Adrien : existe-t-il une API qui donne les régulations
+> Note de recherche (2026-10-06), dépôt client. Question posée : existe-t-il une API qui donne les régulations
 > Smogon, et peut-on intégrer les clauses (Sleep Clause, etc.) ?
 
 ## 1. Y a-t-il une API Smogon ?
@@ -65,7 +65,7 @@ en garde une copie locale (et une copie de secours livrée avec le backend si le
 pour chaque format proposé : la liste des règles et la banlist. Les règles de combat sont transmises au client hôte
 dans `BattleSessionStarted`, qui les ajoute au `BattleFormat`.
 
-## 5. Proposition de mise en œuvre (à valider avec Adrien)
+## 5. Proposition de mise en œuvre (à valider)
 
 1. **Choix du format dans le lobby** (par l'inviteur, visible des deux, modifiable tant que personne n'est prêt) :
    « Libre » (comportement actuel), puis quelques formats Smogon simples en simple : OU, Ubers, UU, Monotype, 1v1,

@@ -14,7 +14,7 @@ import com.mystaria.phantasmon.client.ghost.PhantasmonEntities;
 /**
  * Phantasmon's client-only entities have no owner on the server, so Cobblemon takes them for wild Pokémon:
  * {@code canBattle} drives both the "Press R to start a battle" line under their label and the R key itself
- * ({@code PartySendBinding}), which would challenge an entity the server doesn't have (Adrien, 2026-10-04). They are
+ * ({@code PartySendBinding}), which would challenge an entity the server doesn't have (2026-10-04). They are
  * never wild-battleable; Ghost battles go through the Ghost invitation (B, wheel, command).
  *
  * <p>Targets a Cobblemon method ({@code canBattle}, 1.8.1): revalidate after every Cobblemon bump.

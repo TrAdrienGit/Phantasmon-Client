@@ -19,7 +19,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Cobblemon Battle Extras' opponent column (optional, Adrien 2026-11-08): in a Phantasmon battle the Poké Ball behind
+ * Cobblemon Battle Extras' opponent column (optional, 2026-11-08): in a Phantasmon battle the Poké Ball behind
  * each portrait isn't drawn, and a K.O. Pokémon's portrait turns red (2026-11-25). Intermediary names, not remapped. Render thread only.
  */
 @Pseudo

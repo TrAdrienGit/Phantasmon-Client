@@ -11,7 +11,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import com.cobblemon.mod.common.client.CobblemonClient;
 
 /**
- * Cobblemon Battle Extras (Raguto & Yemagh), recommended beside Phantasmon (Adrien 2026-11-08): type matchups, stat
+ * Cobblemon Battle Extras (Raguto & Yemagh), recommended beside Phantasmon (2026-11-08): type matchups, stat
  * stages, both teams, turn and field counters, speed ranges. Its damage calculator is switched off for the length of a
  * Phantasmon battle, so every player fights on the same footing; the player's own setting comes back after, and the
  * config file is never written. Reached by reflection: Battle Extras stays optional, nothing of it is bundled.
@@ -50,7 +50,7 @@ public final class BattleExtrasCompat {
 	/** Set while Battle Extras draws the slot of a fainted Pokémon: its portrait is drawn red. Render thread only. */
 	private static boolean redPortrait;
 
-	/** In a Phantasmon battle, Battle Extras' team columns show portraits, not Poké Balls (Adrien 2026-11-08). */
+	/** In a Phantasmon battle, Battle Extras' team columns show portraits, not Poké Balls (2026-11-08). */
 	public static boolean portraitsOnly() {
 		return PRESENT && phantasmonBattle;
 	}
@@ -148,7 +148,7 @@ public final class BattleExtrasCompat {
 	}
 
 	/**
-	 * The player's own team in a Phantasmon battle (Adrien 2026-11-08): Battle Extras reads the Cobblemon party, which
+	 * The player's own team in a Phantasmon battle (2026-11-08): Battle Extras reads the Cobblemon party, which
 	 * isn't the team fighting, so its left column showed the wrong Pokémon.
 	 */
 	public static void ownTeam(java.util.List<com.mystaria.phantasmon.client.pokemon.PokemonDto> team) {
@@ -264,7 +264,7 @@ public final class BattleExtrasCompat {
 	}
 
 	/**
-	 * The opponent's whole team, seen in the lobby by both players (Adrien 2026-11-08): Battle Extras gets it at once
+	 * The opponent's whole team, seen in the lobby by both players (2026-11-08): Battle Extras gets it at once
 	 * instead of discovering it one Pokémon at a time. {@code team}: species id and form name of each, in lobby order.
 	 */
 	public static void opponentTeam(java.util.UUID actor, java.util.List<String[]> team) {

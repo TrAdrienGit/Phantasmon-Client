@@ -11,7 +11,7 @@ import com.cobblemon.mod.common.api.net.NetworkPacket;
 import com.mystaria.phantasmon.client.battle.GhostBattles;
 
 /**
- * Spectators of a Ghost battle (Adrien 2026-10-07, "comme dans Cobblemon"): Cobblemon's engine already sends every
+ * Spectators of a Ghost battle (2026-10-07, "comme dans Cobblemon"): Cobblemon's engine already sends every
  * public update of a battle to its spectators through {@code sendSpectatorUpdate}, as Minecraft packets to the
  * spectating server players. On the host client there is no such player — the engine runs without a server — so the
  * same packets are handed to {@link GhostBattles#onSpectatorUpdate}, which relays them through the backend to the

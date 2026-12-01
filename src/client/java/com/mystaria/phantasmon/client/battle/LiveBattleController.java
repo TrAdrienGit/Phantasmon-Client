@@ -49,7 +49,7 @@ import com.mystaria.phantasmon.client.pokemon.PokemonDto;
  * are applied to the engine; it reports the result. <b>Guest</b>: plays the relayed packets into its own
  * Cobblemon UI and sends its choices to the host. Both build the same world scene ({@link BattleVisuals}).
  *
- * <p><b>Turn timer</b> (Adrien's rule): off by default; either player turns it on for both with
+ * <p><b>Turn timer</b> (a design rule): off by default; either player turns it on for both with
  * the chat button, it can't be turned off again; after 90 s without a
  * choice an automatic one is played. The host enforces it for both sides (with a short network grace for the
  * guest); each client shows its own countdown in the action bar.
@@ -77,7 +77,7 @@ public final class LiveBattleController implements LiveBattleListener {
 	 */
 	private long holdRelayedUntil;
 	/**
-	 * Host: the engine starts with the intro (booting Showdown / building the battle took 0-10 s after it — Adrien
+	 * Host: the engine starts with the intro (booting Showdown / building the battle took 0-10 s after it —
 	 * 2026-10-05), and what it sends this client's UI waits here until the intro is over, like the guest's relayed
 	 * packets. Filled on the battle thread, emptied on the client thread.
 	 */

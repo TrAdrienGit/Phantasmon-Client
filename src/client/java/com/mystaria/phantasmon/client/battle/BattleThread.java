@@ -129,7 +129,7 @@ public final class BattleThread {
 	/**
 	 * Cobblemon learns which of its items the engine knows (Rocky Helmet, Leftovers...) only when it loads a server's
 	 * data, which a client joined to a dedicated server never does: every real held item then reached the engine as
-	 * none (Adrien 2026-11-07, a Rocky Helmet that never hurt). Done here, as {@code HeldItems.reload} would.
+	 * none (2026-11-07, a Rocky Helmet that never hurt). Done here, as {@code HeldItems.reload} would.
 	 */
 	private static void loadHeldItems(ShowdownService service) {
 		com.google.gson.JsonArray items = service.getRegistryData("heldItem");

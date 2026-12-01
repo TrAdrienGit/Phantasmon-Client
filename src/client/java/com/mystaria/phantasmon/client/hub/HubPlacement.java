@@ -12,9 +12,9 @@ import net.minecraft.network.chat.Component;
 import com.mystaria.phantasmon.client.command.ChatActions;
 
 /**
- * Placing an anchor from the hub manager (Adrien 2026-11-10): the manager closes and the hub's box follows the player,
+ * Placing an anchor from the hub manager (2026-11-10): the manager closes and the hub's box follows the player,
  * where the anchor would stand (their position, their facing snapped to a quarter turn) — green when the box is empty,
- * red with the number of blocks in the way otherwise (D-34: the build needs air). Two chat buttons (Adrien 2026-11-10:
+ * red with the number of blocks in the way otherwise (D-34: the build needs air). Two chat buttons (2026-11-10:
  * no key) — [Accepter] poses it where the player stands when they click ({@link HubController#createAnchor}, which
  * checks again), [Annuler] gives up; opening the hub manager (H) gives up too. The action bar says all that.
  */

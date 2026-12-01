@@ -63,7 +63,7 @@ public final class GhostBattles {
 
 	static {
 		// Cobblemon's engine only announces these; on a Cobblemon Delta server, Delta's server mod gives the Pokémon
-		// its aspect. Here the host does it, for its own hosted Ghost battles only (Adrien 2026-10-05).
+		// its aspect. Here the host does it, for its own hosted Ghost battles only (2026-10-05).
 		Consumer<com.cobblemon.mod.common.api.events.battles.instruction.MegaEvolutionEvent> onMega =
 				event -> onFormeChange(event.getBattle(), event.getPokemon(), FormeChangeVisual.megaAspect(heldItemPath(event.getPokemon())));
 		Consumer<com.cobblemon.mod.common.api.events.battles.instruction.FormeChangeEvent> onForme = event -> {
@@ -282,7 +282,7 @@ public final class GhostBattles {
 
 	/**
 	 * {@code guestAi} non-null: the guest side is played by an AI on this client, every time the engine asks it to
-	 * choose — the admin solo battle (Adrien 2026-10-07, a mirror of the host's team, {@code random}) or an event's
+	 * choose — the admin solo battle (2026-10-07, a mirror of the host's team, {@code random}) or an event's
 	 * trainer NPC (an add-on's, its AI level: see {@link #ai}); {@code guestSink} then only sees its packets.
 	 */
 	public static void startHostedBattle(UUID hostUuid, String hostName, List<PokemonDto> hostTeam,
@@ -314,7 +314,7 @@ public final class GhostBattles {
 				List<BattlePokemon> hostPokemon = battleTeam(random && hostTeam.isEmpty() ? RandomTeams.generate(randomFormat) : hostTeam, preTera);
 				List<BattlePokemon> guestPokemon = battleTeam(random && guestTeam.isEmpty() ? RandomTeams.generate(randomFormat) : guestTeam, preTera);
 				if (ai instanceof PhantasmonBattleAI addonAi && !hostPokemon.isEmpty() && guestPokemon.size() > 1) {
-					// An add-on's AI may pick its lead against the player's team, as at team preview (Adrien 2026-11-03).
+					// An add-on's AI may pick its lead against the player's team, as at team preview (2026-11-03).
 					guestPokemon = addonAi.orderTeam(guestPokemon, hostPokemon);
 				}
 				if (guestIsAi && pickedTeamSize > 0 && guestPokemon.size() > pickedTeamSize) {
@@ -438,7 +438,7 @@ public final class GhostBattles {
 	 * {@code expert}, {@code reborn}, {@code reborn_tweak}). Unknown: {@code normal}.
 	 */
 	public static com.cobblemon.mod.common.api.battles.model.ai.BattleAI ai(String level) {
-		// "<level>:debug": the NPC's AI debug, its reasoning in the chat (Adrien 2026-11-03).
+		// "<level>:debug": the NPC's AI debug, its reasoning in the chat (2026-11-03).
 		boolean debug = level != null && level.endsWith(":debug");
 		if (debug) {
 			level = level.substring(0, level.length() - ":debug".length());
@@ -477,7 +477,7 @@ public final class GhostBattles {
 
 	/**
 	 * A move aimed at one Pokémon must name its target, or Cobblemon refuses the choice: the AIs named none, so every
-	 * Fire Punch, Ice Beam or Taunt fell to the random AI (Adrien 2026-11-07). The first foe it can reach, else the
+	 * Fire Punch, Ice Beam or Taunt fell to the random AI (2026-11-07). The first foe it can reach, else the
 	 * first possible target (an ally for an ally-only move).
 	 */
 	private static void withTarget(com.cobblemon.mod.common.battles.ShowdownActionResponse response, com.cobblemon.mod.common.battles.ActiveBattlePokemon active, com.cobblemon.mod.common.battles.ShowdownMoveset moveset) {
@@ -519,7 +519,7 @@ public final class GhostBattles {
 	}
 
 	/**
-	 * {@code ai}'s choice, made safe (Adrien's tests 2026-11-02: after a K.O., Cobblemon's strong AI kept sending
+	 * {@code ai}'s choice, made safe (tests of 2026-11-02: after a K.O., Cobblemon's strong AI kept sending
 	 * "pass" where a replacement was required — "Can't pass: You need to switch in a Pokémon" — and the battle stuck,
 	 * its last Pokémon, a damaged Zamazenta, never sent). A <b>forced switch</b> is never left to the AI: the healthiest
 	 * Pokémon of the actor's own list, not on the field, goes in. Any other switch the AI proposes must name one of
@@ -572,7 +572,7 @@ public final class GhostBattles {
 		}
 		com.cobblemon.mod.common.battles.ShowdownActionResponse fallback = new com.cobblemon.mod.common.battles.ai.RandomBattleAI()
 				.choose(active, battle, actor.getSide(), moveset, false);
-		// Adrien 2026-11-03: the AI debug announced a move the NPC then did not play — Cobblemon refused it and the
+		// 2026-11-03: the AI debug announced a move the NPC then did not play — Cobblemon refused it and the
 		// random AI played. Say so, so the debug never shows a choice that was not played.
 		LOG.info("Battle AI choice {} refused by Cobblemon: random AI plays {}", describe(response), describe(fallback));
 		if (ai instanceof PhantasmonBattleAI addonAi) {

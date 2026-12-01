@@ -32,7 +32,7 @@ import com.mystaria.phantasmon.client.pokemon.showdown.ShowdownPokemon;
 /**
  * Graphical PC ({@code /phantasmon pc}, keybind P), rebuilt on 2026-10-02 on
  * the trade screen's design system ({@link PhantasmonCanvasScreen}) so both
- * menus share one art direction (Adrien: the previous version was well
+ * menus share one art direction (the previous version was well
  * organised but looked "cheap" next to the trade screen).
  *
  * <p>Layout, in the shared 1600×900 px canvas: team rail on the left (same
@@ -104,13 +104,13 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 
 	/** One colour per team row of a team box: teal, violet, amber, rose, green. */
 	private static final int[] TEAM_COLORS = { 0xFF38C4BC, 0xFF9B7BFF, 0xFFFFB347, 0xFFFF6B8B, 0xFF7BD86B };
-	/** Grid slots are shorter than the rail's: same layout logic; model ×2 after Adrien's capture (2026-10-02, too small). */
+	/** Grid slots are shorter than the rail's: same layout logic; model ×2 after an in-game capture (2026-10-02, too small). */
 	private static final SlotLayout GRID_SLOT = new SlotLayout(16, 92, SLOT_MODEL_SCALE * 88 / 142f * 2f, 112, GRID_SLOT_W - 24, 84, 18);
 	/** A team row's case: a little shorter, under the row's strip. */
 	private static final SlotLayout TEAM_GRID_SLOT = new SlotLayout(14, 80, GRID_SLOT.modelScale() * 80 / 92f, 99, GRID_SLOT_W - 24, 76, 16);
 
 	// ---- Header / footer buttons ----
-	/** Red ✕ closing the PC, at the right end of the right header plate (Adrien 2026-10-03). */
+	/** Red ✕ closing the PC, at the right end of the right header plate (2026-10-03). */
 	private static final int CLOSE_SIZE = 36;
 	private static final int CLOSE_X = 1585 - 6 - CLOSE_SIZE;
 	private static final int CLOSE_Y = 15 + (48 - CLOSE_SIZE) / 2;
@@ -119,7 +119,7 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 	private static final int IMPORT_W = HEADER_PAIR_W;
 	private static final int IMPORT_H = 48;
 	private static final int EXPORT_X = HEADER_EXPORT_X;
-	/** Footer buttons: scale-2 labels, so they're as tall as the footer allows (Adrien 2026-10-02: too small, pixelated). */
+	/** Footer buttons: scale-2 labels, so they're as tall as the footer allows (2026-10-02: too small, pixelated). */
 	private static final int DELETE_W = 170;
 	private static final int DELETE_X = 1576 - DELETE_W;
 	private static final int EDIT_W = 136;
@@ -484,7 +484,7 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 	/**
 	 * Whether {@code pokemon} answers the search: every word of it must be found among its names (nickname, species
 	 * in French and English), its types (and Tera type), "shiny" / "chromatique", its held item, ability, nature and
-	 * moves — case and accents aside. Those that don't stay in place, greyed (Adrien 2026-11-11).
+	 * moves — case and accents aside. Those that don't stay in place, greyed (2026-11-11).
 	 */
 	private boolean matches(PokemonDto pokemon) {
 		if (search.isBlank() || pokemon == null) {
@@ -1554,7 +1554,7 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 				int h = TEAM_BAND_H;
 				int left = GRID_PANEL_X + 6;
 				int w = GRID_PANEL_W - 12;
-				// Each team its own colour (Adrien 2026-11-11: the rows must stand apart): a tinted band, a coloured rim
+				// Each team its own colour (2026-11-11: the rows must stand apart): a tinted band, a coloured rim
 				// and bar; brighter under the mouse.
 				int hue = TEAM_COLORS[row % TEAM_COLORS.length];
 				boolean lit = row == hoveredRow;

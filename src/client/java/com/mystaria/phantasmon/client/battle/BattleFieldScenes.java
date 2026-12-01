@@ -27,7 +27,7 @@ import com.mystaria.phantasmon.client.hub.HubAvatars;
 import com.mystaria.showtime.battle.BattleShowtime;
 
 /**
- * Ghost battles seen from afar (Adrien 2026-10-07): like in Cobblemon, where a battle's Pokémon are real entities that
+ * Ghost battles seen from afar (2026-10-07): like in Cobblemon, where a battle's Pokémon are real entities that
  * everyone around sees, the players of either player's server group and — when either player is in the Global Hub —
  * every Hub member see the field without watching: the Pokémon in front of their trainer (or the trainer's Hub
  * avatar), send-outs, recalls, KOs, move animations, Mega / Primal / Z / Tera — no battle screen, camera, chat or music.
@@ -54,7 +54,7 @@ public final class BattleFieldScenes {
 
 	/**
 	 * {@code BattleFieldAmbiance}: the ambiance of a battle seen from afar. Showtime plays it around its field only —
-	 * what changes the whole world only while this player stands in the field (Adrien 2026-11-02). One at a time.
+	 * what changes the whole world only while this player stands in the field (2026-11-02). One at a time.
 	 */
 	public static void onAmbiance(UUID battleUuid, String ambiance) {
 		if (battleUuid == null) {

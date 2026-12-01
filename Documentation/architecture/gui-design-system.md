@@ -93,7 +93,7 @@ l'éditeur), 4 attaques avec leur type, tableau IV/EV et total EV.
   Entrée rendent le clavier). Chaque mot doit se retrouver parmi les noms (surnom, espèce en français et en anglais),
   les types et le type Téra, « shiny » / « chromatique », l'objet, le talent, la nature et les attaques, sans tenir
   compte des majuscules ni des accents. Les Pokémon qui ne correspondent pas restent en place, grisés (équipe et
-  boîte) ; le pied de l'écran donne le nombre trouvé et les boîtes où ils sont. Pas de tri (Adrien).
+  boîte) ; le pied de l'écran donne le nombre trouvé et les boîtes où ils sont. Pas de tri.
 - Apparence (TODO-37, étape 1, 2026-11-11) : la fiche montre des badges en bas à gauche de la vue 3D (filtre,
   aura, taille, scellée). Dans l'éditeur, le bouton ✦ APPARENCE ouvre une fenêtre : filtre, aura, taille (−/+ par
   10 %, de 50 à 200 %) ; un joueur n'y voit que ce que ses récompenses couvrent pour cette espèce (`GET /rewards/mine`),
@@ -104,7 +104,7 @@ l'éditeur), 4 attaques avec leur type, tableau IV/EV et total EV.
   les deux joueurs et les spectateurs) et aux modèles des menus. **Filtres** : `VaryingModelRepositoryLookMixin`
   remplace la texture choisie par Cobblemon par une copie recolorée (`pokemon/LookTextures`, faite une fois par
   texture, refaite après F3+T) — une vraie texture, donc compatible Iris. **Coques lumineuses** (refaites le
-  2026-11-11 : les particules ne valaient pas une récompense, Adrien) : le modèle posé redessiné par-dessus, un peu
+  2026-11-11 : les particules ne valaient pas une récompense) : le modèle posé redessiné par-dessus, un peu
   plus grand, en lumière additive avec un motif qui défile — la technique de Minecraft pour le creeper chargé
   (`RenderType.energySwirl`), donc tenue avec les shaders. Super Saiyan : flammes dorées qui montent ; Électrique :
   arcs bleu-blanc qui sautent ; Holographique : lignes de balayage qui descendent et scintillement, sur un modèle

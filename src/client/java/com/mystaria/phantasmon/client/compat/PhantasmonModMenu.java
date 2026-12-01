@@ -5,7 +5,7 @@ import com.terraformersmc.modmenu.api.ModMenuApi;
 
 
 /**
- * Mod Menu's "Configure" button for Phantasmon opens the music screen (Adrien 2026-10-05). Only loaded when Mod Menu
+ * Mod Menu's "Configure" button for Phantasmon opens the music screen (2026-10-05). Only loaded when Mod Menu
  * is installed ({@code modmenu} entrypoint); Phantasmon doesn't depend on it.
  */
 public final class PhantasmonModMenu implements ModMenuApi {

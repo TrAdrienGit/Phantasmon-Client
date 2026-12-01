@@ -1,5 +1,5 @@
 """
-The Cobblemon look of Phantasmon's screen textures (Adrien 2026-11-08): textures/gui/trade/*.png, the V1 look (cyan
+The Cobblemon look of Phantasmon's screen textures (2026-11-08): textures/gui/trade/*.png, the V1 look (cyan
 on navy), recoloured into textures/gui/trade_cobblemon/ — the navy becomes Cobblemon's greys, the cyan its teal.
 Same sizes and alpha, so every screen lays them out alike.
 

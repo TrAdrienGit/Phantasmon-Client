@@ -19,7 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import com.mystaria.phantasmon.client.hub.HubBuilds;
 
 /**
- * Hub builds (D-34): their client-only blocks can't be broken (Adrien's rule) — no mining, no crack, nothing sent —
+ * Hub builds (D-34): their client-only blocks can't be broken (a design rule) — no mining, no crack, nothing sent —
  * and a right click on one never reaches the server (which would place a block in the air there); doors, trapdoors
  * and fence gates open and close locally ({@link HubBuilds#use}).
  */

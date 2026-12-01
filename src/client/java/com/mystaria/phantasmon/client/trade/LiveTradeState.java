@@ -12,7 +12,7 @@ import com.mystaria.phantasmon.client.pokemon.PokemonDto;
 
 /**
  * Client-side mirror of one live trade session (the graphical trade screen,
- * Adrien 2026-10-02), rebuilt purely from the backend's WebSocket events:
+ * 2026-10-02), rebuilt purely from the backend's WebSocket events:
  * {@code TradeSessionStarted} creates it, {@code TradeSessionUpdate} /
  * {@code TradeSessionCompleted} / {@code TradeSessionCancelled} mutate it.
  * The backend stays the only authority (offers, ready flags and the final

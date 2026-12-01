@@ -19,7 +19,7 @@ import com.mystaria.phantasmon.client.api.PhantasmonApi;
 import com.mystaria.showtime.api.ShowtimeHooks;
 
 /**
- * The trainers' animation profiles shared through the backend (Cobblemon Battle Showtime phase E3, Adrien 2026-10-30): this
+ * The trainers' animation profiles shared through the backend (Cobblemon Battle Showtime phase E3, 2026-10-30): this
  * player's own, chosen in Showtime's profile screen, is sent on login and on every change ({@code POST
  * /trainer-profile}); the other trainers' are fetched ({@code GET /trainer-profiles}) as a battle starts and whenever
  * Showtime asks for one it doesn't know, kept a minute. Until fetched, a trainer acts the default animations.

@@ -24,7 +24,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * One file per Ghost battle hosted here, in {@code logs/phantasmon-battles/} (Adrien 2026-11-07: battle bugs must be
+ * One file per Ghost battle hosted here, in {@code logs/phantasmon-battles/} (2026-11-07: battle bugs must be
  * checkable afterwards): each team as the engine gets it (species, form, ability, held item, nature, EVs, IVs, level,
  * moves), then everything the engine said. The 50 latest are kept.
  */

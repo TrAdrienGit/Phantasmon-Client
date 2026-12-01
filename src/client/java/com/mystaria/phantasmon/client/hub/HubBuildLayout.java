@@ -7,7 +7,7 @@ package com.mystaria.phantasmon.client.hub;
  * <p>The build is block-aligned: its centre column is the block the anchor was posed from ({@code floor} of the
  * origin's {@code x} / {@code z}), its bottom layer one block below the player's feet (the origin's {@code y},
  * rounded up so a player on a slab starts on the next block, minus one): the schematic's floor layer takes the place
- * of the real ground under the anchor (TODO-33, Adrien 2026-11-01), its client-only blocks hiding the real ones. The schematic's bottom-layer centre (block
+ * of the real ground under the anchor (TODO-33, 2026-11-01), its client-only blocks hiding the real ones. The schematic's bottom-layer centre (block
  * {@code sizeX / 2}, {@code sizeZ / 2}) is that point, and the schematic turns with the anchor by quarter-turns,
  * clockwise like Minecraft's yaw (the schematic's +Z is the direction the anchor faces, as in {@link HubCoordinates}).
  */

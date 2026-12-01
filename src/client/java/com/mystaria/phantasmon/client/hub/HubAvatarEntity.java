@@ -63,7 +63,7 @@ public final class HubAvatarEntity extends RemotePlayer {
 		return UUID.nameUUIDFromBytes(("phantasmon-hub-avatar:" + playerUuid).getBytes(StandardCharsets.UTF_8));
 	}
 
-	/** The pseudo only (Adrien 2026-10-29: no « [Hub] » tag); never the server they come from (§5.5). */
+	/** The pseudo only (2026-10-29: no « [Hub] » tag); never the server they come from (§5.5). */
 	@Override
 	public Component getDisplayName() {
 		return Component.literal(getGameProfile().getName());

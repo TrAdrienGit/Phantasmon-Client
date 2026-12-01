@@ -39,7 +39,8 @@ BUILD = os.path.join(ROOT, "build")
 CACHE = os.path.join(BUILD, "mega-pack-cache")
 OUT = os.path.join(BUILD, "phantasmon-megas")
 OUT_ZIP = os.path.join(BUILD, "phantasmon-megas.zip")
-INSTANCE_PACKS = "C:/Users/adrie/Minecraft/Phantasmon/resourcepacks"
+INSTANCE_PACKS = os.environ.get("PHANTASMON_RESOURCEPACKS") or os.path.expanduser(
+    "~/Minecraft/Phantasmon/resourcepacks")
 INSTALL_NAME = "Phantasmon Megas"
 
 # Distinct, high order: our variations come after everything else, and they

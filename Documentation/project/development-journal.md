@@ -1,7 +1,7 @@
 # Journal de développement du client
 
 > **Document historique.** Récit chronologique de chaque passe de développement du client, du premier ping au
-> combat Ghost (2026-09-25 → 2026-10-03), avec les bugs rencontrés, leurs causes et les retours de test d'Adrien.
+> combat Ghost (2026-09-25 → 2026-10-03), avec les bugs rencontrés, leurs causes et les retours de test en jeu.
 > Les numéros de section (§4.1 à §4.45) sont **conservés** car cités dans le code, la mémoire de projet et les
 > anciens messages.
 >
@@ -47,7 +47,7 @@
 | §4.15 | 2026-09-27 | Correctifs suite au premier test avec captures |
 | §4.16 | 2026-09-27 | Vraie cause du décentrage 3D trouvée, chevauchement IVs corrigé |
 | §4.17 | 2026-09-27 | Deux bugs persistants, corrigés différemment |
-| §4.18 | 2026-09-27 | Diagnostic précis grâce aux captures d'Adrien |
+| §4.18 | 2026-09-27 | Diagnostic précis grâce aux captures du jeu |
 | §4.19 | 2026-09-27 | Menu déroulant confirmé résolu ; vraie direction du ratio d'ancrage trouvée |
 | §4.20 | 2026-09-27 | Boîte équipe redimensionnée, panneau racine compacté, nouvel ajustement 3D |
 | §4.21 | 2026-09-27 | Commande de debug temporaire pour le ratio d'ancrage 3D |
@@ -55,7 +55,7 @@
 | §4.23 | 2026-09-27 | Badges à droite, ratio 3D indépendant pour l'écran, icône d'objet réelle |
 | §4.24 | 2026-09-27 | Talent/Objet/Capacités : sélecteurs au lieu de texte libre |
 | §4.25 | 2026-09-29 | Filtrage des objets « stratégiques » et noms localisés |
-| §4.26 | 2026-09-29 | Correctifs suite au test d'Adrien : plus aucun objet trouvé, talents non traduits |
+| §4.26 | 2026-09-29 | Correctifs suite au test en jeu : plus aucun objet trouvé, talents non traduits |
 | §4.27 | 2026-09-29 | Couverture de la liste d'objets + traduction des talents oubliée dans le panneau de détail |
 | §4.28 | 2026-09-29 | Recherche Objet/Capacité moins stricte : mots-clés dans n'importe quel ordre |
 | §4.29 | 2026-09-29 | Nature/nom/objet non traduits dans le panneau de détail ; confirmation objets manquants |
@@ -102,7 +102,7 @@
 
 ### 4.1 Heartbeat backend (Phase 0 groundwork)
 
-**Désactivé par défaut** (Adrien : 2026-09-26, pour ne pas spammer le chat par défaut). Taper
+**Désactivé par défaut** (2026-09-26, pour ne pas spammer le chat par défaut). Taper
 `/phantasmon toggle-ping` pour l'activer/désactiver pour la session de jeu en cours (pas persisté). Une
 fois activé, le mod envoie un appel `GET /health` au backend **toutes les 30 secondes** et affiche le
 résultat dans le chat du joueur (préfixe `[Phantasmon]`). Le ping s'arrête aussi automatiquement à la
@@ -161,7 +161,7 @@ affiché.
 
 ### 4.3 Pokémon — création (import Showdown), PC, édition (Phase 6)
 
-**Approche "tout en commandes" (Adrien, 2026-09-26)** : pas d'écran graphique pour l'instant (PC/éditeur
+**Approche "tout en commandes" (2026-09-26)** : pas d'écran graphique pour l'instant (PC/éditeur
 visuel), tout passe par `/phantasmon pokemon *`. Nécessite d'être connecté (`/phantasmon login`).
 
 - `/phantasmon pokemon import` — lit le **presse-papiers** (pas un argument de commande, le chat Minecraft
@@ -267,7 +267,7 @@ mais pas garanties sans test réel) :
 **Amélioration prévue, pas encore faite** : le Ghost se téléporte exactement sur les coordonnées du
 propriétaire à chaque mise à jour (~1×/s), donc il apparaît superposé au joueur plutôt que de se
 déplacer naturellement à côté. Une vraie IA de vagabondage autour du propriétaire est prévue plus tard
-(demande d'Adrien, 2026-09-26) — pas dans le périmètre de cette passe.
+(demande du 2026-09-26) — pas dans le périmètre de cette passe.
 
 ### 4.5 Trade — proposer/accepter/annuler (Phase 8)
 
@@ -295,7 +295,7 @@ Nécessite deux joueurs connectés (`/phantasmon login`), chacun avec au moins u
 ### 4.6 HUD graphique — écran PC (2026-09-27, première passe)
 
 **Premier écran graphique du mod** (pas une commande) : ouvert via `/phantasmon pc`, modelé sur
-`Documentation/prototype_pc.html`. Périmètre volontaire de cette passe (choix Adrien) : grille PC 6×5 +
+`Documentation/prototype_pc.html`. Périmètre volontaire de cette passe (choix retenu) : grille PC 6×5 +
 équipe + panneau de détail + glisser-déposer (déplacer/échanger) + suppression. **La modale d'édition
 complète (formulaire IVs/EVs/capacités, ré-import Showdown) est explicitement reportée à une passe
 suivante** — le bouton "Éditer" affiche pour l'instant un message indiquant que ce n'est pas encore
@@ -304,7 +304,7 @@ disponible.
 **Fidélité visuelle** : approximation assumée, pas une réplique pixel-perfect du prototype HTML/CSS.
 `GuiGraphics` (rendu Minecraft vanilla) n'a pas d'équivalent natif au flou/glow/`clip-path`/fond animé
 "lava lamp" du prototype (esthétique "wisp" glassmorphism) — remplacé ici par des panneaux plats avec
-bordure cyan. Accepté explicitement par Adrien avant l'implémentation (question posée en amont).
+bordure cyan. Accepté explicitement avant l'implémentation (question posée en amont).
 
 **Icônes Pokémon réelles** : pas des sprites plats, mais le vrai mini-modèle 3D animé de Cobblemon
 (`PokemonGuiUtilsKt.drawProfilePokemon`), la même API utilisée par l'écran PC natif de Cobblemon
@@ -331,11 +331,11 @@ réflexion (`PhantasmonPcScreen.drawProfilePokemonDefault()`), sans changer le c
 8. Bouton "Éditer" → doit juste afficher un message "arrivera dans une passe suivante", sans planter.
 
 **Non testé par Claude** (pas d'accès visuel/in-game) : rendu effectif des modèles 3D dans les slots
-(taille/position peuvent nécessiter un ajustement après un premier retour visuel d'Adrien), lisibilité du
+(taille/position peuvent nécessiter un ajustement après un premier retour visuel), lisibilité du
 texte dans le panneau de détail selon la résolution d'écran, comportement du glisser-déposer au clic très
 rapide. À valider en jeu avant de considérer cette passe définitivement close.
 
-**Bug réel trouvé et corrigé lors du premier test d'Adrien (2026-09-27)** : `/phantasmon pc` n'affichait
+**Bug réel trouvé et corrigé lors du premier test en jeu (2026-09-27)** : `/phantasmon pc` n'affichait
 rigoureusement rien (jeu inchangé), alors que le log confirmait bien l'exécution de la commande et un appel
 réseau réussi (`GET /players/.../pokemon -> 200`), et que FancyMenu loggait même l'enregistrement de
 l'écran. Cause réelle, confirmée en décompilant `ChatScreen.keyPressed` : après avoir exécuté la commande
@@ -347,7 +347,7 @@ appelé depuis `PhantasmonClient`'s `ClientTickEvents.END_CLIENT_TICK`, déjà u
 que d'appeler `setScreen` directement dans le handler de commande — piège classique Fabric pour toute commande
 qui ouvre un écran graphique, à garder en tête pour toute future commande de ce type.
 
-**Premier retour visuel d'Adrien (2026-09-27, écran fonctionnel mais "très moche et brut")** : capture d'écran
+**Premier retour visuel (2026-09-27, écran fonctionnel mais "très moche et brut")** : capture d'écran
 en jeu comparée au template a révélé de vrais défauts corrigés dans la foulée, pas juste la limite CSS déjà
 actée :
 - **Icône 3D qui débordait de la case** — cause réelle trouvée en comparant avec le bytecode décompilé de
@@ -364,9 +364,9 @@ actée :
   et nom traduit réels, pas une table couleur maison), avec un choix automatique texte noir/blanc selon la
   luminosité du fond pour rester lisible. En-têtes de section (IVs/EVs/Capacités) recolorés en cyan clair au
   lieu du blanc plat.
-- **Non revérifié visuellement par Claude** (toujours pas d'accès au jeu) — à reconfirmer par Adrien.
+- **Non revérifié visuellement par Claude** (toujours pas d'accès au jeu) — à reconfirmer en jeu.
 
-**Enrichissement du panneau de détail (2026-09-27)**, à la demande d'Adrien : type téra, Hidden Power, nature
+**Enrichissement du panneau de détail (2026-09-27)**, sur demande : type téra, Hidden Power, nature
 avec bonus/malus, et types des capacités colorés.
 - **Aucune API externe nécessaire** — Cobblemon expose déjà tout ça localement : `Moves.getByName(id)` →
   `MoveTemplate.getElementalType()` pour le type d'une capacité (Cobblemon doit forcément connaître cette
@@ -428,7 +428,7 @@ dans les vrais jeux et sur Pokémon Showdown lui-même.
 
 **Non testé par Claude** (pas d'accès visuel) : disposition exacte du formulaire (chevauchements possibles
 selon la résolution), lisibilité des flèches de cycle nature/téra, ergonomie générale du formulaire à
-valider par Adrien avant de considérer cette passe close.
+valider en jeu avant de considérer cette passe close.
 
 **Corrections d'ergonomie suite au premier test (2026-09-27)** : le formulaire débordait sous l'écran
 (bouton Enregistrer inaccessible), et les flèches `<`/`>` pour nature/type téra n'étaient pas ergonomiques.
@@ -441,7 +441,7 @@ valider par Adrien avant de considérer cette passe close.
   referme la liste, cliquer ailleurs referme sans rien changer. Premier widget "menu déroulant" du mod —
   Minecraft n'a pas de widget combo-box natif, implémenté ici comme une petite liste custom dessinée en
   dernier (donc par-dessus) plutôt qu'un vrai widget dans la liste de rendu de l'écran.
-- **Non retesté visuellement** — à confirmer par Adrien avant de passer réellement aux textures.
+- **Non retesté visuellement** — à confirmer en jeu avant de passer réellement aux textures.
 
 ### 4.8 Vraies textures pour le menu PC (2026-09-27, premier passage)
 
@@ -461,7 +461,7 @@ remplace tous les `fill()+renderOutline()` des 3 panneaux), `slot`/`slot_hover`/
 `button_red`/`button_red_hover.png` (bouton rouge, utilisé pour "Supprimer" — n'existait pas avant, tous les
 boutons étaient cyan).
 
-**Périmètre de cette passe** : uniquement l'écran PC principal (`PhantasmonPcScreen`), à la demande d'Adrien
+**Périmètre de cette passe** : uniquement l'écran PC principal (`PhantasmonPcScreen`), sur demande
 ("on commence par le menu PC"). L'écran d'édition (`PhantasmonPcEditScreen`) garde son style plat pour
 l'instant — passe suivante si demandé.
 
@@ -471,13 +471,13 @@ le resource pack) — nécessiterait de récupérer le fichier de police ; le ha
 hors du panneau (CSS `box-shadow` externe, non reproductible dans une texture nine-slice qui ne peut dessiner
 que dans ses propres limites) ; le fond animé "lava lamp" teinté par type.
 
-**Non testé par Claude** (pas d'accès visuel) — à valider par Adrien : le rendu réel des dégradés/bordures en
+**Non testé par Claude** (pas d'accès visuel) — à valider en jeu : le rendu réel des dégradés/bordures en
 jeu, la lisibilité du texte par-dessus les nouvelles textures, et si `blitSprite` applique bien le nine-slice
 comme attendu (comportement vérifié uniquement par lecture de l'API, jamais vu s'exécuter).
 
 ### 4.9 Refonte du layout — panneau unique + boîte carrée + sous-boîtes (2026-09-27)
 
-**Retour de test d'Adrien après les textures** : le menu devait tenir dans **un seul panneau englobant**
+**Retour de test après les textures** : le menu devait tenir dans **un seul panneau englobant**
 (au lieu de 3 panneaux séparés) contenant 3 zones (détail à gauche | boîte PC au milieu | équipe à droite) ;
 la boîte PC doit garder des **slots toujours carrés** (le ratio grille ne varie jamais) et être centrée ;
 en largeur, la grille prend au moins 50% du panneau, le détail 35%, l'équipe le reste ; les slots d'équipe
@@ -510,7 +510,7 @@ quelle résolution.
 
 **Non testé par Claude** (pas d'accès visuel) — en particulier si les proportions de sous-boîtes calculées
 suffisent réellement à éviter tout débordement de texte à toutes les résolutions/échelles GUI réalistes ; à
-confirmer par Adrien, avec des ajustements de proportions probables si un débordement persiste quelque part.
+confirmer en jeu, avec des ajustements de proportions probables si un débordement persiste quelque part.
 
 ### 4.10 Deuxième round de rectifications détaillées (2026-09-27)
 
@@ -528,7 +528,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
   ligne. Les sous-boîtes "Stats" et "Capacités" ont été fusionnées en une seule. Les IVs s'affichent comme
   "IVs parfaits (31)" si les 6 stats valent 31 ; les EVs omettent silencieusement toute stat à 0 (et
   affichent "Aucun EV investi" si les 6 sont à 0).
-- **Non testé par Claude** — à reconfirmer par Adrien, notamment le rendu exact du carré d'équipe et le
+- **Non testé par Claude** — à reconfirmer en jeu, notamment le rendu exact du carré d'équipe et le
   positionnement niveau/objet sur le modèle 3D.
 
 ### 4.11 Troisième round de rectifications détaillées (2026-09-27)
@@ -547,7 +547,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
     ordre précis (avant : Nature+Talent puis Téra+P.Cachée, 2 par ligne).
   - Les libellés "IVs"/"EVs" sont maintenant sur la **même ligne** que leurs valeurs (avant : leur propre
     ligne au-dessus).
-- **Non testé par Claude** — à reconfirmer par Adrien.
+- **Non testé par Claude** — à reconfirmer en jeu.
 
 ### 4.12 Quatrième round + fond teinté par type + transparence du panneau racine (2026-09-27)
 
@@ -558,7 +558,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
   l'espace entre le bord gauche de la boîte et le carré (les deux utilisent `teamPad`, avant l'un valait 8px
   et l'autre 6px).
 - **Boîte PC** : bouton "Importer" remonté de 2px.
-- **Fond teinté par type** (nouveau, demandé par Adrien) : la zone "écran" du modèle 3D est maintenant
+- **Fond teinté par type** (nouveau, demandé après test) : la zone "écran" du modèle 3D est maintenant
   teintée avec la ou les couleurs de type réelles de l'espèce (`Species.getPrimaryType()`/`getSecondaryType()`,
   déjà utilisées pour les badges) — un type unique donne un fond uni, deux types donnent un **dégradé
   diagonal**. Minecraft n'a pas de dégradé diagonal natif (`fillGradient` ne fait que haut→bas) ; contourné en
@@ -575,7 +575,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
 
 ### 4.13 Retrait du dégradé, panneau racine uni, recentrage des modèles 3D (2026-09-27)
 
-- **Fond dégradé par type retiré** — jugé mauvaise idée par Adrien après coup. `renderTypeTintedBackground`/
+- **Fond dégradé par type retiré** — jugé mauvaise idée après coup. `renderTypeTintedBackground`/
   `fillDiagonalGradient` supprimés entièrement, la zone "écran" n'a plus aucun fond propre (transparente sur
   le panneau racine en dessous).
 - **"Dallage" sur le panneau racine corrigé** — cause probable : `panel_root.png` contenait un dégradé
@@ -612,7 +612,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
 - **Menus déroulants toujours au-dessus** : déjà garanti par l'ordre de dessin (le rendu du menu déroulant a
   toujours lieu en tout dernier, après `super.render(...)` qui dessine tous les widgets) — vérifié et
   conservé tel quel dans la réécriture.
-- **Non testé par Claude** — à confirmer par Adrien, en particulier le rendu des boutons reskinnés et
+- **Non testé par Claude** — à confirmer en jeu, en particulier le rendu des boutons reskinnés et
   l'alignement des libellés inline.
 
 ### 4.15 Correctifs suite au premier test avec captures (2026-09-27)
@@ -624,7 +624,7 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
   (4.5f/12.6f, déjà bien centrée) et en appliquant l'agrandissement ×3 **après coup**, via
   `PoseStack.scale(3,3,1)` autour du point déjà centré — un simple zoom visuel qui ne peut pas introduire de
   décalage, contrairement à un paramètre interne dont on ne maîtrise pas la géométrie exacte.
-- **Chevauchement "EVs"/"Capacités" sous les champs au-dessus** (visible sur la capture d'Adrien) : la
+- **Chevauchement "EVs"/"Capacités" sous les champs au-dessus** (visible sur la capture de test) : la
   cause était un calcul d'espacement qui ne correspondait pas à la vraie hauteur des champs (16px) — l'ancien
   code avançait d'une quantité fixe (`ROW_H`) au lieu de dériver la position du label suivant de la position
   et hauteur réelles du champ précédent. Corrigé en calculant chaque étape à partir de la précédente
@@ -640,12 +640,12 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
   fond du menu déroulant (couleur unie) utilisaient deux pipelines différents. Corrigé en appelant
   `graphics.flush()` juste avant de dessiner le menu déroulant, forçant tout ce qui précède à être
   réellement soumis avant.
-- **Non testé par Claude** — à reconfirmer par Adrien, en particulier si `flush()` résout bien le problème
+- **Non testé par Claude** — à reconfirmer en jeu, en particulier si `flush()` résout bien le problème
   d'ordre d'affichage (technique jamais vue s'exécuter).
 
 ### 4.16 Vraie cause du décentrage 3D trouvée, chevauchement IVs corrigé (2026-09-27)
 
-- **Chevauchement "IVs"/"HP"** (capture d'Adrien) : le titre "IVs (0-31)" et le libellé "HP" de la première
+- **Chevauchement "IVs"/"HP"** (capture de test) : le titre "IVs (0-31)" et le libellé "HP" de la première
   colonne étaient dessinés strictement à la même position (`y` identique, `x` identique pour HP puisque
   index 0) — collision totale, DEF/SPA/SPD/SPE apparaissant ensuite sur la même ligne que le titre au lieu
   d'une ligne en dessous. Corrigé en mettant les libellés de colonnes (HP/ATK/DEF/SPA/SPD/SPE) sur leur
@@ -664,18 +664,18 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
 - **Non testé par Claude** — cette fois la correction est motivée par une réplication fidèle du code source
   réel de Cobblemon (pas une nouvelle supposition), donc la confiance sur le centrage est plus élevée qu'avant,
   mais reste à confirmer ; la taille absolue (`SLOT_ENLARGE`/`DETAIL_ENLARGE`) est un réglage arbitraire à
-  ajuster selon le retour d'Adrien.
+  ajuster selon les retours.
 
 ### 4.17 Deux bugs persistants, corrigés différemment (2026-09-27)
 
-- **Modèles 3D en bas au lieu d'être centrés** : information précieuse d'Adrien ("ils sont bien en bas
+- **Modèles 3D en bas au lieu d'être centrés** : information précieuse du test ("ils sont bien en bas
   maintenant") — ça confirme que le modèle s'étend **vers le bas** depuis son point d'ancrage, pas
   symétriquement. Ancrer au centre vertical de la case pousse donc mécaniquement le modèle sous le centre.
   Remplacé par un ratio ajustable `ICON_ANCHOR_RATIO` (0.2 = 20% depuis le haut de la case, au lieu de 0.5 =
   centre) — une seule constante à ajuster si le prochain retour dit encore "trop bas"/"trop haut", plutôt que
   de redériver toute la géométrie à chaque fois.
 - **Menu déroulant toujours derrière le texte des boutons/champs, même après `flush()`** : le `flush()`
-  n'a pas suffi (confirmé par le retour d'Adrien), signe que le système de lots de rendu de `GuiGraphics` ne
+  n'a pas suffi (confirmé par le test en jeu), signe que le système de lots de rendu de `GuiGraphics` ne
   respecte pas un simple ordre d'appel + flush pour le texte dans ce cas précis. Solution plus robuste :
   les widgets (`EditBox`/boutons) sont maintenant enregistrés via `addWidget` (saisie/focus uniquement, pas de
   rendu automatique) au lieu de `addRenderableWidget`, et rendus **manuellement** dans une seule boucle
@@ -683,10 +683,10 @@ confirmer par Adrien, avec des ajustements de proportions probables si un débor
   de traitement par lots de Minecraft, l'ordre est garanti par une seule boucle séquentielle plutôt que par
   des hypothèses sur le pipeline de rendu.
 - **Non testé par Claude** — ces deux corrections sont les plus robustes tentées jusqu'ici (l'une basée sur
-  un retour très informatif d'Adrien sur la direction du décalage, l'autre en éliminant complètement la
+  un retour de test très informatif sur la direction du décalage, l'autre en éliminant complètement la
   dépendance au pipeline de rendu interne plutôt que d'essayer de le contraindre), mais restent à confirmer.
 
-### 4.18 Diagnostic précis grâce aux captures d'Adrien (2026-09-27)
+### 4.18 Diagnostic précis grâce aux captures du jeu (2026-09-27)
 
 Deux captures très utiles (grille du PC avec modèles visibles, menu déroulant Nature ouvert) ont permis un
 diagnostic exact au lieu de deviner :
@@ -707,8 +707,8 @@ diagnostic exact au lieu de deviner :
 
 ### 4.19 Menu déroulant confirmé résolu ; vraie direction du ratio d'ancrage trouvée (2026-09-27)
 
-- **Menu déroulant** : confirmé résolu par Adrien.
-- **Ratio d'ancrage 3D** : à 1.0 (suivant une suggestion d'Adrien), les modèles disparaissent complètement du
+- **Menu déroulant** : confirmé résolu en jeu.
+- **Ratio d'ancrage 3D** : à 1.0 (suivant une suggestion), les modèles disparaissent complètement du
   cadre — donnée précieuse qui confirme sans ambiguïté le sens de la relation : **augmenter** le ratio
   déplace le modèle **vers le bas** (cohérent avec 0.5 qui donnait déjà "tout en bas"). Le ratio 0.2 allait
   donc dans le bon sens mais pas assez loin. Recalé sur la vraie référence Cobblemon décompilée plutôt que de
@@ -717,7 +717,7 @@ diagnostic exact au lieu de deviner :
 - **Nom du Pokémon retiré du menu Équipe** : n'affiche plus que le modèle 3D dans son slot carré, plus de
   texte "espèce Nv.X" à droite.
 - **Non testé par Claude** — la nouvelle valeur du ratio est motivée par la référence réelle de Cobblemon
-  (pas une nouvelle supposition arbitraire), donc plus fiable a priori, mais reste à confirmer par Adrien.
+  (pas une nouvelle supposition arbitraire), donc plus fiable a priori, mais reste à confirmer en jeu.
 
 ### 4.20 Boîte équipe redimensionnée, panneau racine compacté, nouvel ajustement 3D (2026-09-27)
 
@@ -728,19 +728,19 @@ diagnostic exact au lieu de deviner :
   racine est désormais dimensionné à la taille réelle de son contenu** (colonne détail + grille + boîte
   équipe empaquetées) plutôt qu'étiré à la largeur de l'écran — le panneau entier est donc plus compact,
   comme demandé.
-- **Modèles 3D toujours pas centrés au ratio 0.03** : retour très informatif d'Adrien — à ce ratio (quasiment
+- **Modèles 3D toujours pas centrés au ratio 0.03** : retour de test très informatif — à ce ratio (quasiment
   le bord haut), le **haut du modèle est rogné par le bord du slot**, et la partie visible restante paraît
   quand même basse. Ça révèle que le modèle s'étend à la fois au-dessus et en dessous de son point d'ancrage
   (pas uniquement vers le bas comme supposé), donc ancrer pile au bord le fait déborder. Ratio remonté à
   0.25 (entre les deux extrêmes testés), combiné à une **réduction de la taille** des modèles
   (`SLOT_ENLARGE` 3→2, `DETAIL_ENLARGE` 7→5) pour laisser plus de marge avant qu'un bord ne rogne quoi que ce
   soit.
-- **Non testé par Claude** — à confirmer par Adrien.
+- **Non testé par Claude** — à confirmer en jeu.
 
 ### 4.21 Commande de debug temporaire pour le ratio d'ancrage 3D (2026-09-27)
 
-Plusieurs rounds de devinette à l'aveugle sur le centrage vertical des modèles 3D n'ont pas convergé. Adrien
-a demandé une commande in-game pour régler la valeur lui-même en direct plutôt que de continuer les
+Plusieurs rounds de devinette à l'aveugle sur le centrage vertical des modèles 3D n'ont pas convergé. Une
+commande in-game a été demandée pour régler la valeur en direct plutôt que de continuer les
 allers-retours capture d'écran/ajustement de code.
 
 - **`/phantasmon debug iconanchor <ratio>`** (nombre décimal, ex. `0.4`) — modifie en direct le ratio
@@ -749,12 +749,12 @@ allers-retours capture d'écran/ajustement de code.
 - **`/phantasmon debug iconanchor`** (sans argument) — affiche la valeur actuelle.
 - `PhantasmonPcScreen.ICON_ANCHOR_RATIO` (constante `final`) est devenu `iconAnchorRatio` (champ statique
   modifiable), avec `setIconAnchorRatio(float)`/`getIconAnchorRatio()` publics.
-- **Cette commande est temporaire** — dès qu'Adrien communique la valeur idéale trouvée en jeu, elle sera
+- **Cette commande est temporaire** — dès que la valeur idéale est trouvée en jeu, elle sera
   supprimée (`PhantasmonCommands`) et le champ redeviendra une constante `final` avec cette valeur.
 
 ### 4.22 Ratio final trouvé, commande retirée, finitions du panneau de présentation (2026-09-27)
 
-- **Ratio d'ancrage final** : `-0.1`, trouvé par Adrien lui-même en jeu via la commande de debug. Champ
+- **Ratio d'ancrage final** : `-0.1`, trouvé en jeu via la commande de debug. Champ
   redevenu une constante `final` (`ICON_ANCHOR_RATIO`), commande `/phantasmon debug iconanchor` supprimée.
 - **Le modèle 3D peut désormais déborder de sa boîte** dans le panneau de présentation (plus de `scissor`
   autour de lui) — contrairement aux slots de la grille/équipe qui gardent le leur pour ne pas déborder sur
@@ -764,7 +764,7 @@ allers-retours capture d'écran/ajustement de code.
 - **Indicateur chromatique** : le suffixe "*" dans le nom est retiré, remplacé par une **petite icône étoile**
   (nouvelle texture `star.png`, un pentagone doré généré en pixel art) affichée dans le coin supérieur droit
   de la zone du modèle 3D.
-- **Non testé par Claude** — à confirmer par Adrien.
+- **Non testé par Claude** — à confirmer en jeu.
 
 ### 4.23 Badges à droite, ratio 3D indépendant pour l'écran, icône d'objet réelle (2026-09-27)
 
@@ -779,7 +779,7 @@ allers-retours capture d'écran/ajustement de code.
   espèces/capacités sont déjà résolues ailleurs dans ce fichier — pas une icône générique). Les icônes
   d'objets Minecraft se rendent toujours en 16×16 fixe ; mise à l'échelle ici via le pose stack pour
   correspondre à la hauteur de la police du nom de l'objet, comme demandé.
-- **Non testé par Claude** — à confirmer par Adrien, en particulier si les objets tenus utilisent bien le
+- **Non testé par Claude** — à confirmer en jeu, en particulier si les objets tenus utilisent bien le
   namespace `cobblemon:` (sinon l'icône restera absente, silencieusement, pour ces objets-là).
 
 ---
@@ -814,8 +814,7 @@ allers-retours capture d'écran/ajustement de code.
   c'est une dépendance de compilation uniquement, `fabric-language-kotlin` reste la seule copie chargée en
   jeu.
 - **Non testé par Claude** — `./gradlew build` passe (compilation + tests unitaires), mais tout le flux visuel
-  (ouverture des menus, recherche, exclusion des doublons de capacités, sauvegarde) reste à valider en jeu par
-  Adrien.
+  (ouverture des menus, recherche, exclusion des doublons de capacités, sauvegarde) reste à valider en jeu.
 
 ---
 
@@ -844,16 +843,16 @@ allers-retours capture d'écran/ajustement de code.
   l'anglais si aucune traduction FR n'existe pour cette clé côté Cobblemon) — l'id brut reste stocké/utilisé
   en interne, seul l'affichage change. La recherche (Objet/Capacités) filtre maintenant sur l'id **ou** le
   nom affiché, pour retrouver un objet aussi bien en tapant son id anglais que son nom localisé.
-- **Non testé par Claude** — à confirmer par Adrien : que le filtre `HeldItemEffectComponent` exclut bien
+- **Non testé par Claude** — à confirmer en jeu : que le filtre `HeldItemEffectComponent` exclut bien
   les objets non-stratégiques attendus sans exclure un vrai objet de combat par erreur, et que les noms
   affichés sont corrects en jeu.
 - **⚠️ Correction** : les deux points ci-dessus se sont révélés faux à l'usage — voir §4.26.
 
 ---
 
-### 4.26 Correctifs suite au test d'Adrien : plus aucun objet trouvé, talents non traduits (2026-09-29)
+### 4.26 Correctifs suite au test en jeu : plus aucun objet trouvé, talents non traduits (2026-09-29)
 
-- **Objets — le filtre `HeldItemEffectComponent` du §4.25 ne renvoyait rien du tout** (testé par Adrien, en
+- **Objets — le filtre `HeldItemEffectComponent` du §4.25 ne renvoyait rien du tout** (testé en jeu, en
   français comme en anglais). Ce composant n'est en fait pas posé comme composant par défaut sur les
   `Item` (`Item.components()` renvoyait toujours `null` pour lui) — mauvaise piste. La vraie source de
   vérité, trouvée en décompilant le jar Cobblemon : le tag d'objet vanilla **`#cobblemon:held/is_held_item`**
@@ -866,13 +865,13 @@ allers-retours capture d'écran/ajustement de code.
   l'import Showdown, donc les deux chemins (import Showdown / sélection manuelle dans l'éditeur) restent
   cohérents entre eux.
 - **Talents affichés sous forme `cobblemon.ability.<id>`** : `AbilityTemplate.getDisplayName()` ne renvoie
-  pas un nom résolu mais la **clé de traduction brute** (confirmé par décompilation + par ce qu'Adrien a vu
+  pas un nom résolu mais la **clé de traduction brute** (confirmé par décompilation + par ce qui s'affichait
   à l'écran). Corrigé en enveloppant cette clé dans `Component.translatable(...).getString()` avant de
   l'afficher — exactement ce que Minecraft fait pour n'importe quelle traduction. Les capacités
   (`MoveTemplate.getDisplayName()`) n'avaient pas ce problème : cette méthode-là renvoie directement un
-  `Component` déjà traduit, pas une clé brute — d'où le retour d'Adrien confirmant que les capacités
+  `Component` déjà traduit, pas une clé brute — d'où le test en jeu confirmant que les capacités
   fonctionnaient bien dès le premier essai.
-- **Non testé par Claude** — à confirmer par Adrien en jeu : la liste d'objets n'est plus vide et ne contient
+- **Non testé par Claude** — à confirmer en jeu : la liste d'objets n'est plus vide et ne contient
   que des objets de combat réels, et les talents s'affichent maintenant en toutes lettres.
 
 ---
@@ -887,7 +886,7 @@ allers-retours capture d'écran/ajustement de code.
   18 objets, `cobblemon:fire_gem` et consorts) existent bel et bien et sont bien listées dans ce tag via une
   référence imbriquée (`#cobblemon:type_gems`), tout comme les graines de terrain (`#cobblemon:held/terrain_seeds`
   — Graine Électrique, etc.). Comme le picker était entièrement vide au moment du test précédent (§4.26, avant
-  correction), Adrien n'a pas pu les voir non plus — elles devraient maintenant apparaître avec le reste. Si
+  correction), elles n'ont pas pu être vues non plus — elles devraient maintenant apparaître avec le reste. Si
   jamais Cobblemon ajoute la Méga-Évolution/les capacités Z dans une future version, il suffira de mettre à
   jour la version de Cobblemon utilisée : `CobblemonHeldItems` suit automatiquement ce tag, aucun changement de
   code nécessaire.
@@ -898,7 +897,7 @@ allers-retours capture d'écran/ajustement de code.
   `Abilities.get(id)` puis traduit sa clé brute avec `Component.translatable(...)`, à l'identique de ce qui se
   fait déjà pour les capacités dans ce même panneau (`Moves.INSTANCE.getByName` + `MoveTemplate.getDisplayName()`,
   qui lui renvoie directement un `Component` déjà traduit).
-- **Non testé par Claude** — à confirmer par Adrien : le talent s'affiche bien traduit sur l'écran de détail, et
+- **Non testé par Claude** — à confirmer en jeu : le talent s'affiche bien traduit sur l'écran de détail, et
   les Gemmes/graines apparaissent désormais dans le sélecteur d'objet.
 
 ---
@@ -906,7 +905,7 @@ allers-retours capture d'écran/ajustement de code.
 ### 4.28 Recherche Objet/Capacité moins stricte : mots-clés dans n'importe quel ordre (2026-09-29)
 
 - **Problème** : la recherche des menus Objet/Capacités utilisait un simple `String.contains(query)` sur la
-  chaîne entière — il fallait donc taper le nom exact dans le bon ordre. Exemple concret d'Adrien : l'objet
+  chaîne entière — il fallait donc taper le nom exact dans le bon ordre. Exemple concret : l'objet
   s'appelle « Energy Booster » (l'ordre réel du nom anglais), donc taper « Booster Energy » (l'ordre le plus
   naturel en français) ne trouvait rien.
 - **Correctif** : nouvelle méthode `matchesSearch(id, displayName)` — la requête est découpée en mots
@@ -914,7 +913,7 @@ allers-retours capture d'écran/ajustement de code.
   n'importe quel ordre. Donc « Booster Energy », « Energy Booster » ou juste « Boo » trouvent tous le même
   objet. S'applique aux deux seuls menus qui ont une recherche (Objet, Capacités) — Talent/Nature/Type téra
   n'en ont pas besoin (listes courtes).
-- **Non testé par Claude** — à confirmer par Adrien en jeu.
+- **Non testé par Claude** — à confirmer en jeu.
 
 ---
 
@@ -944,22 +943,22 @@ allers-retours capture d'écran/ajustement de code.
   capacités Z à ce jour), pas quelque chose que `CobblemonHeldItems`/le tag `is_held_item` filtrerait par
   erreur. Si une version plus récente de Cobblemon les ajoute un jour, ils apparaîtront automatiquement dans
   le sélecteur sans changement de code (le tag est suivi dynamiquement) — seule une mise à jour de
-  `cobblemon_version` dans `gradle.properties` serait nécessaire, à discuter avec Adrien le moment venu (ça
+  `cobblemon_version` dans `gradle.properties` serait nécessaire, à décider le moment venu (ça
   touche la compatibilité de version Minecraft/Cobblemon globale du mod, pas juste ce menu).
-- **Non testé par Claude** — à confirmer par Adrien en jeu pour les 3 traductions.
+- **Non testé par Claude** — à confirmer en jeu pour les 3 traductions.
 
 ---
 
 ### 4.30 Premier test multijoueur réel : URL du backend pointée sur la machine dev (2026-09-29)
 
 - **Contexte** : premier vrai test à deux clients. Setup actuel (temporaire, pas propre — assumé) :
-  machine dev (`100.116.43.32` en IP Tailscale) fait tourner le backend + Postgres + un client
-  Minecraft (`MystAria_`) ; machine "production-server" (`100.106.248.73`, tunnel SSH/Tailscale, voir
+  machine dev (`192.0.2.10` en IP Tailscale) fait tourner le backend + Postgres + un client
+  Minecraft (`MystAria_`) ; machine "production-server" (`192.0.2.30`, tunnel SSH/Tailscale, voir
   `Phantasmon-Backend/Documentation/SERVER_AGENT_BRIEFING.md`) fait tourner un 2e client Minecraft
-  (`TheMashen`) et possède elle aussi les repos + un service NSSM pour le backend, **mais ce backend-là
+  (`TestPlayer2`) et possède elle aussi les repos + un service NSSM pour le backend, **mais ce backend-là
   n'est volontairement pas utilisé pour l'instant** — les deux clients doivent parler au même backend
   (celui de la machine dev) pour partager les mêmes joueurs/échanges/présence.
-- **`BackendConfig.BASE_URL`** changé de `http://localhost:8080` vers `http://100.116.43.32:8080` —
+- **`BackendConfig.BASE_URL`** changé de `http://localhost:8080` vers `http://192.0.2.10:8080` —
   sinon le client tournant sur la machine serveur aurait tenté de parler à *son propre* localhost (donc
   au backend NSSM, avec une base Postgres complètement séparée), rendant tout partage de données
   impossible entre les deux joueurs. Toujours une seule constante en dur (pas encore configurable côté
@@ -975,14 +974,14 @@ allers-retours capture d'écran/ajustement de code.
   deux dossiers `mods/` (local `Cobblemon Academy 2.0`, serveur `Cobblemon Academy 2.0 - Copie`),
   nettoyant l'ancien jar à chaque fois. Un redémarrage du jeu déjà lancé est nécessaire pour charger le
   nouveau jar.
-- **Non testé par Claude** — à confirmer par Adrien : connexion effective entre les deux comptes,
+- **Non testé par Claude** — à confirmer en jeu : connexion effective entre les deux comptes,
   visibilité mutuelle des Ghost Pokémon, échanges.
 
 ---
 
 ### 4.31 Bug réel trouvé au 1er test : le sendout ne se propage pas à l'autre joueur (2026-09-29)
 
-- **Symptôme observé par Adrien** : après `/phantasmon sendout`, le log backend affiche
+- **Symptôme observé en jeu** : après `/phantasmon sendout`, le log backend affiche
   `broadcasting to 0 group member(s) + self` — l'autre joueur, pourtant dans le même monde, ne voit rien.
 - **Cause réelle, confirmée par les logs** : les deux joueurs rejoignent avec un `server_fingerprint`
   différent. Celui qui héberge la partie (`Minecraft.isLocalServer() == true`, c'est lui qui a fait
@@ -1006,9 +1005,9 @@ allers-retours capture d'écran/ajustement de code.
   tape `/phantasmon debug fingerprint memetest` (la **même** valeur des deux côtés), 2) **quitter le monde
   et le rejoindre** (pas juste re-taper `/phantasmon login`, qui ne fait rien si déjà connecté) pour
   déclencher un nouveau cycle de connexion qui enverra le fingerprint forcé.
-- **Non testé par Claude** — correctif écrit et déployé (build+tests verts) suite au retour d'Adrien, mais
+- **Non testé par Claude** — correctif écrit et déployé (build+tests verts) suite au retour de test, mais
   pas encore confirmé en jeu.
-- **Mise à jour (2026-09-29) — override persisté sur disque** : Adrien a demandé que la valeur forcée
+- **Mise à jour (2026-09-29) — override persisté sur disque** : il a été demandé que la valeur forcée
   s'applique automatiquement après chaque login, sans avoir à retaper la commande à chaque reconnexion.
   L'override est maintenant écrit dans un simple fichier texte du dossier de config du mod
   (`config/phantasmon-fingerprint-override.txt`, une valeur brute, pas de JSON — c'est un réglage de test
@@ -1023,7 +1022,7 @@ allers-retours capture d'écran/ajustement de code.
 
 ### 4.32 Raccourcis clavier PC/sendout, et sendout simplifié (2026-09-29)
 
-- **Contexte** : suite au retour d'Adrien sur la lourdeur des UUID en trade, deux améliorations
+- **Contexte** : suite au retour sur la lourdeur des UUID en trade, deux améliorations
   d'ergonomie indépendantes du sujet trade lui-même.
 - **`/phantasmon sendout` ne prend plus d'UUID** — il sort systématiquement le Pokémon actuellement à
   l'**emplacement 1 de l'équipe** (`PokemonCommandHandler.sendOutTeamLead`). Pour sortir un autre
@@ -1046,14 +1045,14 @@ allers-retours capture d'écran/ajustement de code.
   mod. L'ajouter de force nécessiterait un Mixin dans les classes internes de Cobblemon
   (`InteractWheelGuiFactoryKt`/`InteractWheelGUI`) — techniquement possible (vérifié par décompilation)
   mais fragile (peut casser silencieusement à chaque mise à jour de Cobblemon) et ce serait le tout
-  premier Mixin de ce mod. **Idée mise de côté, intéressante pour Adrien, mais pas implémentée** — le
+  premier Mixin de ce mod. **Idée mise de côté, intéressante, mais pas implémentée** — le
   raccourci clavier dédié ci-dessus est le choix retenu pour l'instant à la place d'une option dans la
   roue Cobblemon. Le vrai menu "Ghost Trade" (interface où les deux joueurs choisissent leurs Pokémon et
   valident ensemble) reste à concevoir — c'est une fonctionnalité bien plus grosse qu'un raccourci
   (négociation en temps réel entre deux clients via WebSocket), pas encore commencée.
 - Build + tests verts, déployé sur les deux machines.
-- **Non testé par Claude** — à confirmer par Adrien en jeu.
-- **Mise à jour (2026-09-29) — sendout devient un toggle** : après test, Adrien a demandé que
+- **Non testé par Claude** — à confirmer en jeu.
+- **Mise à jour (2026-09-29) — sendout devient un toggle** : après test, il a été demandé que
   `/phantasmon sendout` (commande **et** touche) bascule entre sortir et rappeler, plutôt que de
   toujours sortir. Nouveau `PhantasmonCommands.toggleSendOut(...)` (public static, partagé par la
   commande et la touche) : si un Ghost est déjà dehors (`GhostSession.hasActiveGhost()`), rappelle ;
@@ -1067,12 +1066,12 @@ allers-retours capture d'écran/ajustement de code.
 
 ### 4.33 Écran d'échange en direct (2026-10-02)
 
-Recréation de la maquette fournie par Adrien (`Documentation/ecran_echange/` : `SPEC_ECRAN_ECHANGE.md`,
+Recréation de la maquette fournie (`Documentation/ecran_echange/` : `SPEC_ECRAN_ECHANGE.md`,
 `phantasmon_trade_ui.html`, captures de référence et `measures.json`), rendue fonctionnelle de bout en
 bout. Les deux joueurs voient l'équipe de l'autre, choisissent chacun leur offre, se déclarent prêts, et
 l'échange s'exécute quand les deux le sont.
 
-**Lancer un échange** (choix d'Adrien : invitation + touche) :
+**Lancer un échange** (choix : invitation + touche) :
 - `/phantasmon trade invite <pseudo>` — les pseudos sont auto-complétés depuis la liste des joueurs du
   serveur (plus aucun UUID à taper, c'était le point « très chiant » du test du 2026-09-29) ;
 - ou la touche **G** (« Échanger avec le joueur visé », modifiable dans Options → Commandes → Phantasmon)
@@ -1084,7 +1083,7 @@ l'échange s'exécute quand les deux le sont.
 
 **Dans l'écran** :
 - clic sur un slot du rail **gauche** = changer son offre ; le rail **droit** est en lecture seule
-  (choix d'Adrien) — la fiche droite montre toujours l'offre actuelle du partenaire, mise à jour en
+  (choix retenu) — la fiche droite montre toujours l'offre actuelle du partenaire, mise à jour en
   direct, et son slot passe en style « sélectionné » ;
 - **⇄ ÉCHANGER** → « PRÊT ✓ » (re-cliquer retire l'accord). Tout changement d'offre, d'un côté ou de
   l'autre, remet les deux joueurs à « non prêt » (règle appliquée par le backend) ;
@@ -1092,7 +1091,7 @@ l'échange s'exécute quand les deux le sont.
   (sur confirmation du serveur, pas en simulation comme dans la maquette) ; **FERMER** ferme l'écran ;
 - **QUITTER** ou **Échap** ouvrent la confirmation « QUITTER L'ÉCHANGE ? » ; confirmer annule l'échange
   pour les deux (l'autre joueur voit son écran se fermer avec un message dans le chat).
-- Le Pokémon reçu prend **l'emplacement d'équipe** du Pokémon donné (choix d'Adrien, comme un échange
+- Le Pokémon reçu prend **l'emplacement d'équipe** du Pokémon donné (choix retenu, comme un échange
   Cobblemon). Si l'un des deux était sorti en Ghost, il est rappelé automatiquement.
 
 **Écarts assumés par rapport à la maquette** (fonctionnellement nécessaires dans un vrai échange) :
@@ -1153,7 +1152,7 @@ l'échange s'exécute quand les deux le sont.
    fenêtre 1280×720.
 
 - Build + tests verts (client 40 tests dont 11 nouveaux, backend 110 dont 16 nouveaux).
-- **Non testé visuellement par Claude** (aucun affichage du jeu ici) — à confirmer par Adrien. Points
+- **Non testé visuellement par Claude** (aucun affichage du jeu ici) — à confirmer en jeu. Points
   les plus incertains : taille/ancrage des modèles 3D dans les slots et la fiche
   (`SLOT_MODEL_SCALE`/`CARD_MODEL_SCALE`/`*_MODEL_ANCHOR` en tête de `PhantasmonTradeScreen`, réglages
   empiriques comme pour le PC), rendu des glyphes ⇄ ♂ ♀ ★ ✓ (police de secours Unicode de Minecraft),
@@ -1161,7 +1160,7 @@ l'échange s'exécute quand les deux le sont.
 
 ### 4.34 Écran d'échange — retours du premier test à deux comptes (2026-10-02)
 
-Échange réussi entre les deux comptes de test. Corrections demandées par Adrien :
+Échange réussi entre les deux comptes de test. Corrections demandées :
 - **Fenêtre « ÉCHANGE EN COURS » infinie** : la Poké Ball fait maintenant 2 allers-retours (3,6 s), la
   fenêtre passe en « ÉCHANGE TERMINÉ » (« X a été échangé contre Y ! »), puis l'écran se ferme tout seul
   ~1,8 s plus tard. FERMER / Échap ferment immédiatement.
@@ -1184,7 +1183,7 @@ l'échange s'exécute quand les deux le sont.
 
 ### 4.35 PC refait avec la DA de l'écran d'échange (2026-10-02)
 
-Adrien : le PC était bien organisé mais « cheap » à côté de l'écran d'échange. Il est reconstruit sur la
+Retour : le PC était bien organisé mais « cheap » à côté de l'écran d'échange. Il est reconstruit sur la
 même base graphique :
 - **Socle commun** `gui/PhantasmonCanvasScreen` : tout ce qui était générique dans l'écran d'échange
   (canevas 1600×900 à 80 % centré, textures, couleurs, textes à échelle entière, rails, slots, fiche
@@ -1263,7 +1262,7 @@ même base graphique :
 
 ### 4.38 Phase 9 — prototype du moteur de combat local (2026-10-03)
 
-**Choix d'Adrien** : interface de combat **native de Cobblemon** ; équipe active telle quelle (niveaux
+**Choix retenu** : interface de combat **native de Cobblemon** ; équipe active telle quelle (niveaux
 stockés, règles Gen 9 de Cobblemon) ; lancement comme l'échange (commande + touche + [Accepter] dans le
 chat) ; chrono **désactivé par défaut**, activable par l'un ou l'autre joueur pour les deux, puis plus
 désactivable (comme Showdown) — 90 s, puis action par défaut automatique.
@@ -1295,7 +1294,7 @@ un aller-retour encodage/décodage avant d'arriver à l'UI (valide d'avance le r
 LAN ou un serveur (chemin « client pur » : le premier lancement démarre Showdown, quelques secondes).
 Commande temporaire, retirée quand les vrais combats seront livrés.
 
-**Retours de test du prototype (2026-10-03)** — trois correctifs, puis combat complet validé par Adrien
+**Retours de test du prototype (2026-10-03)** — trois correctifs, puis combat complet validé
 (attaques, changements, K.O., objets activés, dégâts cohérents, fin de combat, aucun bug vu) :
 1. l'écran ne s'ouvrait pas : Cobblemon n'envoie `BattleInitializePacket` qu'à sa classe `PlayerBattleActor`
    (finale) — `GhostBattleActor` l'envoie lui-même juste avant l'équipe ;
@@ -1305,7 +1304,7 @@ Commande temporaire, retirée quand les vrais combats seront livrés.
 3. côté client pur, les délais d'animation tournent sur les `ServerTaskTracker` de Cobblemon — avancés par
    `BattleThread`.
 
-**Mise en scène (demande d'Adrien)** : `battle/BattleVisuals` fait apparaître le Pokémon actif de chaque camp
+**Mise en scène (sur demande)** : `battle/BattleVisuals` fait apparaître le Pokémon actif de chaque camp
 devant son dresseur (entité client-only, orientée vers l'adversaire, à 3 blocs max sur la ligne entre les
 deux joueurs), le remplace lors d'un changement, le retire au K.O. et en fin de combat. Piloté uniquement par
 les paquets de combat reçus par ce client : l'hôte et l'autre joueur construisent la même scène, sans trafic
@@ -1317,7 +1316,7 @@ côté client à partir de données d'entité synchronisées (`BEAM_MODE` 1 = so
 mêmes valeurs sur nos entités locales avec les durées exactes de Cobblemon (lancer 0,5 s, sortie 1,5 s) : geste
 du dresseur + son de lancer, rayon de sortie, puis cri et éclat chromatique (paquets Cobblemon remis à ses
 propres gestionnaires) ; au changement et au K.O., rayon de rappel vers le dresseur puis sortie du suivant
-une fois le rappel fini (ordre de Cobblemon pour un dresseur). Ordre décidé avec Adrien : animations
+une fois le rappel fini (ordre de Cobblemon pour un dresseur). Ordre décidé : animations
 d'attaques en étape dédiée **après** le combat à deux joueurs (il faut réécrire côté client le lecteur de
 chorégraphies d'attaque de Cobblemon, qui ne tourne que sur serveur).
 
@@ -1358,13 +1357,13 @@ Le moteur validé au §4.38 est maintenant branché sur le backend (voir la sect
   limite de 8 Kio par défaut).
 
 **Retours du premier test à deux comptes (2026-10-03)**, partie LAN ouverte par MystAria_ (serveur
-intégré), TheMashen connecté en client pur :
-1. *Combat 1, MystAria_ hôte* : le combat se déroule, mais TheMashen (invité) ne voit aucun Pokémon sorti.
+intégré), TestPlayer2 connecté en client pur :
+1. *Combat 1, MystAria_ hôte* : le combat se déroule, mais TestPlayer2 (invité) ne voit aucun Pokémon sorti.
    Log : `Unknown MovesetBuilder id: cobblemon:wild` dans `BattleVisuals.sendOut`.
    `PokemonProperties.create()` initialise un moveset par défaut via les « moveset builders » de
    Cobblemon, un registre de datapack **serveur**, vide chez un client pur. Correctif :
    `new Pokemon()` + `properties.apply(pokemon)` (seulement les propriétés visuelles, comme les Ghosts).
-2. *Combat 2, TheMashen hôte* : Showdown démarre et le combat est créé, puis plus rien des deux côtés.
+2. *Combat 2, TestPlayer2 hôte* : Showdown démarre et le combat est créé, puis plus rien des deux côtés.
    Cause : Cobblemon passe chaque message Showdown par `runOnServer` (`ShowdownInterpreter.interpretMessage`),
    qui échoue **en silence** sans `MinecraftServer`. Le chemin « client pur » n'avait jamais été testé.
    Correctif : `mixin/DistributionUtilsMixin` intercepte `DistributionUtilsKt.runOnServer`, mais
@@ -1379,12 +1378,12 @@ Bruit connu dans le log de l'hôte : `NoSuchElementException: List is empty` dan
 n'existent pas. C'est sans effet sur le combat, et ce sera traité par l'étape des animations d'attaque.
 
 `/phantasmon debug battle` (combat contre l'IA, §4.38) a été retiré le 2026-10-03, après validation des
-animations d'attaque par Adrien (« c'est vraiment propre »). `GhostAiBattleActor` et l'aller-retour
+animations d'attaque (« c'est vraiment propre »). `GhostAiBattleActor` et l'aller-retour
 encode/decode de test ont été supprimés avec lui. `/phantasmon debug fingerprint` reste.
 
 ### 4.40 Phase 9 — animations d'attaque identiques à Cobblemon (2026-10-03)
 
-Adrien a validé les deux sens du combat à deux joueurs (hôte LAN et hôte client pur). Étape suivante :
+Les deux sens du combat à deux joueurs (hôte LAN et hôte client pur). Étape suivante :
 les animations d'attaque.
 
 **Comment Cobblemon fait :** chaque attaque (et boost, statut, dégâts de statut...) a une « action
@@ -1434,8 +1433,8 @@ LAN, le vrai registre du serveur intégré est utilisé.
 
 ### 4.41 Ghost : suivi fluide du propriétaire (2026-10-03)
 
-Remplace la téléportation sur la position du joueur toutes les secondes (niveau « simple » choisi par
-Adrien ; la balade aléatoire et le vrai pathfinding Cobblemon restent des pistes non faites).
+Remplace la téléportation sur la position du joueur toutes les secondes (niveau « simple »
+retenu ; la balade aléatoire et le vrai pathfinding Cobblemon restent des pistes non faites).
 
 - `GhostEntityManager.tick()` (appelé à chaque tick client depuis `GhostSession.onClientTick()`) déplace
   chaque Ghost vers un point **derrière et à droite** de son propriétaire (1,5 bloc derrière, 1,2 de côté).
@@ -1496,7 +1495,7 @@ Suite au premier test du suivi fluide (§4.41), tout dans `GhostEntityManager`.
   marge ; les petits/moyens gardent le point d'origine), pour qu'un gros Ghost au repos ne se tienne pas
   dans son propriétaire. Conséquence assumée : le Ghost traverse le joueur s'il marche dessus.
 - Non testé par Claude : à vérifier avec Arceus/Rayquaza en marchant, en sprintant et en faisant demi-tour.
-- **Confirmé en jeu par Adrien** : plus de poussée, comportement parfait.
+- **Confirmé en jeu** : plus de poussée, comportement parfait.
 
 ---
 
@@ -1519,7 +1518,7 @@ place libérée jusqu'au bord de la colonne (la case Chromatique et le niveau ne
 - **Limite connue** : le sexe n'influence pas encore le modèle 3D (Meowstic, Pikachu femelle…) ni côté PC
   ni côté Ghost sorti — le message `GhostEntitySpawn` ne transporte pas le sexe, seul le combat l'utilise.
 - Non testé par Claude : à vérifier en jeu (espèce mixte, sexe fixe, asexuée, import Showdown avec `(M)`/`(F)`).
-- **Confirmé en jeu par Adrien** : le champ sexe fonctionne.
+- **Confirmé en jeu** : le champ sexe fonctionne.
 
 ---
 
@@ -1541,7 +1540,7 @@ d'aspects de Cobblemon : l'aspect est donc ajouté explicitement.
 - Le combat n'est pas concerné : il utilisait déjà le sexe (`GhostBattlePokemonFactory`).
 - Non testé par Claude : à vérifier avec un Meowstic ♂ puis ♀ (carte du PC et Ghost sorti, chez soi et chez
   l'autre joueur).
-- **Confirmé en jeu par Adrien** : le sexe sur le modèle fonctionne.
+- **Confirmé en jeu** : le sexe sur le modèle fonctionne.
 
 ---
 
@@ -1600,7 +1599,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 ### 4.47 URL du backend configurable — TODO-1 (2026-10-03)
 
 - `config/phantasmon.json`, clé `backend_url`, créé au premier lancement avec l'ancienne constante
-  (`http://100.116.43.32:8080`) : l'installation de test actuelle continue de marcher sans rien toucher.
+  (`http://192.0.2.10:8080`) : l'installation de test actuelle continue de marcher sans rien toucher.
 - `BackendConfig.BASE_URL` reste la seule source (aucun appelant modifié) ; la lecture est dans `BackendUrlFile`,
   sans dépendance Minecraft, testée par `BackendUrlFileTest` (fichier absent, valeur valide, JSON invalide, schéma
   autre que http(s), chemin ou paramètres refusés car `resolve("/…")` et le WebSocket les ignoreraient).
@@ -1609,7 +1608,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 ### 4.48 Version unique 0.1.0 — TODO-4 (2026-10-03)
 
-- Choix d'Adrien : **0.1.0 partout** tant que le projet n'est pas publié (1.0.0 réservé à la première publication
+- Choix retenu : **0.1.0 partout** tant que le projet n'est pas publié (1.0.0 réservé à la première publication
   Modrinth/CurseForge). Client `1.0.0` → `0.1.0` (`gradle.properties`), jar backend `0.0.1-SNAPSHOT` → `0.1.0`
   (`build.gradle`) ; `phantasmon.version.current` et `min-supported` étaient déjà à `0.1.0`.
 - Aucun risque de refus de connexion : le client 0.1.0 est égal au minimum accepté par le backend.
@@ -1619,7 +1618,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 ### 4.49 Sauvegardes PostgreSQL — TODO-5 (2026-10-03, backend)
 
-- Question d'Adrien : la base sera aussi dans Docker. `scripts/backup-database.ps1` détecte la source : conteneur
+- Question posée : la base sera aussi dans Docker. `scripts/backup-database.ps1` détecte la source : conteneur
   `phantasmon-postgres` en marche → `pg_dump` dans le conteneur (fichier écrit dedans puis `docker cp`, car un
   binaire passé par un pipe PowerShell 5.1 serait corrompu) ; sinon `pg_dump.exe` natif avec les `BDD_*` de
   l'environnement ou du `.env` (mot de passe via `PGPASSWORD`, jamais affiché).
@@ -1636,10 +1635,10 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 - Avant : `listen_addresses = '*'` (écoute sur `0.0.0.0` et `::`). `pg_hba.conf` n'autorisait déjà que `127.0.0.1` /
   `::1`, donc une connexion distante était refusée à l'authentification, mais le port restait joignable.
-- Réglage système fait par Adrien (pas par Claude) : `listen_addresses = 'localhost'`, redémarrage du service
+- Réglage système fait à la main (pas par Claude) : `listen_addresses = 'localhost'`, redémarrage du service
   `postgresql-x64-18`, copie `postgresql.conf.bak-2026-10-03`.
-- Vérifié : écoute sur `127.0.0.1:5432` et `[::1]:5432` seulement ; `100.116.43.32:5432` (Tailscale) injoignable ;
-  backend `100.116.43.32:8080` toujours joignable ; `/health` → `database: UP`.
+- Vérifié : écoute sur `127.0.0.1:5432` et `[::1]:5432` seulement ; `192.0.2.10:5432` (Tailscale) injoignable ;
+  backend `192.0.2.10:8080` toujours joignable ; `/health` → `database: UP`.
 - Le conteneur Docker n'est pas concerné (publié sur `127.0.0.1:5433` uniquement).
 
 ### 4.51 Commentaires de code vers les nouveaux noms de documentation — TODO-8 (2026-10-03)
@@ -1686,13 +1685,13 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 - Tests : 6 nouveaux dont l'aller-retour export → import (50 tests client verts). Non testé en jeu par Claude : à
   vérifier, boutons EXPORTER (placement, libellé, glyphe `⇪`), texte collé dans Showdown, et noms anglais avec le jeu
   en français.
-- Retour d'Adrien (2026-10-04) : fonctionnel, mais IMPORTER / EXPORTER décentrés (la paire partait de x = 715, place
+- Retour (2026-10-04) : fonctionnel, mais IMPORTER / EXPORTER décentrés (la paire partait de x = 715, place
   prévue pour un seul bouton). Paire centrée sur x = 800 (625-795 et 805-975), bandeaux d'en-tête du PC et de
   l'éditeur raccourcis à 598 px de chaque côté ; l'écran d'échange garde ses bandeaux de 688 px.
 
 ### 4.55 Formes spéciales en combat — TODO-12 (2026-10-04)
 
-- Symptôme (Adrien) : en combat Ghost, les Pokémon apparaissent avec le modèle de base (pas de plaque d'Arceus, de
+- Symptôme : en combat Ghost, les Pokémon apparaissent avec le modèle de base (pas de plaque d'Arceus, de
   masque d'Ogerpon, de forme régionale…).
 - Cause : le moteur de rendu de Cobblemon choisit le modèle d'après les **aspects synchronisés** de l'entité
   (`PokemonEntity.ASPECTS`), remplis normalement par le serveur. `GhostEntityManager` les écrivait déjà à la main pour
@@ -1705,7 +1704,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 ### 4.56 Ghost rappelés et bloqués pendant un combat — TODO-14 (2026-10-04)
 
-- Demande d'Adrien : au lancement d'un combat, les Ghost sortis des deux joueurs rentrent ; tant que le combat dure,
+- Demande : au lancement d'un combat, les Ghost sortis des deux joueurs rentrent ; tant que le combat dure,
   aucun ne peut sortir.
 - **Backend (autorité)** : `LiveBattleService.respond` rappelle les deux Ghost juste après `BattleSessionStarted` ;
   `SendOutGhost` passe par `LiveBattleService.ifNotInBattle` (même verrou que le démarrage) et répond
@@ -1720,7 +1719,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 ### 4.57 Nom des Ghost toujours affiché — TODO-13 (2026-10-04)
 
-- Demande d'Adrien : les Ghost doivent être connus d'office ; Cobblemon affiche « ??? » au-dessus d'un Pokémon dont
+- Demande : les Ghost doivent être connus d'office ; Cobblemon affiche « ??? » au-dessus d'un Pokémon dont
   l'espèce n'est pas au Pokédex du joueur.
 - Seul endroit concerné : l'étiquette dans le monde (`PokemonRenderer.resolveBaseLabel`). En combat, Cobblemon ne
   consulte le Pokédex que pour un Pokémon **sauvage**, jamais dans un combat Ghost entre joueurs.
@@ -1731,7 +1730,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
   `remap = false`) qui renvoie le nom réel pour ces entités, si le serveur autorise l'affichage des noms.
 - Non testé en jeu par Claude (un Mixin ne s'applique qu'au lancement) : vérifier que le jeu démarre, qu'un Ghost
   d'une espèce non scannée affiche `[Ghost] <nom>`, et qu'un vrai Pokémon non scanné affiche toujours « ??? ».
-- **Premier essai raté (retour d'Adrien, capture)** : toujours « ??? ♀ N. 1 ». Le Mixin s'appliquait bien, mais renvoyait
+- **Premier essai raté (retour de test, capture)** : toujours « ??? ♀ N. 1 ». Le Mixin s'appliquait bien, mais renvoyait
   `entity.getTitledName()` ; le mod **catchindicator** du modpack se branche sur `PokemonEntity.getName()` /
   `getTitledName()` (et `Entity.getDisplayName()`) et y remet « ??? » + ses suffixes (sexe, chromatique) pour une
   espèce absente du Pokédex. Trouvé en cherchant dans les jars du modpack les références à `PokemonRenderer`, au
@@ -1740,9 +1739,9 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 - **« N. 1 »** : le niveau de l'étiquette vient de la donnée synchronisée `PokemonEntity.LABEL_LEVEL` (1 par défaut,
   remplie par le serveur normalement) ; écrite à la main dans `GhostEntityManager` et `BattleVisuals`, comme les
   aspects (TODO-12).
-- Validé par Adrien (nom et niveau corrects).
+- Validé (nom et niveau corrects).
 - « Appuyez sur R pour lancer le combat » sous l'étiquette des Ghost : Cobblemon les prend pour des Pokémon
-  sauvages (pas de propriétaire côté serveur). Masqué à la demande d'Adrien par `PokemonEntityMixin` (9e Mixin) :
+  sauvages (pas de propriétaire côté serveur). Masqué sur demande par `PokemonEntityMixin` (9e Mixin) :
   `canBattle` renvoie `false` pour les entités Phantasmon. Ce test pilote aussi la touche R (`PartySendBinding`) :
   R ne tente plus de défier un Ghost (entité inexistante côté serveur) ; les combats Ghost passent par l'invitation
   (B, roue, commande). Non testé en jeu par Claude.
@@ -1757,7 +1756,7 @@ La roue qui s'ouvre avec **R** sur un autre joueur gagne deux entrées, en plus 
 
 ### 4.59 Corrections de sécurité (2026-10-04)
 
-Accord d'Adrien pour tout corriger ; chaque correction a son test écrit d'abord (rouge, puis vert). Détail dans
+Accord pour tout corriger ; chaque correction a son test écrit d'abord (rouge, puis vert). Détail dans
 `project/security-audit.md`.
 
 - **SEC-1** (backend + client) : `POST /auth/challenge` ; le client utilise ce défi comme `serverId` de
@@ -1777,13 +1776,13 @@ Accord d'Adrien pour tout corriger ; chaque correction a son test écrit d'abord
   ouverts sur le même compte.
 - Résultat : 144 tests backend verts, tests client verts. **SEC-6** (positions visibles par tout membre du groupe)
   reste ouvert : décision de conception. **Le backend doit être redémarré et les deux clients mis à jour ensemble.**
-- **SEC-6** : Adrien choisit l'option 3 (limite assumée et documentée, serveurs entre joueurs de confiance) :
+- **SEC-6** : option 3 retenue (limite assumée et documentée, serveurs entre joueurs de confiance) :
   décision D-21, limite LIM-9, note dans `websocket-protocol.md` §3. D-20 mis à jour (débit WebSocket désormais
   limité). Aucun changement de code.
 
 ### 4.60 Analyse des logs : coupure en combat, reconnexion (2026-10-04)
 
-Retour d'Adrien : pics de lag, déconnexion en plein combat, pas de reconnexion possible après relance du backend.
+Retour de test : pics de lag, déconnexion en plein combat, pas de reconnexion possible après relance du backend.
 
 - **Chronologie** (logs backend, deux clients, journal Système Windows) : combat lancé à 16h31:00 ; Showdown
   démarré chez l'hôte en 4,6 s ; à 16h31:25 les deux WebSocket tombent ensemble et le log du backend s'arrête net
@@ -1803,12 +1802,12 @@ Retour d'Adrien : pics de lag, déconnexion en plein combat, pas de reconnexion 
 - **Backend** : `UserDetailsServiceAutoConfiguration` exclue (utilisateur en mémoire inutile, mot de passe généré
   écrit dans le log à chaque démarrage). 144 tests verts.
 - Limite : si le jeton expire pendant une longue coupure (échec du renouvellement), il faut `/phantasmon login`.
-- **Validé en jeu par Adrien (2026-10-04)** : la reconnexion fonctionne, et tous ses tests en jeu passent (corrections
+- **Validé en jeu (2026-10-04)** : la reconnexion fonctionne, et tous ses tests en jeu passent (corrections
   de sécurité SEC-1 à SEC-9 et TODO-11 à TODO-14 compris).
 
 ### 4.61 Dette technique : DEBT-2, DEBT-4, DEBT-5 (2026-10-04)
 
-Choix d'Adrien parmi les pistes proposées. Tests écrits d'abord (rouges, puis verts) : 149 tests backend, 54 client.
+Choix retenu parmi les pistes proposées. Tests écrits d'abord (rouges, puis verts) : 149 tests backend, 54 client.
 
 - **DEBT-2** (backend) : `ApiExceptionHandler` traite aussi les erreurs que Spring lève avant le contrôleur —
   validation (`ERROR_VALIDATION_FAILED`, champs fautifs en snake_case), corps illisible, UUID de chemin invalide,
@@ -1843,7 +1842,7 @@ Choix d'Adrien parmi les pistes proposées. Tests écrits d'abord (rouges, puis 
 
 ### 4.63 Puissance Cachée et combat hébergé par un client pur (2026-10-04)
 
-Retour d'Adrien : « chaque type de Puissance Cachée est une capacité à part dans Cobblemon, seule Eau semble
+Retour : « chaque type de Puissance Cachée est une capacité à part dans Cobblemon, seule Eau semble
 implémentée » (liste de l'éditeur, et attaque inutilisable en combat).
 
 - **Cause (Cobblemon / Showdown)** : les 16 variantes `hiddenpower<type>` des données Showdown ont `realMove: "Hidden
@@ -1855,11 +1854,11 @@ implémentée » (liste de l'éditeur, et attaque inutilisable en combat).
   Puissance Cachée depuis les IV (en direct dans l'éditeur). Démétéros importé avant la correction de l'import gardait
   `hiddenpowerice` : « non reconnu » (DEBT-5), donc exclu des combats → migration **V10**, rejouable, testée
   (`HiddenPowerMigrationTest`) ; un seul Pokémon concerné dans les données réelles. Son type devient celui de ses IV.
-- **Bug trouvé dans les mêmes logs** : quand TheMashen (client pur, invité LAN) héberge le combat — un sur deux avec
+- **Bug trouvé dans les mêmes logs** : quand TestPlayer2 (client pur, invité LAN) héberge le combat — un sur deux avec
   l'alternance —, « Hosted Ghost battle failed to start » : `Pokemon.swapHeldItem` publie `HeldItemEvent`, dont le
   contexte MoLang fait `server()!!`. `GhostBattlePokemonFactory` pose désormais l'objet par le setter interne
   (`setHeldItem$common`), sans événement.
-- 152 tests backend verts ; client compilé et déployé. **Validé en jeu par Adrien (2026-10-04)**, ainsi que DEBT-1, 2, 4 et 5.
+- 152 tests backend verts ; client compilé et déployé. **Validé en jeu (2026-10-04)**, ainsi que DEBT-1, 2, 4 et 5.
 
 ### 4.64 Match nul si le backend est perdu en combat (2026-10-04)
 
@@ -1877,11 +1876,11 @@ CAD Partie 1 §44 : backend perdu → combat interrompu, aucun vainqueur, match 
 - **Manquait 2 — le mot « nul »** : messages client « Le backend s'arrête — match nul, aucun vainqueur » (`BACKEND_LOST`)
   et « Connexion au backend perdue — combat interrompu : match nul, aucun vainqueur ».
 - La déconnexion d'un seul joueur reste un combat annulé (`ABORTED`, `PARTNER_DISCONNECTED`).
-- 154 tests backend verts (2 nouveaux). **Validé en jeu par Adrien (2026-10-04)** : arrêt propre et arrêt brutal.
+- 154 tests backend verts (2 nouveaux). **Validé en jeu (2026-10-04)** : arrêt propre et arrêt brutal.
 
 ### 4.65 Ghost contre Pokémon normal (2026-10-04)
 
-Choix d'Adrien parmi les formes possibles (décision D-22) : chaque joueur combat avec ses Ghost **ou une copie** de sa
+Choix retenu parmi les formes possibles (décision D-22) : chaque joueur combat avec ses Ghost **ou une copie** de sa
 vraie équipe Cobblemon. La Partie 3 §A (prioritaire) exclut le Pokémon sauvage réel ; une copie ne touche à rien côté
 serveur.
 
@@ -1900,7 +1899,7 @@ serveur.
 
 ### 4.66 Lobby de combat : aperçu d'équipe et lead caché (2026-10-04)
 
-Demande d'Adrien (décision D-23) : un écran de préparation façon « Team Preview » de Showdown entre l'invitation et
+Demande (décision D-23) : un écran de préparation façon « Team Preview » de Showdown entre l'invitation et
 le combat, dans la DA de l'écran d'échange. L'animation de lancement et la musique viendront plus tard.
 
 - **Backend** (`LiveBattleService`) : une invitation acceptée crée un `Lobby` en mémoire (un côté par joueur : choix
@@ -1924,7 +1923,7 @@ le combat, dans la DA de l'écran d'échange. L'animation de lancement et la mus
 
 ### 4.67 Cinématique de lancement de combat (2026-10-04)
 
-Demande d'Adrien, d'après une vidéo de l'intro des combats de dresseurs de Pokémon X/Y (images extraites avec OpenCV
+Demande, d'après une vidéo de l'intro des combats de dresseurs de Pokémon X/Y (images extraites avec OpenCV
 dans un environnement temporaire pour l'analyser).
 
 - `BattleCinematic` : horloge de l'intro (5,5 s) et des sorties ; pose de caméra par plan, appliquée par `CameraMixin`
@@ -1941,7 +1940,7 @@ dans un environnement temporaire pour l'analyser).
 
 ### 4.68 Overlay de l'équipe Ghost (2026-10-04)
 
-Demande d'Adrien : l'équivalent de l'overlay d'équipe de Cobblemon, dans la DA Phantasmon, pour l'équipe Ghost.
+Demande : l'équivalent de l'overlay d'équipe de Cobblemon, dans la DA Phantasmon, pour l'équipe Ghost.
 
 - `GhostPartyHud` (HUD, à gauche, centré verticalement) : jusqu'à 6 cases avec nom (★ si chromatique), niveau, sexe,
   objet tenu et modèle 3D ; le Ghost sorti est en surbrillance (« SORTI »). Équipe lue sur le backend à l'ouverture
@@ -1952,7 +1951,7 @@ Demande d'Adrien : l'équivalent de l'overlay d'équipe de Cobblemon, dans la DA
 
 ### 4.69 Overlay de l'équipe Ghost repris sur celui de Cobblemon — TODO-18 (2026-10-05)
 
-Retour d'Adrien : le premier overlay était laid ; il faut le design de Cobblemon avec les couleurs Phantasmon.
+Retour : le premier overlay était laid ; il faut le design de Cobblemon avec les couleurs Phantasmon.
 
 - Géométrie relevée dans `PartyOverlay` (bytecode) et mesurée sur une capture : cases 62×30 tous les 34 px, six
   positions (vides = case repliée), même placement vertical que Cobblemon (rien ne bouge quand on passe de l'un à
@@ -1971,7 +1970,7 @@ Retour d'Adrien : le premier overlay était laid ; il faut le design de Cobblemo
   libre de l'équipe ; un membre de l'équipe va dans le premier emplacement libre du PC (boîte 1 → 16, emplacement 1 →
   fin). Même requête que le glisser-déposer (`movingToTeamSlot` / `movingToPcSlot`), liste rechargée ensuite. Équipe
   pleine ou PC plein : message dans le pied de page.
-- TODO-18 clos (validé en jeu par Adrien) ; TODO-23 ajouté (choisir le Ghost à sortir avec les touches d'équipe de
+- TODO-18 clos (validé en jeu) ; TODO-23 ajouté (choisir le Ghost à sortir avec les touches d'équipe de
   Cobblemon). Client compilé et déployé. Non testé en jeu par Claude.
 
 ### 4.71 Choisir le Ghost à sortir avec les touches de Cobblemon — TODO-23 (2026-10-05)
@@ -1984,7 +1983,7 @@ Retour d'Adrien : le premier overlay était laid ; il faut le design de Cobblemo
 - Overlay : la case mise en avant suit maintenant la sélection (comme chez Cobblemon) ; le Ghost sorti a sa Poké Ball
   ouverte (2e image de la texture de balle de Cobblemon).
 - TODO-19 clos (validé en jeu). Client compilé et déployé. Non testé en jeu par Claude.
-- Correctif (retour d'Adrien) : après la sortie d'un Ghost, R ne faisait plus rien jusqu'à sortir / rentrer un vrai
+- Correctif (retour de test) : après la sortie d'un Ghost, R ne faisait plus rien jusqu'à sortir / rentrer un vrai
   Pokémon. Le mixin appelait `actioned()` de Cobblemon, qui ferme son verrou `canApplyChange` ; seul le
   `onRelease` de Cobblemon le rouvre, et c'est justement la méthode annulée pour un Ghost (un vrai Pokémon passait par
   elle, d'où le déblocage). R sur un Ghost ne lit ni ne
@@ -1992,7 +1991,7 @@ Retour d'Adrien : le premier overlay était laid ; il faut le design de Cobblemo
 
 ### 4.72 Cinématique : couche supérieure du skin et cape (2026-10-05)
 
-Retour d'Adrien : le dresseur du panneau de la cinématique n'avait ni la couche supérieure de son skin (chapeau,
+Retour : le dresseur du panneau de la cinématique n'avait ni la couche supérieure de son skin (chapeau,
 veste, manches, jambes) ni sa cape. Ces parties visibles sont une donnée synchronisée de l'entité joueur
 (`DATA_PLAYER_MODE_CUSTOMISATION`), toutes masquées sur une entité neuve : la copie (`IntroTrainer`, sous-classe de
 `RemotePlayer`) reprend celle du vrai joueur s'il est chargé, sinon les affiche toutes. La cape vient de son
@@ -2000,20 +1999,20 @@ veste, manches, jambes) ni sa cape. Ces parties visibles sont une donnée synchr
 
 ### 4.73 Plus de commandes pour le PC, les échanges et les combats — TODO-22 (2026-10-05)
 
-Demande d'Adrien (décision D-24) : échanges et combats uniquement par la roue de Cobblemon, PC uniquement par sa touche.
+Demande (décision D-24) : échanges et combats uniquement par la roue de Cobblemon, PC uniquement par sa touche.
 
 - Retirés : `/phantasmon pc`, `/phantasmon trade invite|propose|accept|cancel|view|list`,
   `/phantasmon battle invite`, touches G (`key.phantasmon.trade`) et B (`key.phantasmon.battle`), et les méthodes
-  d'invitation par pseudo ou par réticule des contrôleurs. Gardés pour les boutons du chat (choix d'Adrien) :
+  d'invitation par pseudo ou par réticule des contrôleurs. Gardés pour les boutons du chat (choix retenu) :
   `trade join|decline`, `battle join [ghost|cobblemon]|decline|timer`.
 - La notification d'un échange asynchrone reçu ne renvoie plus vers des commandes. L'API REST `/trades` est inchangée.
 - TODO-23 clos (validé en jeu). Client compilé, tests verts, déployé. Non testé en jeu par Claude.
-- Complément (Adrien) : `/phantasmon sendout` et `/phantasmon recall` retirés aussi ; les Ghost sortent et rentrent
+- Complément : `/phantasmon sendout` et `/phantasmon recall` retirés aussi ; les Ghost sortent et rentrent
   avec la touche H ou les touches d'équipe de Cobblemon sur l'overlay Ghost.
 
 ### 4.74 Overlay Ghost à jour en sortant du PC ; Méga-Gemmes reconnues (2026-10-05)
 
-Deux bugs remontés par Adrien.
+Deux bugs remontés en jeu.
 
 - **Overlay pas à jour** après avoir mis un Pokémon dans l'équipe depuis le PC : l'overlay ne relisait l'équipe que
   toutes les 10 s. `GhostPartyHud.teamChanged()` force une relecture au tick suivant ; appelé à la fermeture du PC
@@ -2030,7 +2029,7 @@ Deux bugs remontés par Adrien.
 
 ### 4.75 Méga-Évolution et Retour primal visibles en combat (2026-10-05)
 
-Étude (demande d'Adrien, qui ne voulait pas de dépendance de plus) : les modèles / textures / animations Méga et
+Étude (demande : pas de dépendance de plus) : les modèles / textures / animations Méga et
 primaux viennent du pack de ressources **CCC_2.2** du modpack (déjà activé), qui choisit le modèle d'après les aspects
 `mega`, `mega_x`, `mega_y`, `primal` ; les Méga-Gemmes viennent de DeltaClient. Cobblemon 1.8.1 gère la Méga-Évolution
 dans le moteur mais ne fait que l'annoncer (`MegaInstruction` → `CobblemonEvents.MEGA_EVOLUTION`,
@@ -2048,7 +2047,7 @@ dans le moteur mais ne fait que l'annoncer (`MegaInstruction` → `CobblemonEven
 
 ### 4.76 Caméra de combat mise en scène — TODO-20 (2026-10-05)
 
-Demande d'Adrien : des matchs mis en scène, avec une caméra qui change selon le moment du combat, et un bouton pour
+Demande : des matchs mis en scène, avec une caméra qui change selon le moment du combat, et un bouton pour
 reprendre sa caméra.
 
 - `BattleCameraDirector` (appliqué par `CameraMixin` après les plans d'intro et de sortie de `BattleCinematic`) :
@@ -2062,14 +2061,14 @@ reprendre sa caméra.
   captée aussi par-dessus l'écran de combat de Cobblemon (`ScreenKeyboardEvents`), qui reçoit les touches pendant les
   choix. Seuls les combats Ghost sont concernés (paquets passés par `CobblemonPackets.dispatchLocally`).
 - Client compilé et déployé. Non testé en jeu par Claude.
-- Retours d'Adrien (2026-10-05) : plans de 5 à 10 s ; fondus de 2 s ; plan « épaule » plus décalé (4,4 en arrière,
+- Retours (2026-10-05) : plans de 5 à 10 s ; fondus de 2 s ; plan « épaule » plus décalé (4,4 en arrière,
   2,5 sur le côté, 2,3 de haut) ; rayons et hauteurs proportionnels à l'écart entre les deux Pokémon (orbite
   3,5 + 0,75 × écart, travelling, grue) ; trois travellings ajoutés : passage en diagonale du terrain, contre-plongée
   au ras du sol à côté d'un Pokémon, spirale qui se resserre en montant.
 
 ### 4.77 Musiques de combat par pack de ressources — TODO-21 (2026-10-05)
 
-Demande d'Adrien (qui n'a jamais fait de pack de ressources) : déposer des fichiers dans un dossier, et les musiques
+Demande (sans expérience des packs de ressources) : déposer des fichiers dans un dossier, et les musiques
 sont jouées au hasard. TODO-20 validé en jeu.
 
 - `PhantasmonMusic` : aucun `sounds.json` à écrire — tout `.ogg` trouvé dans
@@ -2080,9 +2079,9 @@ sont jouées au hasard. TODO-20 validé en jeu.
   morceau de suite), `victory` / `defeat` (une fois). Fondu de sortie de 1,5 s. Dossier vide = silence.
 - `MusicManagerMixin` : la musique de Minecraft attend tant qu'une musique Phantasmon joue.
 - `resourcepack-template/Phantasmon Music/` (pack_format 34, dossiers vides, `LISEZ-MOI.txt`), copié aussi dans
-  l'instance d'Adrien. Effets sonores : reportés (TODO-21 réduit).
+  l'instance de test. Effets sonores : reportés (TODO-21 réduit).
 - Client compilé et déployé. Non testé en jeu par Claude (aucun fichier .ogg fourni).
-- Complément (Adrien, beaucoup de morceaux, goûts différents) : touche **N** (`key.phantasmon.music_skip`, aussi par
+- Complément (beaucoup de morceaux, goûts différents) : touche **N** (`key.phantasmon.music_skip`, aussi par
   -dessus le lobby, l'écran des musiques et l'écran de combat de Cobblemon) pour passer au morceau suivant, titre dans
   la barre d'action ; écran `PhantasmonMusicScreen` (onglets lobby / intro / combat / victoire / défaite, case à cocher
   et écoute par morceau), ouvert par le bouton **♪ Musiques** du lobby et par Mod Menu (« Configurer », entrypoint
@@ -2092,7 +2091,7 @@ sont jouées au hasard. TODO-20 validé en jeu.
 
 ### 4.78 Boutons Phantasmon sur l'écran de combat de Cobblemon (2026-10-05)
 
-Demande d'Adrien : skip de musique, caméra cinéma / libre et chrono accessibles dans le menu de combat.
+Demande : skip de musique, caméra cinéma / libre et chrono accessibles dans le menu de combat.
 
 - `BattleScreenButtons` : trois boutons (« ♪ Musique suivante », « Caméra : cinéma / libre », « Activer le chrono » /
   « Chrono activé ») à droite sous la vignette adverse de `BattleGUI`, en combat Ghost seulement. Dessinés par
@@ -2102,7 +2101,7 @@ Demande d'Adrien : skip de musique, caméra cinéma / libre et chrono accessible
 
 ### 4.79 Musique d'intro, compte à rebours, jingles de fin (2026-10-05)
 
-Retours d'Adrien.
+Retours de test.
 
 - La musique d'intro s'arrêtait à la fin de son fichier, et la musique de combat attendait ce moment : elle part
   maintenant à la fin de l'animation d'intro (`BattleCinematic.tick`, `INTRO_END`), l'intro s'éteint en fondu.
@@ -2113,7 +2112,7 @@ Retours d'Adrien.
 
 ### 4.80 Touches : plus que P et N (2026-10-05)
 
-Demande d'Adrien : N ouvre maintenant le menu des musiques (`key.phantasmon.music_menu`) au lieu de passer au morceau
+Demande : N ouvre maintenant le menu des musiques (`key.phantasmon.music_menu`) au lieu de passer au morceau
 suivant ; retirées : la caméra de combat (K, remplacée par le bouton de l'écran de combat) et « sortir / rappeler »
 (H, remplacée par R sur l'overlay Ghost). `PhantasmonCommands.toggleSendOut` et `PokemonCommandHandler.sendOutTeamLead`
 supprimés (plus utilisés) ; l'écoute des touches par-dessus les écrans aussi. Textes d'aide mis à jour. Client
@@ -2121,7 +2120,7 @@ compilé, tests verts, déployé (avec les corrections du §4.79).
 
 ### 4.81 Plus de délai entre l'intro et le combat (2026-10-05)
 
-Retour d'Adrien : 0 à 10 s d'attente variable entre la fin de l'intro et le début du combat. Cause : l'hôte ne
+Retour : 0 à 10 s d'attente variable entre la fin de l'intro et le début du combat. Cause : l'hôte ne
 démarrait son moteur qu'à la fin de l'intro — premier démarrage de Showdown dans la session (espèces, objets chargés
 dans GraalJS : plusieurs secondes), puis création du combat, puis relais vers l'invité.
 
@@ -2140,11 +2139,11 @@ formats (`ruleset`, `banlist`) et ses tiers en JavaScript public, à jour ; Cobb
 Deux familles de clauses : celles du moteur (Sleep Clause Mod, Endless Battle…) s'ajoutent au `ruleSet` du
 `BattleFormat` ; celles d'équipe (Species, OHKO, Evasion, banlists, tiers) relèvent du validateur, jamais lancé par
 Cobblemon — recommandation : validation par le backend au « Prêt » du lobby, données Showdown téléchargées et mises en
-cache. Décisions attendues d'Adrien : formats proposés, niveau forcé ou non.
+cache. Décisions attendues : formats proposés, niveau forcé ou non.
 
 ### 4.83 Formats de combat Smogon dans le lobby — TODO-24 (2026-10-06)
 
-Choix d'Adrien (décision D-25) : 20 formats en simple, choisis en commun dans le lobby, National Dex en premier ;
+Choix retenu (décision D-25) : 20 formats en simple, choisis en commun dans le lobby, National Dex en premier ;
 mise à jour des règles à chaque relance du backend ; Pokémon hors format entourés en rouge.
 
 - **Backend** (`battle/format`) : `ShowdownDataSource` télécharge au démarrage `formats.js`, `formats-data.js`,
@@ -2164,7 +2163,7 @@ mise à jour des règles à chaque relance du backend ; Pokémon hors format ent
   Pokémon, compteur dans le pied de page ; l'hôte ajoute les règles de moteur au `BattleFormat` et impose le niveau.
 - Tests d'abord : 7 tests du validateur, 3 tests d'intégration du lobby (174 tests backend verts) ; client compilé,
   tests verts, déployé. Non testé en jeu par Claude ; le backend doit être relancé.
-- Correctif (Adrien, test en National Dex Gen 9) : les Méga-Gemmes n'étaient pas interdites. Showdown bannit une
+- Correctif (test en National Dex Gen 9) : les Méga-Gemmes n'étaient pas interdites. Showdown bannit une
   gemme à travers la forme Méga qu'elle donne (Gengarite : Méga-Ectoplasma est ND AG ; Lucarionite : Méga-Lucario est
   ND Uber) ; `TeamValidator.checkMegaStone` vérifie la forme Méga (champ `megaStone` des objets) contre les
   bannissements du format. Test ajouté (175 tests backend verts). Backend à relancer.
@@ -2190,7 +2189,7 @@ et un mod purement client ne peut pas ajouter d'objets. Le moteur de Cobblemon g
 
 ### 4.85 Rôle administrateur — TODO-25 (2026-10-06)
 
-Demande d'Adrien (décision D-26) : des admins listés dans un fichier, comme les ops ; des commandes en plus, pas de
+Demande (décision D-26) : des admins listés dans un fichier, comme les ops ; des commandes en plus, pas de
 touche.
 
 - **Backend** (`admin/`) : `AdminService` lit `admins.txt` (`phantasmon.admin.file`, créé vide avec son mode
@@ -2211,7 +2210,7 @@ touche.
 
 ### 4.86 Cinq intros de combat — TODO-26 (2026-10-06)
 
-Demande d'Adrien, avec quatre vidéos de référence : plusieurs cinématiques d'intro inspirées des jeux Pokémon, jouées
+Demande, avec quatre vidéos de référence : plusieurs cinématiques d'intro inspirées des jeux Pokémon, jouées
 au hasard, la même pour les deux joueurs, cinq en tout.
 
 - **Backend** : `LiveBattleService` tire l'intro (`INTRO_COUNT` = 5) et l'ajoute aux deux `BattleSessionStarted`
@@ -2229,26 +2228,26 @@ au hasard, la même pour les deux joueurs, cinq en tout.
 
 ### 4.87 Premiers effets sonores — TODO-21 (2026-10-06)
 
-Demande d'Adrien, avec trois fichiers .ogg : un son à l'ouverture du PC, un à sa fermeture, un sur les boutons qui
+Demande, avec trois fichiers .ogg : un son à l'ouverture du PC, un à sa fermeture, un sur les boutons qui
 confirment (Prêt dans le lobby de combat et dans l'échange, Importer, Exporter, Éditer, Supprimer).
 
 - `PhantasmonSounds` joue `assets/phantasmon/sounds/sfx/<nom>.ogg`, sans fichier à déclarer, rien si le fichier
   manque ; volume général, comme les clics de Minecraft. D'abord livrés par le pack de ressources comme la musique,
-  puis, à la demande d'Adrien, **embarqués dans le mod** (`src/main/resources/assets/phantasmon/sounds/sfx/`, ~53 Ko) ;
+  puis, sur demande, **embarqués dans le mod** (`src/main/resources/assets/phantasmon/sounds/sfx/`, ~53 Ko) ;
   retirés du pack modèle et du pack installé.
 - `pc_login` : première ouverture de `PhantasmonPcScreen` (pas au retour de l'éditeur) ; `pc_logout` : `onClose`
   (Échap, bouton fermer ; l'ouverture de l'éditeur ne le joue pas) ; `pressing_a` : Prêt (lobby, échange), Importer,
   Exporter, Éditer, Supprimer (bouton du bas et confirmation, à la souris ou avec Entrée).
-- Les trois fichiers d'Adrien sont renommés sans `_sound_effect`.
+- Les trois fichiers fournis sont renommés sans `_sound_effect`.
 - Client compilé, tests verts, déployé. Non vérifié en jeu par Claude.
 - Pack « Phantasmon Music » : icône Phantasmon (`pack.png`, copie de `assets/phantasmon/icon.png`, 128×128) dans le
   modèle et dans le pack installé.
-- Libellé « Équipe Ghost » renommé « Équipe Phantasm » (« Phantasm team » en anglais) à la demande d'Adrien : titre de
+- Libellé « Équipe Ghost » renommé « Équipe Phantasm » (« Phantasm team » en anglais) sur demande : titre de
   l'overlay d'équipe et choix d'équipe du lobby ; guides utilisateur et touches mis à jour.
 
 ### 4.88 Méga-Évolution, capacités Z et Téracristallisation mises en scène (2026-10-06)
 
-Demande d'Adrien, avec une vidéo de la Méga-Évolution de X/Y : refaire ces animations pour un effet « whoua »,
+Demande, avec une vidéo de la Méga-Évolution de X/Y : refaire ces animations pour un effet « whoua »,
 avec particules et effets de caméra ; Méga comme dans le jeu, Téra avec un halo et des particules de la couleur du
 type, Z au choix. TODO-17 (disque USB) retiré de la liste à sa demande.
 
@@ -2274,7 +2273,7 @@ type, Z au choix. TODO-17 (disque USB) retiré de la liste à sa demande.
 
 ### 4.89 Relecture des docs et icônes (2026-10-06)
 
-Adrien déclare la phase 9 terminée ; TODO-2, 3, 7, 16 (machine de production), 21 (polissage) et 27 (lore) mis en
+La phase 9 est déclarée terminée ; TODO-2, 3, 7, 16 (machine de production), 21 (polissage) et 27 (lore) mis en
 suspens (`status.md`, `known-issues.md`, plan CAD 4).
 
 - Docs devenues fausses corrigées : LIM-3 (Méga-Gemmes de DeltaClient reconnues, Cristaux Z virtuels), LIM-7
@@ -2315,7 +2314,7 @@ Client compilé (64 tests verts) et déployé. Pas encore testé en jeu.
 
 ### 4.91 Phantasmon Network, étape N4 : avatars des joueurs distants (2026-10-07)
 
-N3 validée en jeu par Adrien. Les membres du Hub venus d'autres serveurs ont maintenant un corps :
+N3 validée en jeu. Les membres du Hub venus d'autres serveurs ont maintenant un corps :
 
 - `HubAvatarEntity` : sous-classe de `RemotePlayer` (modèle de joueur vanilla et animation de marche gratuits),
   ajoutée au seul `ClientLevel` avec un identifiant négatif (à partir de -2 000 000, loin de ceux du serveur).
@@ -2339,7 +2338,7 @@ API vérifiées par `javap` sur le jar Minecraft remappé (`RemotePlayer`, `Skin
 
 ### 4.92 Anchors personnels (D-30) et avatars invisibles (2026-10-07)
 
-Retour d'Adrien sur N4 : les avatars n'apparaissent pas, et MystAria_ voit l'Anchor de TheMashen dans son monde.
+Retour de test sur N4 : les avatars n'apparaissent pas, et MystAria_ voit l'Anchor de TestPlayer2 dans son monde.
 **Erreur de conception** : un Anchor n'est pas un lieu public du serveur, c'est la zone qu'un joueur place **pour lui
 seul** pour se connecter au Global Hub (D-30).
 
@@ -2358,7 +2357,7 @@ Backend : tests du Hub adaptés (anchors personnels, joueurs du même serveur re
 
 ### 4.93 D-30 corrigée : Anchors partagés au sein d'un serveur, jamais entre serveurs (2026-10-07)
 
-Précision d'Adrien juste après 4.92 : « deux serveurs ne se partagent pas leurs Anchors, mais un serveur partage ses
+Précision juste après 4.92 : « deux serveurs ne se partagent pas leurs Anchors, mais un serveur partage ses
 Anchors entre ses joueurs » (J1 et J2 sur S1 : J2 voit et utilise l'Anchor de J1 ; J3 et J4 sur S2 ne le voient
 pas). Les Anchors « personnels » de 4.92 étaient un contresens. D-30 réécrite.
 
@@ -2375,7 +2374,7 @@ pas). Les Anchors « personnels » de 4.92 étaient un contresens. D-30 réécri
 
 ### 4.94 Avatars : couche supérieure du skin, cape et collisions (2026-10-07)
 
-N4 validée en jeu par Adrien, avec deux manques : ni couche supérieure du skin ni cape sur les avatars, et pas de
+N4 validée en jeu, avec deux manques : ni couche supérieure du skin ni cape sur les avatars, et pas de
 collision avec eux.
 
 - **Skin** : le rendu vanilla n'affiche chapeau, veste, manches, jambes et cape que si `Player.isModelPartShown` les
@@ -2394,7 +2393,7 @@ Backend : test WebSocket étendu (`skin_parts` relayé, 128 refusé). Client com
 
 ### 4.95 Phantasmon Network, étape N5 : les Ghost dans le Hub (2026-10-07)
 
-Skin, cape et collisions validés par Adrien. Dernière étape du jalon 1 : le Ghost sorti d'un membre le suit dans le Hub.
+Skin, cape et collisions validés. Dernière étape du jalon 1 : le Ghost sorti d'un membre le suit dans le Hub.
 
 - **Backend** : `websocket.GhostPayloads` (données de rendu d'un Ghost, extraites du handler) sert au groupe serveur
   (`withPosition`) et au Hub (`withoutPosition` : aucune clé `position`, les vraies coordonnées ne quittent pas le
@@ -2413,11 +2412,11 @@ Client compilé et déployé. À valider en jeu : c'est la validation du jalon 1
 
 ### 4.96 Ghost en double dans le Hub (2026-10-07)
 
-Retour d'Adrien sur N5 : la sortie d'un Ghost le fait apparaître en double, le rappel retire les deux, et quand le
+Retour de test sur N5 : la sortie d'un Ghost le fait apparaître en double, le rappel retire les deux, et quand le
 joueur quitte le Hub l'un des deux reste.
 
-- **Configuration du test** (journal du backend) : MystAria_ et TheMashen sur la même empreinte (`testsession`) et
-  entrés tous les deux par `TheMashenAnchor`. Chacun voit donc l'autre pour de vrai, avec son vrai Ghost (groupe
+- **Configuration du test** (journal du backend) : MystAria_ et TestPlayer2 sur la même empreinte (`testsession`) et
+  entrés tous les deux par `TestPlayer2Anchor`. Chacun voit donc l'autre pour de vrai, avec son vrai Ghost (groupe
   serveur) ; l'avatar et le Ghost du Hub devaient être masqués. Les symptômes sont exactement « vrai Ghost + Ghost du
   Hub » : le rappel retire les deux, la sortie du Hub ne retire que celui du Hub.
 - **Cause** : `HubAvatars.isDouble` comparait la position du vrai joueur à l'emplacement *calculé* de l'avatar, à
@@ -2432,7 +2431,7 @@ Client compilé et déployé.
 
 ### 4.97 Jalon 1 de Phantasmon Network terminé (2026-10-07)
 
-N5 validée en jeu par Adrien avec deux empreintes différentes (deux mondes solo = deux serveurs). Le « doublon »
+N5 validée en jeu avec deux empreintes différentes (deux mondes solo = deux serveurs). Le « doublon »
 de 4.96 venait de la configuration de test : les deux mondes partageaient l'empreinte forcée `testsession`, le
 groupe serveur du Core affichait donc le Ghost de l'autre à ses coordonnées relayées en plus du Ghost du Hub
 (précaution ajoutée à `testing-and-qa.md`).
@@ -2443,7 +2442,7 @@ chat du Hub. Suite possible : jalon 2 du cahier des charges (échange et combat 
 
 ### 4.98 Phantasmon Network, jalon 2 : échanger et combattre avec un joueur d'un autre serveur (2026-10-07)
 
-Adrien lance le jalon 2 et écarte les émotes (TODO-32). Périmètre : échange et combat avec un avatar.
+Lancement du jalon 2, sans les émotes (TODO-32). Périmètre : échange et combat avec un avatar.
 
 - **Constat** : le backend n'a rien à changer — les invitations en direct ne vérifient que la connexion de la cible,
   jamais le groupe serveur. Un test WebSocket le fixe (`playersOfTwoServersMetInTheHubCanInviteEachOtherToTradeAndBattle`).
@@ -2462,7 +2461,7 @@ Client compilé et déployé ; backend 200 tests. À valider en jeu (N8).
 
 ### 4.99 Jalon 2 terminé ; particules des Anchors pendant la pause (2026-10-07)
 
-Jalon 2 validé en jeu par Adrien (échange et combat entre deux serveurs). Les modèles Méga et Kyurem restés au
+Jalon 2 validé en jeu (échange et combat entre deux serveurs). Les modèles Méga et Kyurem restés au
 modèle de base chez l'invité venaient de son instance : pack de ressources CCC 2.2 présent mais non activé (LIM-13,
 les modèles dépendent des packs de chaque client).
 
@@ -2473,7 +2472,7 @@ Le contour n'est plus dessiné tant que `Minecraft.isPaused()`. Client compilé 
 
 ### 4.100 Spectateurs d'un combat Ghost et combat solo admin (2026-10-07)
 
-Demande d'Adrien : pouvoir regarder un combat « comme dans Cobblemon », puis, en cours de route, une commande admin
+Demande : pouvoir regarder un combat « comme dans Cobblemon », puis, en cours de route, une commande admin
 pour combattre contre soi-même.
 
 - **Spectateurs (D-31)**. Cobblemon n'envoie le combat aux spectateurs que depuis le serveur
@@ -2500,9 +2499,9 @@ serveur étant injoignable en SSH, sur l'instance de repli « Cobblemon 2 ».
 
 ### 4.101 Le terrain d'un combat visible sans le regarder (2026-10-07)
 
-Bug signalé par Adrien : dans le Hub, les Pokémon d'un joueur en combat n'apparaissaient que chez ceux qui
+Bug signalé en jeu : dans le Hub, les Pokémon d'un joueur en combat n'apparaissaient que chez ceux qui
 regardaient le combat en spectateur. Les scènes de combat (`BattleVisuals`) n'existaient que chez les deux joueurs et
-les spectateurs, alors que dans Cobblemon tout joueur proche voit le terrain. Adrien a choisi : témoins = même serveur
+les spectateurs, alors que dans Cobblemon tout joueur proche voit le terrain. Choix retenu : témoins = même serveur
 + Global Hub, scène complète (D-33).
 
 - **Backend** : `LiveBattleService` tient par combat la liste des témoins (groupe serveur de l'hôte ou de l'invité,
@@ -2522,7 +2521,7 @@ Client compilé et déployé ; backend 208 tests. À valider en jeu.
 
 ### 4.102 Construction du Global Hub : schematic en blocs client (2026-10-08)
 
-Demande d'Adrien : poser un Anchor y bâtit, chez chaque client, la construction du Hub tirée d'un schematic du
+Demande : poser un Anchor y bâtit, chez chaque client, la construction du Hub tirée d'un schematic du
 backend, en faux blocs que le serveur Minecraft ne connaît pas (D-34, jalon « Hub bâti », étapes H0 à H4).
 
 - **Backend** : `HubSchematicService` (lecteur NBT minimal `NbtReader`) refuse de démarrer sans exactement un
@@ -2541,13 +2540,13 @@ backend, en faux blocs que le serveur Minecraft ne connaît pas (D-34, jalon « 
   serveur ; portes, trappes et portillons ouverts localement avec leur son ; données des blocs à contenu (panneaux…)
   chargées au mieux.
 - **Pose d'un Anchor** : refusée si le cube 21 × 21 × 21 à partir des pieds n'est pas entièrement vide.
-- Limite LIM-14 (le serveur voit le joueur flotter), acceptée par Adrien.
+- Limite LIM-14 (le serveur voit le joueur flotter), acceptée.
 
 Client compilé et déployé ; backend testé. À valider en jeu.
 
 ### 4.103 Plusieurs hubs créés par les admins (2026-10-08)
 
-Construction du Hub (4.102) validée en jeu par Adrien. Il note un TODO sur le sol du schematic (affichage entre le sol
+Construction du Hub (4.102) validée en jeu. Un TODO est noté sur le sol du schematic (affichage entre le sol
 du serveur et celui du hub, TODO-33) et demande plusieurs hubs (D-35).
 
 - **Backend** : table `hubs` (V14 ; l'ancien Global Hub devient `global`, Anchors rattachés), `HubCatalogService`
@@ -2566,7 +2565,7 @@ Client compilé et déployé ; à valider en jeu.
 
 ### 4.104 Commandes admin absentes après une connexion en cours de partie (2026-10-08)
 
-Bug signalé par Adrien : connecté au backend en pleine partie (`/phantasmon login`), MystAria_ (admin) ne voyait pas
+Bug signalé en jeu : connecté au backend en pleine partie (`/phantasmon login`), MystAria_ (admin) ne voyait pas
 `/phantasmon admin`. Fabric copie les commandes client dans l'arbre de complétion du chat **une seule fois**, à la
 réception de l'arbre de commandes du serveur, en ne gardant que celles dont le `requires` est vrai à ce moment ; le
 statut admin, demandé au backend après la connexion, arrivait trop tard. Fabric API 0.116 (1.21.1) n'a pas encore
@@ -2576,12 +2575,12 @@ apparaissent aussitôt, et disparaissent si le statut retombe. Client compilé e
 
 ### 4.105 Vocal dans les hubs avec Simple Voice Chat (2026-10-09)
 
-Demande d'Adrien : les joueurs d'un hub s'entendent comme sur un même serveur avec Simple Voice Chat, par le backend,
+Demande : les joueurs d'un hub s'entendent comme sur un même serveur avec Simple Voice Chat, par le backend,
 le mod restant facultatif (D-36).
 
 - **Constat** dans le code de Simple Voice Chat (dépôt de référence, et le jar 2.5.35 du modpack) : le micro ne
-  démarre et les voix ne se jouent qu'une fois connecté au serveur vocal du serveur Minecraft. Adrien accepte la
-  limite (LIM-15) et choisit la voix en 3D depuis l'avatar.
+  démarre et les voix ne se jouent qu'une fois connecté au serveur vocal du serveur Minecraft. La
+  limite (LIM-15) est acceptée, avec la voix en 3D depuis l'avatar.
 - **Backend** : `HubVoiceState` (JSON) et trames binaires `HubVoice` relayées aux membres du même hub qui ont la voix
   (`HubService.relayVoice`, `SessionRegistry.sendBinary`), budget de 60 trames/s à part du limiteur général
   (`handleBinaryMessage`). 2 tests WebSocket ; 220 tests.
@@ -2597,14 +2596,14 @@ Client compilé et déployé ; à valider en jeu (avec et sans Simple Voice Chat
 ### 4.106 Backend déployé sur Ubuntu, clients basculés (2026-10-19)
 
 Le backend quitte la machine de dev pour le serveur Ubuntu `server-linux` (service systemd, PostgreSQL 18, base de
-dev migrée), publié en HTTPS par Tailscale Funnel : `https://server-linux.tail192969.ts.net` (guide backend
+dev migrée), publié en HTTPS par Tailscale Funnel : `https://server-linux.example.ts.net` (guide backend
 `guides/deploying-ubuntu.md`, script `scripts/deploy-ubuntu.sh`). Sauvegarde quotidienne de la base (timer systemd,
 14 jours + hebdomadaires 92 jours). Côté client : `BackendUrlFile.DEFAULT_URL` pointe sur cette adresse, et le
 `config/phantasmon.json` des instances de test a été mis à jour. Client compilé et déployé.
 
 ### 4.107 Découpage : Cobblemon Battle Showtime (2026-10-29, D-37)
 
-Adrien veut découper Phantasmon en mods. Premier découpage : la mise en scène des combats devient le mod client
+Découpage de Phantasmon en mods demandé. Premier découpage : la mise en scène des combats devient le mod client
 **Cobblemon Battle Showtime** (`../Cobblemon-Battle-Showtime`), qui ne dépend que de Cobblemon. Y partent la cinématique de
 lancement et ses 5 intros, la caméra de combat, les spectacles Méga / Primo / Z / Téra, les boutons de l'écran de
 combat et 4 mixins. Phantasmon lui fournit sa scène (`BattleStage`), ses avatars de hub, ses halos et ses boutons
@@ -2612,11 +2611,11 @@ combat et 4 mixins. Phantasmon lui fournit sa scène (`BattleStage`), ses avatar
 se compile contre le Maven local. Les aperçus passent à `/showtime preview`. Combat Phantasmon à valider en jeu
 (identique à avant) avant la phase S2 (combats Cobblemon classiques).
 
-Le même jour, deux compléments d'Adrien. **Musiques** : elles passent dans Showtime (`BattleMusic`, réglages,
+Le même jour, deux compléments. **Musiques** : elles passent dans Showtime (`BattleMusic`, réglages,
 mixin de la musique de Minecraft, bouton « musique suivante », modèle de pack « Cobblemon Battle Showtime Music ») ;
 Showtime joue l'intro puis le combat, Phantasmon pilote toujours lobby, victoire, défaite et garde son écran N.
 **Déploiement** : plus de machine distante ; le script installe les deux jars dans chaque instance CurseForge locale
-qui contient déjà l'un des deux mods (instances « … - MystAria_ » et « … - TheMashen »). Le backend reste sur le
+qui contient déjà l'un des deux mods (instances « … - MystAria_ » et « … - TestPlayer2 »). Le backend reste sur le
 serveur Ubuntu.
 
 **Phase S2 de Showtime (même jour)** : les combats Cobblemon classiques sont mis en scène, sans mod serveur. Showtime
@@ -2628,7 +2627,7 @@ depuis `cobblemon.battle.mega|zpower|terastallize` (sans pause : le serveur n'at
 paquets de ses combats Ghost (`CobblemonPackets.dispatching`, `ShowtimeHooks.setForeignPacketCheck`) pour ne pas être
 filmé deux fois.
 
-Test d'Adrien : intros, caméra, combats sauvages intacts OK ; seule la musique manquait en classique. Cause : le serveur envoie sa musique de combat (`BattleMusicPacket`) et Cobblemon bloque tout autre son « Musique » tant qu'elle joue. Correctif : dans un combat mis en scène, la musique de Cobblemon cède la place quand le pack de ressources fournit la nôtre (`ClassicBattleMusicHandlerMixin`) ; sans pack, celle de Cobblemon reste.
+Test en jeu : intros, caméra, combats sauvages intacts OK ; seule la musique manquait en classique. Cause : le serveur envoie sa musique de combat (`BattleMusicPacket`) et Cobblemon bloque tout autre son « Musique » tant qu'elle joue. Correctif : dans un combat mis en scène, la musique de Cobblemon cède la place quand le pack de ressources fournit la nôtre (`ClassicBattleMusicHandlerMixin`) ; sans pack, celle de Cobblemon reste.
 
 **Phase S3 de Showtime (même jour)** : réglages par type de combat (`config/cobblemon_battle_showtime.json`, écran Mod Menu),
 volume propre des musiques, menu des musiques de Showtime (touche N, qui passe de Phantasmon à Showtime ; Phantasmon y
@@ -2643,7 +2642,7 @@ Demande des joueurs de la Ligue. Dans l'éditeur du PC, une case « Téracristal
 - **Combat** : l'hôte ajoute la règle Showdown `Phantasmon Pre Tera = <uuids>` (`PreTerastallization`, extension
   installée par `ShowdownExtensions`). Au début, l'équipe d'un Pokémon marqué perd la Téracristallisation ; à sa
   première entrée, il se téracristallise comme la vraie (`actions.terastallize` : message, type, mécaniques, effet
-  Showtime). Elle passe la Terastal Clause (décision de Gwen) : la clause n'empêche que les Téracristallisations
+  Showtime). Elle passe la Terastal Clause (choix retenu) : la clause n'empêche que les Téracristallisations
   choisies en combat.
 - **Lobby** (backend, `TeamValidator`, tous formats, Libre compris) : un seul par équipe (`PRE_TERA_TWICE`), pas avec
   une Méga-Gemme utilisable ni un Cristal Z (`PRE_TERA_ITEM`).

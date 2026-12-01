@@ -15,7 +15,7 @@ import kotlin.Unit;
  * Unlike the other instructions, {@code MoveInstruction} (a final Kotlin class) stores
  * {@code future = actionEffect.run(context)} straight into its field, never through {@code setFuture} — so
  * {@code ActionEffectInstructionsMixin} never saw moves, and move animations played without user or target
- * (Adrien's test, 2026-10-03: boosts and statuses animated, moves didn't). This turns that one field write,
+ * (in-game test, 2026-10-03: boosts and statuses animated, moves didn't). This turns that one field write,
  * inside the dispatch lambda that runs the move's action effect ({@code invoke$lambda$1} in Cobblemon 1.8.1),
  * into a {@code setFuture} call, which stores the same value and is seen by the binding mixin.
  */

@@ -1,6 +1,6 @@
 # Spécification — Écran d'échange Phantasmon (portage Minecraft / Cobblemon)
 
-> **Statut (2026-10-03)** : maquette livrée par Adrien et **implémentée** (`gui/PhantasmonTradeScreen`, socle
+> **Statut (2026-10-03)** : maquette fournie et **implémentée** (`gui/PhantasmonTradeScreen`, socle
 > `gui/PhantasmonCanvasScreen`). Document conservé tel que reçu, comme référence visuelle. Réponses aux questions
 > du §1 : Fabric, Minecraft 1.21.1, Cobblemon 1.8.1 ; écran **séparé** (l'échange Cobblemon n'est pas remplacé) ;
 > rail droit **en lecture seule** montrant l'offre du partenaire ; textures générées par

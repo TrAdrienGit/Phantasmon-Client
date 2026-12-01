@@ -15,7 +15,7 @@ import com.mystaria.phantasmon.client.trade.LiveTradeController;
 import com.mystaria.phantasmon.client.trade.LiveTradeState;
 
 /**
- * Live trade screen (Adrien 2026-10-02), a faithful port of the handoff
+ * Live trade screen (2026-10-02), a faithful port of the handoff
  * mock-up {@code phantasmon_trade_ui.html} / {@code SPEC_ECRAN_ECHANGE.md}:
  * every coordinate below is the spec's "px" column (zones Z01-Z29) used
  * verbatim. Canvas, textures, colors, slots, the Pokémon card, buttons and
@@ -110,7 +110,7 @@ public final class PhantasmonTradeScreen extends PhantasmonCanvasScreen {
 			controller.selectOffer(state.ownSlot(slot));
 			return true;
 		}
-		// Right rail: read-only, the partner's offer is driven by the server (Adrien 2026-10-02).
+		// Right rail: read-only, the partner's offer is driven by the server (2026-10-02).
 		return true;
 	}
 

@@ -56,7 +56,7 @@ public abstract class PartySendBindingMixin {
 		}
 		// Not Cobblemon's canAction()/actioned(): actioned() closes its "canApplyChange" lock, which only its own
 		// onRelease reopens — and that is the very method cancelled here, so R stayed locked after the first Ghost
-		// (Adrien 2026-10-05). Only the key's own press state is reset; Cobblemon's lock is left as it was.
+		// (2026-10-05). Only the key's own press state is reset; Cobblemon's lock is left as it was.
 		PartySendBinding binding = (PartySendBinding) (Object) this;
 		binding.setWasDown(false);
 		binding.setHeldDownSeconds(0f);
