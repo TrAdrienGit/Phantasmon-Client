@@ -59,7 +59,9 @@ Timid Nature
 - surnom, sexe (si l'espèce le permet), niveau, chromatique ;
 - talent (parmi ceux de l'espèce), objet tenu (objets de combat, avec recherche), nature, Téracristal ;
 - IV (0-31) et EV (0-252, 510 au total : le total passe en rouge au-delà), Puissance Cachée calculée ;
-- 4 attaques, avec recherche, sans doublon.
+- 4 attaques, avec recherche, sans doublon ;
+- **✦ Apparence** : filtre, aura et taille du Pokémon. Seules les apparences que vous avez gagnées (event, tournoi,
+  cadeau d'un admin) s'y affichent ; une apparence « scellée » par un admin ne peut plus être changée.
 
 La recherche accepte les mots dans n'importe quel ordre (« booster energy » trouve « Energy Booster »).
 **IMPORTER** remplit le formulaire depuis le presse-papiers sans enregistrer. **ENREGISTRER** (ou Entrée)
@@ -198,7 +200,21 @@ Retour de l'écran de combat arrête aussi le replay. La fin du combat ne ferme 
 moment, avec la musique de victoire (de défaite pour le joueur qui l'a perdu), d'où l'on peut revenir en arrière, et ▶
 le relance depuis le début. Impossible pendant un combat, un lobby ou en spectateur ; accepter une invitation arrête le replay.
 
-## 7. Le Global Hub (Phantasmon Network)
+## 7. Le menu Phantasmon (touche H)
+
+La touche **H** ouvre le menu Phantasmon, et la même touche le referme. Il s'ouvre même sans connexion au backend,
+pour vous laisser saisir son adresse. Ses pages :
+
+- **Hubs** : le gestionnaire des hubs (voir la section suivante).
+- **Musiques** : pour chaque moment (lobby, combat, victoire, défaite), les morceaux des packs de ressources actifs.
+  Décochez ceux qui ne doivent jamais être tirés au sort ; ▶ Écouter les essaie.
+- **Paramètres** : l'adresse du backend de votre communauté (`http(s)://hôte[:port]`), avec **Tester** et
+  **Enregistrer** ; elle sert dès l'enregistrement, sans relancer le jeu. On y choisit aussi le style des menus
+  (V1 ou Cobblemon) et on y règle les extensions installées, comme Phantasmon Events.
+- **Récompenses** et **Admins** (admins seulement) : donner ou retirer une apparence, une intro ou une ambiance
+  réservée à un joueur ; ajouter ou retirer un admin par son pseudo.
+
+## 8. Le Global Hub (Phantasmon Network)
 
 Le Global Hub réunit des joueurs Phantasmon de **serveurs Minecraft différents**, sans rien installer sur les
 serveurs. On y entre par un **Anchor** : une zone de 21 × 21 × 21 blocs posée par un joueur. Tous les joueurs
@@ -240,6 +256,6 @@ Phantasmon de ce serveur la voient et peuvent l'utiliser ; ceux d'un autre serve
 8. **Sortir** : sortez du carré, ou `/phantasmon hub leave`. Changer de serveur ou de dimension, ou se déconnecter,
    fait aussi sortir du Hub.
 
-## 8. En cas de problème
+## 9. En cas de problème
 
 Voir [`troubleshooting.md`](troubleshooting.md).

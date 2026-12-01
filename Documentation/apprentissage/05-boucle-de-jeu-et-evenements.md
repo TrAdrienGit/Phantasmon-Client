@@ -72,21 +72,23 @@ case "GhostEntityDespawn" -> Minecraft.getInstance().execute(() -> {     // …e
 
 ## 5.4 Faire une action « au prochain tick »
 
-Parfois une action doit être **différée** au tick suivant. Exemple réel : ouvrir un écran depuis une commande.
+Parfois une action doit être **différée** au tick suivant. Exemple réel : ouvrir un écran depuis une commande
+(`/phantasmon admin pc <joueur>`) ou depuis une touche.
 
 ```java
-// pokemon/PokemonCommandHandler.java
-private volatile boolean pcScreenRequested;
+// pokemon/PcOpener.java
+private boolean requested;
 
-public void openPc(FabricClientCommandSource source) {      // appelé pendant l'exécution de la commande
-    if (!requireAuthenticated(source)) return;
-    pcScreenRequested = true;                               // on demande seulement
+public void openPcOf(UUID ownerUuid, String name) {         // appelé pendant l'exécution de la commande
+    owner = ownerUuid;
+    ownerName = name;
+    requested = true;                                       // on demande seulement
 }
 
 public void tick() {                                        // appelé à chaque END_CLIENT_TICK
-    if (pcScreenRequested) {
-        pcScreenRequested = false;
-        Minecraft.getInstance().setScreen(new PhantasmonPcScreen(pokemonClient, session));
+    if (requested) {
+        requested = false;
+        Minecraft.getInstance().setScreen(new PhantasmonPcScreen(pokemonClient, session, owner, ownerName));
     }
 }
 ```

@@ -1,7 +1,8 @@
 # Échanges côté client
 
 > Classes : `trade/LiveTradeController`, `trade/LiveTradeState`, `gui/PhantasmonTradeScreen` (échange en direct) ;
-> `trade/TradeCommandHandler`, `trade/TradeClient` (échange asynchrone). Protocole :
+> `trade/TradeNotificationListener` (avis des échanges asynchrones ; leurs commandes ont été retirées le 2026-10-30,
+> TODO-22). Protocole :
 > `Phantasmon-Backend/Documentation/reference/websocket-protocol.md` §4. Vérifié le 2026-10-03.
 
 ## 1. Échange en direct

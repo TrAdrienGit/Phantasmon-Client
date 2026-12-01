@@ -66,7 +66,7 @@ Pokémon Showdown pour les espèces et attaques) :
 |---|---|
 | `species`, `form` | Identifiants ci-dessus |
 | `level`, `nature`, `ability`, `is_shiny` | Colonnes |
-| `cobblemon_data_version` | `"1.8.1"` (constante `PokemonCommandHandler.COBBLEMON_DATA_VERSION`) |
+| `cobblemon_data_version` | Version du Cobblemon installé (`CobblemonDataVersion.local()`, `"1.8.1"` si elle est illisible) |
 | `data.ivs`, `data.evs` | Les 6 stats, complétées par les valeurs par défaut |
 | `data.moves` | Identifiants d'attaque |
 | `data.nickname`, `data.gender` (`M`/`F`), `data.held_item`, `data.tera_type`, `data.friendship` | Seulement si présents dans le texte |

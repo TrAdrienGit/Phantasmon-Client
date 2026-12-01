@@ -4,7 +4,7 @@ Mod Fabric **client uniquement** pour Minecraft 1.21.1 + Cobblemon 1.8.1 : créa
 combat de **Ghost Pokémon**, en dialogue avec le
 [Phantasmon Backend](https://github.com/TrAdrienGit/Phantasmon-Backend).
 
-**Dernière révision complète : 2026-10-03.**
+**Dernière révision complète : 2026-12-01, sur le commit `a5175a1`.**
 
 ## Par où commencer
 

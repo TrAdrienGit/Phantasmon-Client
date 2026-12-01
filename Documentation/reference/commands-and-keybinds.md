@@ -38,6 +38,7 @@ dans la barre de saisie.
 | Commande | Effet |
 |---|---|
 | `/phantasmon login` | Connexion manuelle (normalement automatique à l'entrée dans un monde) : version, preuve Mojang, JWT |
+| `/phantasmon preview <type> <id>` | Photographie l'écran sans le HUD comme aperçu d'un choix du lobby de combat (`field`, `preset`, `stadium`, `ambiance`, `intro`), enregistré dans `phantasmon/previews/<type>/` du dossier du jeu |
 
 ### PC et Pokémon
 
@@ -70,7 +71,7 @@ réponses passent par les boutons du chat (actions de chat, plus des commandes d
 
 ### Global Hub (Phantasmon Network)
 
-Voir le [guide du joueur](../guides/user-guide.md#7-le-global-hub-phantasmon-network). Rien de tout cela n'est
+Voir le [guide du joueur](../guides/user-guide.md#8-le-global-hub-phantasmon-network). Rien de tout cela n'est
 envoyé au serveur Minecraft. Échange et combat avec un joueur d'un autre serveur : **R** en visant son avatar
 (roue réduite à « Échange Ghost » et « Combat Ghost »).
 

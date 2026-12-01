@@ -33,19 +33,25 @@ Racine : `com.mystaria.phantasmon.client`.
 | `auth` | Handshake de version, preuve Mojang, JWT en mémoire, renouvellement | `AuthService`, `AuthSession`, `SessionRefreshScheduler` |
 | `network` | Client REST JSON, client WebSocket, DTO communs, traduction des codes d'erreur, ping de santé | `BackendConfig`, `BackendJsonClient`, `PhantasmonWebSocketClient`, `BackendErrorMessages`, `BackendHealthPinger`, `PingToggle` |
 | `command` | Arbre Brigadier `/phantasmon …` | `PhantasmonCommands` |
-| `pokemon` | REST Pokémon, logique des commandes, natures, Puissance Cachée, sexe, objets de combat | `PokemonClient`, `PokemonCommandHandler`, `NatureModifiers`, `HiddenPowerCalculator`, `PokemonGender`, `CobblemonHeldItems` |
+| `pokemon` | REST Pokémon, ouverture du PC, natures, Puissance Cachée, sexe, objets de combat et objets virtuels, types de boîtes, apparences (TODO-37), version des données Cobblemon | `PokemonClient`, `PcOpener`, `NatureModifiers`, `HiddenPowerCalculator`, `PokemonGender`, `CobblemonHeldItems`, `VirtualItems`, `PcBoxTypes`, `PokemonLook`, `LookTextures`, `CobblemonDataVersion` |
 | `pokemon.showdown` | Analyse du format Showdown et conversion en identifiants Cobblemon ; export Showdown (noms anglais) | `ShowdownParser`, `ShowdownImportMapper`, `CobblemonIdentifiers` |
 | `ghost` | Session WebSocket de présence, entités Ghost locales | `GhostSession`, `GhostEntityManager` |
 | `gui` | Écrans PC, éditeur, échange et leur socle commun | `PhantasmonCanvasScreen`, `PhantasmonPcScreen`, `PhantasmonPcEditScreen`, `PhantasmonTradeScreen`, `PokemonGuiRendering` |
-| `trade` | Échange en direct (état + contrôleur) et échange asynchrone (commandes) | `LiveTradeController`, `LiveTradeState`, `TradeCommandHandler`, `TradeClient` |
+| `trade` | Échange en direct (état + contrôleur) ; notifications des échanges asynchrones, retirés du client (TODO-22) | `LiveTradeController`, `LiveTradeState`, `LiveTradeListener`, `TradeNotificationListener` |
+| `replay` | Replays de combats : enregistrement sur l'hôte, envoi différé, fichier `.phr`, lecteur en jeu et sa barre, terrain aplani | `ReplayRecorder`, `ReplayClient`, `ReplayFile`, `ReplayPlayer`, `ReplayGround`, `FinePaint` |
+| `admin` | Rôle admin : session, commandes `/phantasmon admin …`, appels REST d'administration | `AdminSession`, `AdminCommands`, `AdminClient`, `CommandTreeRefresher` |
+| `api` | API publique pour les add-ons (Phantasmon Events) : session, backend, WebSocket, roues, combats contre un PNJ, onglets du gestionnaire des hubs | `PhantasmonApi`, `PhantasmonBattleAI`, `HubManagerTab`, `MenuHost` |
+| `compat` | Mods facultatifs : Cobblemon Battle Extras, Mod Menu, Emotecraft, Simple Voice Chat | `BattleExtrasCompat`, `PhantasmonModMenu`, `emotecraft`, `voicechat` |
+| `voice` | Vocal des hubs avec Simple Voice Chat (D-36) | `HubVoice` |
+| `audio` | Sons du mod | `PhantasmonSounds` |
 | `battle` | Combat Ghost : moteur sur l'hôte, relais, visuels, animations d'attaque ; branchement sur Cobblemon Battle Showtime, qui filme le combat (D-37 : `BattleVisuals` lui fournit sa scène, `ShowtimeBridge` ses avatars, halos et boutons) | `LiveBattleController`, `GhostBattles`, `BattleThread`, `GhostBattleActor`, `GhostBattlePokemonFactory`, `CobblemonPackets`, `BattleVisuals`, `GhostActionEffects`, `ActionEffectPlayer`, `ClientActionEffects`, `ShowtimeBridge` |
 | `wheel` | Entrées Phantasmon dans la roue d'interaction Cobblemon | `GhostWheelOptions` |
 | `hub` | Phantasmon Network : Anchors du serveur (REST, partagés par ses joueurs, D-30), détection d'entrée, invitation, `HubMove`, chat du Hub, rendu du cube, avatars des joueurs distants (entités client) ; conversion de coordonnées (logique pure) | `HubController`, `HubCommands`, `HubClient`, `HubCoordinates`, `HubAvatars`, `HubAvatarEntity` |
-| `mixin` | 16 Mixins (voir [`mixins.md`](mixins.md)) | |
+| `mixin` | 25 Mixins (voir [`mixins.md`](mixins.md)) | |
 | `version` | Comparaison de versions (logique pure) | `VersionCompatibility` |
 
 Convention : la logique métier vit dans des classes « handler » ou « controller », séparées du câblage Brigadier
-ou de l'écran (`PokemonCommandHandler`, `LiveTradeController`…). Les DTO sont des `record` Java en camelCase.
+ou de l'écran (`PcOpener`, `LiveTradeController`, `LiveBattleController`…). Les DTO sont des `record` Java en camelCase.
 
 ## 3. Cycle de vie
 

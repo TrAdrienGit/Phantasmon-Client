@@ -113,7 +113,7 @@ flowchart TD
     PC --> AS["AuthSession (JWT en mémoire)"]
     PC --> AUTH["AuthService"]
     PC --> GS["GhostSession (WebSocket)"]
-    PC --> PCH["PokemonCommandHandler"]
+    PC --> PCH["PcOpener"]
     PC --> LT["LiveTradeController"]
     PC --> LB["LiveBattleController"]
     AUTH --> HTTP

@@ -21,7 +21,7 @@
 
 | Réglage | Valeur | Où |
 |---|---|---|
-| Version Cobblemon enregistrée sur les Pokémon créés | `1.8.1` | `pokemon/PokemonCommandHandler.COBBLEMON_DATA_VERSION` |
+| Version Cobblemon enregistrée sur les Pokémon créés | celle du Cobblemon installé (`1.8.1` si illisible) | `pokemon/CobblemonDataVersion` |
 | Lien de mise à jour proposé si la version est refusée | `https://modrinth.com/mod/phantasmon` (factice) | `auth/AuthService` |
 | Position + heartbeat WebSocket | toutes les 1 s | `ghost/GhostSession` |
 | Vérification du renouvellement du JWT | toutes les 60 s, marge de 30 s avant expiration | `auth/SessionRefreshScheduler`, `auth/AuthSession` |
@@ -35,8 +35,12 @@ Changer l'URL du backend impose de recompiler et de redéployer le mod sur toute
 
 | Fichier | Contenu | Quand |
 |---|---|---|
-| `config/phantasmon-hub-autojoin.txt` | UUID des Anchors à rejoindre sans invitation, un par ligne | Écrit par [Toujours ici] et `/phantasmon hub autojoin on\|off` |
-| `config/phantasmon-fingerprint-override.txt` | Valeur brute de l'empreinte forcée | Uniquement après `/phantasmon admin debug fingerprint <valeur>` ; supprimé par la même commande sans argument |
+| `config/phantasmon-ui.json` | Thème des menus choisi (`v1` ou `cobblemon`) | Page Réglages du menu H |
+| `config/phantasmon-pc-boxes.json` | Type et noms des boîtes du PC (boîtes d'équipes, format de chaque rangée) ; rien côté backend | Menus du PC |
+| `config/phantasmon-hub-schematics/` | Constructions des hubs téléchargées, une fois chacune, nommées par leur SHA-256 | Quand un hub construit apparaît autour d'un Anchor |
+| `phantasmon/replays/` | Replays reçus ; `pending/` garde un combat non envoyé, retenté à la connexion pendant 7 jours | À la fin d'un combat Ghost, à l'ouverture d'un replay |
+| `phantasmon/previews/<type>/` | Aperçus des choix du lobby de combat | `/phantasmon preview` |
+| `phantasmon/badges-mock.json` | Badges de ligue de test, en attendant l'API de Leagueway | Écrit à la main |
 | `options.txt` (Minecraft) | Touches choisies (`key.phantasmon.*`) | Géré par Minecraft |
 | `logs/latest.log` (Minecraft) | Journaux du mod (logger `phantasmon`, classes `GhostSession`, `PhantasmonWebSocketClient`…) | À chaque partie |
 
@@ -46,9 +50,9 @@ Le JWT n'est **jamais** écrit sur disque.
 
 | Fichier | Réglages |
 |---|---|
-| `gradle.properties` | `minecraft_version=1.21.1`, `loader_version=0.18.1`, `loom_version=1.18-SNAPSHOT`, `fabric_api_version=0.116.17+1.21.1`, `cobblemon_version=gBW3vLC7` (identifiant de version **Modrinth** du build Fabric 1.8.1 ; ne pas le remplacer par `1.8.1`, ambigu avec le build NeoForge), `version=1.0.0` |
+| `gradle.properties` | `minecraft_version=1.21.1`, `loader_version=0.18.1`, `loom_version=1.18-SNAPSHOT`, `fabric_api_version=0.116.17+1.21.1`, `cobblemon_version=gBW3vLC7` (identifiant de version **Modrinth** du build Fabric 1.8.1 ; ne pas le remplacer par `1.8.1`, ambigu avec le build NeoForge), `version` (le dernier chiffre monte à chaque build local) |
 | `build.gradle` | Loom (`splitEnvironmentSourceSets`, mappings officiels), dépôt Maven Modrinth, `kotlin-stdlib` en `compileOnly`, JUnit 5, `options.release = 21`, le jeu de sources `client` branché sur les tests |
-| `src/main/resources/fabric.mod.json` | Identifiant `phantasmon`, `environment: client`, points d'entrée, dépendances (`fabricloader >= 0.18.1`, `minecraft ~1.21.1`, `java >= 21`, `fabric-api`, `cobblemon >= 1.8.1`, `cobblemon_battle_showtime >=1.0.0 <2.0.0`), licence `Apache-2.0`, liens `homepage`/`sources` vers le dépôt GitHub |
-| `src/client/resources/phantasmon.client.mixins.json` | 16 Mixins client, `defaultRequire = 1` (ceux de la mise en scène sont dans Cobblemon Battle Showtime, D-37) |
+| `src/main/resources/fabric.mod.json` | Identifiant `phantasmon`, `environment: client`, points d'entrée, dépendances (`fabricloader >= 0.18.1`, `minecraft ~1.21.1`, `java >= 21`, `fabric-api`, `cobblemon >= 1.8.1`, `cobblemon_battle_showtime >=1.7.39 <2.0.0`), licence `Apache-2.0`, liens `homepage`/`sources` vers le dépôt GitHub |
+| `src/client/resources/phantasmon.client.mixins.json` | 25 Mixins client, `defaultRequire = 1` (ceux de la mise en scène sont dans Cobblemon Battle Showtime, D-37) |
 | `.env` / `.env.template` | Non utilisés par le mod (reliquat aligné sur le backend : clés `BDD_*`) |
 

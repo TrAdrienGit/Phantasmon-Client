@@ -40,7 +40,7 @@ public <T> CompletableFuture<T> post(URI uri, Object requestBody, String bearerT
 }
 ```
 
-Par-dessus, chaque domaine a une petite classe d'appels (`PokemonClient`, `TradeClient`) et des DTO en records qui
+Par-dessus, chaque domaine a une petite classe d'appels (`PokemonClient`, `HubClient`, `ReplayClient`) et des DTO en records qui
 reproduisent les records du backend (`PokemonDto`, `PokemonCreateRequestDto`…).
 
 ```java
