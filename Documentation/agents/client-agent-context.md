@@ -38,7 +38,8 @@ Cobblemon 1.8.1 (identifiant Modrinth `gBW3vLC7`) · Gson · JUnit 5.
    de la recette manuelle ([`guides/testing-and-qa.md`](../guides/testing-and-qa.md)).
 9. **Mixins** en dernier recours, minces, `defaultRequire = 1`, `remap = false` pour Cobblemon ; documenter chaque
    ajout dans [`architecture/mixins.md`](../architecture/mixins.md).
-10. **Pas de commit ni de push** : Adrien gère git. Ne jamais afficher ni commiter un `.env`.
+10. **Git** selon la fiche du `CLAUDE.md` : commit et push après validation en jeu, jamais par un sous-agent. Ne
+    jamais ouvrir ni commiter un `.env`.
 
 ## 4. Méthode
 
