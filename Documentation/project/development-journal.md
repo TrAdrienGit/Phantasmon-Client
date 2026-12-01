@@ -2649,3 +2649,12 @@ Demande des joueurs de la Ligue. Dans l'éditeur du PC, une case « Téracristal
 - **Bugs trouvés au test** : sans type Téra choisi, le Pokémon prenait celui de l'espèce aléatoire du Pokémon vierge
   (`GhostBattlePokemonFactory` donne maintenant le type d'origine) ; chez l'hôte, l'effet Téra partait avant les
   paquets retenus pendant l'intro et le début du combat effaçait le halo (il suit maintenant la même file, `hostHeld`).
+
+### 4.109 Choix refusé en combat double (2026-12-01, BUG-9)
+
+En double, un choix refusé pour le 2e Pokémon renvoyait le joueur au choix du 1er, mais Cobblemon gardait le choix
+déjà accepté du 1er : le choix suivant s'ajoutait derrière, et l'attaque du 1er Pokémon partait pour le 2e
+(« move 0 » côté Showdown, le Pokémon ne faisait rien). `battle/ChoiceRollback` remet la liste des réponses de
+l'acteur comme avant le choix refusé ; `GhostBattles.applyChoice` et `autoChoose` (chrono, IA) passent par lui.
+Pourquoi l'interface a laissé cliquer une attaque refusée (Mouchoir Choix) n'est pas établi : le correctif couvre
+tout refus, quelle qu'en soit la cause.

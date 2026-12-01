@@ -188,7 +188,8 @@ public final class GhostBattles {
 				return;
 			}
 			try {
-				actor.setActionResponses(packet.getShowdownActionResponses());
+				BattleActor chooser = actor;
+				ChoiceRollback.run(chooser.getResponses(), () -> chooser.setActionResponses(packet.getShowdownActionResponses()));
 			} catch (Exception ex) {
 				LOG.warn("Invalid Ghost battle choice: {}", ex.getMessage());
 				if (actor.getRequest() != null) {
@@ -470,8 +471,8 @@ public final class GhostBattles {
 			return false;
 		}
 		java.util.Set<UUID> switchedIn = new java.util.HashSet<>();
-		actor.setActionResponses(actor.getRequest().iterate(actor.getActivePokemon(),
-				(active, moveset, forceSwitch) -> safeChoice(ai, battle, actor, active, moveset, forceSwitch, switchedIn)));
+		ChoiceRollback.run(actor.getResponses(), () -> actor.setActionResponses(actor.getRequest().iterate(actor.getActivePokemon(),
+				(active, moveset, forceSwitch) -> safeChoice(ai, battle, actor, active, moveset, forceSwitch, switchedIn))));
 		return true;
 	}
 
