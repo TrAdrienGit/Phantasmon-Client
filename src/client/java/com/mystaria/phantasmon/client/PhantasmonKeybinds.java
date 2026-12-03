@@ -65,13 +65,17 @@ public final class PhantasmonKeybinds {
 	/** Called every client tick (see {@link PhantasmonClient}) — {@code consumeClick()} is the standard vanilla pattern for a keybind's action firing once per press, queued click included, regardless of how long the key is held. */
 	public static void tick(PcOpener pcOpener, Runnable openHubManager, Runnable openReplays) {
 		while (OPEN_PC.consumeClick()) {
-			pcOpener.openPc();
+			if (com.mystaria.phantasmon.client.network.BackendGate.check()) {
+				pcOpener.openPc();
+			}
 		}
 		while (OPEN_HUB_MANAGER.consumeClick()) {
 			openHubManager.run();
 		}
 		while (OPEN_REPLAYS.consumeClick()) {
-			openReplays.run();
+			if (com.mystaria.phantasmon.client.network.BackendGate.check()) {
+				openReplays.run();
+			}
 		}
 	}
 }

@@ -6,6 +6,11 @@
 
 ## 1. Touches
 
+**Sans adresse de backend** (2026-12-03, `network/BackendGate`) : rien du mod n'agit tant que l'adresse n'est pas
+saisie dans *H → Paramètres*. Les touches P et K (et celles d'Events) affichent un message dans le chat qui l'indique,
+les commandes `/phantasmon` et `/hc` n'apparaissent pas, la roue d'interaction n'a pas d'entrée Ghost et la touche O
+saute l'équipe Phantasm.
+
 Catégorie « Phantasmon » dans *Options → Commandes*. Les choix du joueur sont conservés par Minecraft
 (`options.txt`) tant que les identifiants ne changent pas.
 
@@ -13,7 +18,7 @@ Catégorie « Phantasmon » dans *Options → Commandes*. Les choix du joueur so
 |---|---|---|
 | `key.cobblemon_battle_showtime.menu` (touche de Cobblemon Battle Showtime depuis D-37) | **N** | Ouvre le menu de Showtime : intros, scène, animations du dresseur, musique (cocher les morceaux du pack à jouer, les écouter), réglages |
 | `key.phantasmon.open_pc` | **P** (**U** quand LeagueWay est installé, 2026-11-19) | Ouvrir le PC ; rappuyer le referme (2026-11-28) |
-| `key.phantasmon.hub_manager` | **H** | Menu Phantasmon, ouvert sur les hubs (placer, supprimer ses ancres ; gestion complète pour un admin). Sans connexion au backend, il s'ouvre quand même, sur les Réglages (adresse du backend), sans les pages qui ont besoin du backend (2026-11-18) |
+| `key.phantasmon.hub_manager` | **H** | Menu Phantasmon, ouvert sur les hubs (placer, supprimer ses ancres ; gestion complète pour un admin). Sans connexion au backend, il s'ouvre quand même, sur les Réglages (adresse du backend), sans les pages qui ont besoin du backend (2026-11-18). Sans adresse de backend saisie, il ne montre que les Paramètres (2026-12-03) |
 | `key.phantasmon.replays` | **K** | Menu Replays : ses combats enregistrés et ceux qu'on lui a partagés ; rappuyer le referme (2026-11-29). Il faut être connecté au backend |
 
 **Touche « Cacher l'équipe » de Cobblemon** (`key.cobblemon.hideparty`, **O** par défaut) : fait défiler équipe

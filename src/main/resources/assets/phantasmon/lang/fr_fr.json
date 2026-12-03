@@ -564,6 +564,7 @@
   "phantasmon.settings.saved_same": "Enregistré : c'est déjà l'adresse utilisée.",
   "phantasmon.settings.saved_applied": "Enregistré et utilisé : connexion à ce backend en cours (voir le chat).",
   "phantasmon.menu.title": "Phantasmon",
+  "phantasmon.no_backend": "Phantasmon : renseigne d'abord l'adresse du backend de ta communauté (touche H → Paramètres).",
   "phantasmon.menu.no_backend": "Aucune adresse de backend : saisis celle de ta communauté ci-dessous et enregistre.",
   "phantasmon.menu.category.hubs": "Hubs",
   "phantasmon.menu.category.music": "Musiques",

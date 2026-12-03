@@ -564,6 +564,7 @@
   "phantasmon.settings.saved_same": "Saved: it is already the address in use.",
   "phantasmon.settings.saved_applied": "Saved and in use: logging in to this backend (see the chat).",
   "phantasmon.menu.title": "Phantasmon",
+  "phantasmon.no_backend": "Phantasmon: first enter your community's backend address (H key → Settings).",
   "phantasmon.menu.no_backend": "No backend address set: enter your community's below and save.",
   "phantasmon.menu.category.hubs": "Hubs",
   "phantasmon.menu.category.music": "Music",

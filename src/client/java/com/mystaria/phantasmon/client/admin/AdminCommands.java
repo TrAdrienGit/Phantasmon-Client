@@ -115,7 +115,7 @@ public final class AdminCommands {
 						context.getSource().sendFeedback(Component.translatable(enabled ? "phantasmon.ping.enabled" : "phantasmon.ping.disabled"));
 						return Command.SINGLE_SUCCESS;
 					}));
-			dispatcher.register(ClientCommandManager.literal("phantasmon").then(node));
+			dispatcher.register(ClientCommandManager.literal("phantasmon").requires(s -> com.mystaria.phantasmon.client.network.BackendGate.open()).then(node));
 		});
 	}
 

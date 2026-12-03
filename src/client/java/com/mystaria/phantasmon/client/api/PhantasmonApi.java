@@ -42,6 +42,16 @@ public final class PhantasmonApi {
 		return com.mystaria.phantasmon.client.admin.AdminSession.isAdmin();
 	}
 
+	/** Whether a backend address is set: until then, nothing of Phantasmon or its add-ons may act (2026-12-03). */
+	public static boolean isBackendSet() {
+		return com.mystaria.phantasmon.client.network.BackendGate.open();
+	}
+
+	/** {@link #isBackendSet()}; when not, tells the player in the chat where to enter the address. For a key press. */
+	public static boolean requireBackend() {
+		return com.mystaria.phantasmon.client.network.BackendGate.check();
+	}
+
 	public static boolean isAuthenticated() {
 		return authSession != null && authSession.isAuthenticated();
 	}
@@ -76,18 +86,37 @@ public final class PhantasmonApi {
 
 	/** {@code GET} on the backend with the player's token ({@code path} like {@code /events/...}). */
 	public static <T> CompletableFuture<T> get(String path, Class<T> type) {
+		if (!ready()) {
+			return notReady();
+		}
 		return httpClient.get(BackendConfig.BASE_URL.resolve(path), authSession.accessToken(), type);
 	}
 
 	/** {@code POST} on the backend with the player's token; {@code body} null: none. */
 	public static <T> CompletableFuture<T> post(String path, Object body, Class<T> type) {
+		if (!ready()) {
+			return notReady();
+		}
 		return body == null ? httpClient.postNoBody(BackendConfig.BASE_URL.resolve(path), authSession.accessToken(), type)
 				: httpClient.post(BackendConfig.BASE_URL.resolve(path), body, authSession.accessToken(), type);
 	}
 
 	/** {@code DELETE} on the backend with the player's token. */
 	public static <T> CompletableFuture<T> delete(String path, Class<T> type) {
+		if (!ready()) {
+			return notReady();
+		}
 		return httpClient.delete(BackendConfig.BASE_URL.resolve(path), authSession.accessToken(), type);
+	}
+
+	/** Whether a request can leave: Phantasmon started and a backend address set. */
+	private static boolean ready() {
+		return httpClient != null && authSession != null && BackendConfig.isSet();
+	}
+
+	/** A failed request instead of a crash when no backend address is set (Tournaments page, 2026-12-03). */
+	private static <T> CompletableFuture<T> notReady() {
+		return CompletableFuture.failedFuture(new IllegalStateException("No backend address set"));
 	}
 
 	/**

@@ -49,11 +49,11 @@ public final class HubCommands {
 								return Command.SINGLE_SUCCESS;
 							})));
 
-			dispatcher.register(ClientCommandManager.literal("phantasmon").then(hubNode));
+			dispatcher.register(ClientCommandManager.literal("phantasmon").requires(s -> com.mystaria.phantasmon.client.network.BackendGate.open()).then(hubNode));
 			// Merged by Brigadier into the "admin" node of AdminCommands (same name, same requirement).
-			dispatcher.register(ClientCommandManager.literal("phantasmon").then(ClientCommandManager.literal("admin")
+			dispatcher.register(ClientCommandManager.literal("phantasmon").requires(s -> com.mystaria.phantasmon.client.network.BackendGate.open()).then(ClientCommandManager.literal("admin")
 					.requires(source -> AdminSession.isAdmin()).then(adminHubNode)));
-			dispatcher.register(ClientCommandManager.literal("hc")
+			dispatcher.register(ClientCommandManager.literal("hc").requires(s -> com.mystaria.phantasmon.client.network.BackendGate.open())
 					.then(ClientCommandManager.argument("message", StringArgumentType.greedyString()).executes(context -> {
 						hub.sendChat(StringArgumentType.getString(context, "message"));
 						return Command.SINGLE_SUCCESS;

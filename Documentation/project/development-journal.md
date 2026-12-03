@@ -2658,3 +2658,14 @@ déjà accepté du 1er : le choix suivant s'ajoutait derrière, et l'attaque du 
 l'acteur comme avant le choix refusé ; `GhostBattles.applyChoice` et `autoChoose` (chrono, IA) passent par lui.
 Pourquoi l'interface a laissé cliquer une attaque refusée (Mouchoir Choix) n'est pas établi : le correctif couvre
 tout refus, quelle qu'en soit la cause.
+
+### 4.110 Rien sans adresse de backend (2026-12-03, BUG-10)
+
+Un joueur sans adresse de backend a ouvert la page Tournois d'Events depuis le menu H : `PhantasmonApi.get` a résolu
+le chemin sur une `BASE_URL` nulle et le jeu a planté. Plutôt que de protéger chaque page, plus rien du mod n'agit
+tant que l'adresse n'est pas saisie : `network/BackendGate` (`open()`, `check()` avec un message dans le chat) garde
+le menu (Paramètres seuls), les touches P et K, la roue d'interaction, l'overlay de l'équipe Phantasm et les racines
+de commandes (`requires` sur chaque racine `phantasmon` et sur `hc` : Brigadier fusionne les racines du même nom).
+`PhantasmonApi` offre `isBackendSet()` et `requireBackend()` aux extensions ; `get`, `post` et `delete` renvoient un
+futur en échec au lieu de planter. Côté Events : commande `/phantasmon event`, touche des tournois, touches du jeu de
+trahison (carte, MJ, menu), et la page Tournois n'est visible qu'une fois connecté.

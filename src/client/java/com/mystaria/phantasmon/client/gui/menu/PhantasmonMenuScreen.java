@@ -94,6 +94,11 @@ public final class PhantasmonMenuScreen extends Screen {
 	/** The sidebar's categories for the session as it is now. */
 	private static List<Nav> navs() {
 		List<Nav> navs = new ArrayList<>();
+		if (!com.mystaria.phantasmon.client.network.BackendGate.open()) {
+			// No backend address yet: only the Settings, where the player enters it (2026-12-03).
+			navs.add(new Nav(Category.SETTINGS, null));
+			return navs;
+		}
 		boolean hubs = hubAccess != null && hubAccess.session().isAuthenticated()
 				&& net.minecraft.client.Minecraft.getInstance().player != null;
 		if (hubs) {

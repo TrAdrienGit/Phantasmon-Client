@@ -203,7 +203,9 @@ le relance depuis le début. Impossible pendant un combat, un lobby ou en specta
 ## 7. Le menu Phantasmon (touche H)
 
 La touche **H** ouvre le menu Phantasmon, et la même touche le referme. Il s'ouvre même sans connexion au backend,
-pour vous laisser saisir son adresse. Ses pages :
+pour vous laisser saisir son adresse. Tant qu'aucune adresse n'est saisie, il ne montre que **Paramètres**, et le reste
+du mod ne répond pas : les autres touches affichent un message qui renvoie ici, les commandes `/phantasmon` n'existent
+pas. Ses pages :
 
 - **Hubs** : le gestionnaire des hubs (voir la section suivante).
 - **Musiques** : pour chaque moment (lobby, combat, victoire, défaite), les morceaux des packs de ressources actifs.

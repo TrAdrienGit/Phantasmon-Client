@@ -53,7 +53,7 @@ public final class GhostWheelOptions {
 
 	/** Called from the mixin on every wheel opened on a player; never lets a failure here break Cobblemon's own wheel. */
 	public static void addTo(Multimap<Orientation, InteractWheelOption> options, PlayerInteractOptionsPacket packet) {
-		if (liveTrade == null || liveBattle == null) {
+		if (liveTrade == null || liveBattle == null || !com.mystaria.phantasmon.client.network.BackendGate.open()) {
 			return;
 		}
 		try {
@@ -71,7 +71,7 @@ public final class GhostWheelOptions {
 
 	/** The wheel for a player met in the Global Hub: Ghost Trade and Ghost Battle only, aimed at the real player. */
 	public static void openOnAvatar(UUID playerUuid, String playerName) {
-		if (liveTrade == null || liveBattle == null) {
+		if (liveTrade == null || liveBattle == null || !com.mystaria.phantasmon.client.network.BackendGate.open()) {
 			return;
 		}
 		Multimap<Orientation, InteractWheelOption> options = ArrayListMultimap.create();

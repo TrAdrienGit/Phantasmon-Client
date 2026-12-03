@@ -125,7 +125,7 @@ public final class GhostPartyHud {
 			mode = HidePartyBinding.INSTANCE.getShouldHide() ? Mode.NONE : Mode.COBBLEMON;
 		}
 		mode = switch (mode) {
-			case COBBLEMON -> Mode.GHOST;
+			case COBBLEMON -> com.mystaria.phantasmon.client.network.BackendGate.open() ? Mode.GHOST : Mode.NONE;
 			case GHOST -> Mode.NONE;
 			case NONE -> Mode.COBBLEMON;
 		};

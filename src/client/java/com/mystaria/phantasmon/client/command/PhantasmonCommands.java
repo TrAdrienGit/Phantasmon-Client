@@ -34,7 +34,7 @@ public final class PhantasmonCommands {
 		ChatActions.register("battle.timer", liveBattle::enableTimer);
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-				ClientCommandManager.literal("phantasmon")
+				ClientCommandManager.literal("phantasmon").requires(s -> com.mystaria.phantasmon.client.network.BackendGate.open())
 						.then(ClientCommandManager.literal("login").executes(context -> {
 							// Still authenticated but the presence connection dropped: re-open it now (no new login needed).
 							if (ghostSession.reconnectNow()) {
