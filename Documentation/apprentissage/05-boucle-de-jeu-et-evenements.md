@@ -35,7 +35,7 @@ ClientTickEvents.END_CLIENT_TICK.register(client -> {                       // Ã
     pokemonCommands.tick();
     liveTrade.tick();
     liveBattle.tick();
-    PhantasmonKeybinds.tick(pokemonCommands, ghostSession, liveTrade, liveBattle);
+    PhantasmonKeybinds.tick(pcOpener, this::openHubManager);              // touches du PC et du menu H
 });
 ```
 

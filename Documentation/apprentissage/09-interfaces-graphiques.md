@@ -20,6 +20,26 @@ graphiques persistants. L'écran garde son état dans ses champs (Pokémon séle
 Coordonnées : unités « GUI », origine en haut à gauche, mises à l'échelle selon l'option *Taille de l'interface* du
 joueur. `this.width` / `this.height` sont la taille de l'écran dans ces unités.
 
+**Ajouter un bouton à l'écran d'un autre mod.** Fabric API prévient à chaque ouverture d'écran :
+`ScreenEvents.AFTER_INIT`. Phantasmon s'en sert pour poser son bouton ⇄ sur le PC de Cobblemon (`gui/PcSwap`, 2026-12-06),
+sans Mixin :
+
+```java
+// gui/PcSwap.java (raccourci)
+ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+    if (!(screen instanceof PCGUI gui) || gui.getConfiguration().getSelectOverride() != null) {
+        return;                                    // seulement le vrai PC, pas un PC de choix d'un Pokémon
+    }
+    int x = (width + PCGUI.BASE_WIDTH) / 2 - SIZE; // au-dessus du coin haut droit du PC
+    int y = (height - PCGUI.BASE_HEIGHT) / 2 - SIZE - 3;
+    Screens.getButtons(screen).add(new SwapButton(x, y, gui));
+});
+```
+
+Le bouton (`AbstractWidget`) remplace l'écran de Cobblemon par `PhantasmonPcScreen`, qui garde de quoi rouvrir le PC
+de Cobblemon (`PcSwap.Link`) ; comme `init()` est rappelé à chaque redimensionnement, l'événement repose le bouton à
+chaque fois.
+
 ## 9.2 Dessiner : `GuiGraphics` et `PoseStack`
 
 | Appel | Dessine |

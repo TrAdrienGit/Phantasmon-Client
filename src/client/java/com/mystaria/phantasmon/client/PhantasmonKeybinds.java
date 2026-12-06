@@ -8,7 +8,8 @@ import net.minecraft.client.KeyMapping;
 import com.mystaria.phantasmon.client.pokemon.PcOpener;
 
 /**
- * The mod's keybind: opening the PC screen (P, 2026-09-29). The music menu's key (N) is Cobblemon Battle Showtime's
+ * The mod's keybinds: the Phantasmon menu (H), and the PC (P from 2026-09-29, unbound by default since 2026-12-06: a PC
+ * block opens it through Cobblemon's PC). The music menu's key is Cobblemon Battle Showtime's
  * since 2026-10-29: it opens Phantasmon's music screen, given to Showtime ({@code ShowtimeBridge}). Everything else
  * has moved off keys: trades and battles start from Cobblemon's interaction wheel (TODO-22), Ghosts go out and back
  * with Cobblemon's party keys on the Ghost overlay (TODO-23), and the battle camera / music / timer are on Cobblemon's
@@ -25,13 +26,15 @@ public final class PhantasmonKeybinds {
 
 	private static final String CATEGORY = "key.categories.phantasmon";
 
+	/**
+	 * The Phantasmon PC, from anywhere: unbound by default since 2026-12-06 (it opens from a PC block, through Cobblemon's
+	 * PC, {@code gui.PcSwap}); a player may still bind it in Options → Controls.
+	 */
 	private static final KeyMapping OPEN_PC = new KeyMapping("key.phantasmon.open_pc",
-			// LeagueWay takes P (its PokéPhone) and keeps it from other mods: U by default then (2026-11-19).
-			net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("leagueway") ? GLFW.GLFW_KEY_U : GLFW.GLFW_KEY_P, CATEGORY);
+			com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue(), CATEGORY);
 	/** The Phantasmon menu (renamed 2026-11-18): H, on the Hubs; without a connection, on the Settings. Rebindable, one key. */
 	private static final KeyMapping OPEN_HUB_MANAGER = new KeyMapping("key.phantasmon.hub_manager", GLFW.GLFW_KEY_H, CATEGORY);
-	/** The replay menu (2026-11-29, specifications/replays-cahier-des-charges.md): K. */
-	private static final KeyMapping OPEN_REPLAYS = new KeyMapping("key.phantasmon.replays", GLFW.GLFW_KEY_K, CATEGORY);
+	// The replay menu has no key since 2026-12-06: it opens from the Phantasmon menu's Replays tab.
 
 	private PhantasmonKeybinds() {
 	}
@@ -46,24 +49,18 @@ public final class PhantasmonKeybinds {
 		return OPEN_PC.matches(keyCode, scanCode);
 	}
 
-	/** Whether a key pressed in a screen is the replay menu's: pressed again, it closes the menu. */
-	public static boolean isReplayKey(int keyCode, int scanCode) {
-		return OPEN_REPLAYS.matches(keyCode, scanCode);
-	}
-
-	/** The replay menu's key as the player bound it, for the menu's hint. */
-	public static String replayKeyName() {
-		return OPEN_REPLAYS.getTranslatedKeyMessage().getString();
+	/** The Phantasmon menu's key as the player bound it, for the replay menu's hint. */
+	public static String menuKeyName() {
+		return OPEN_HUB_MANAGER.getTranslatedKeyMessage().getString();
 	}
 
 	public static void register() {
 		KeyBindingHelper.registerKeyBinding(OPEN_PC);
 		KeyBindingHelper.registerKeyBinding(OPEN_HUB_MANAGER);
-		KeyBindingHelper.registerKeyBinding(OPEN_REPLAYS);
 	}
 
 	/** Called every client tick (see {@link PhantasmonClient}) — {@code consumeClick()} is the standard vanilla pattern for a keybind's action firing once per press, queued click included, regardless of how long the key is held. */
-	public static void tick(PcOpener pcOpener, Runnable openHubManager, Runnable openReplays) {
+	public static void tick(PcOpener pcOpener, Runnable openHubManager) {
 		while (OPEN_PC.consumeClick()) {
 			if (com.mystaria.phantasmon.client.network.BackendGate.check()) {
 				pcOpener.openPc();
@@ -71,11 +68,6 @@ public final class PhantasmonKeybinds {
 		}
 		while (OPEN_HUB_MANAGER.consumeClick()) {
 			openHubManager.run();
-		}
-		while (OPEN_REPLAYS.consumeClick()) {
-			if (com.mystaria.phantasmon.client.network.BackendGate.check()) {
-				openReplays.run();
-			}
 		}
 	}
 }

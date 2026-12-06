@@ -14,9 +14,12 @@ Automatique en entrant dans un monde si le service Phantasmon est disponible. Si
 - Si votre version du mod est trop ancienne, un message vous le dit avec un lien de téléchargement.
 - Un compte hors-ligne n'est pas accepté.
 
-## 2. Le PC (touche P, ou U si LeagueWay est installé)
+## 2. Le PC (depuis un bloc PC de Cobblemon)
 
-La même touche referme le PC (aussi depuis l'éditeur, quand aucun champ n'est en cours de saisie).
+Clic droit sur un bloc PC de Cobblemon : son PC s'ouvre comme d'habitude, avec en haut à droite un bouton ⇄ « PC
+Phantasmon ». Le PC Phantasmon a le même bouton ⇄, au-dessus de son coin haut droit, pour revenir au PC de Cobblemon. On peut aussi attribuer
+une touche à « Ouvrir le PC » (Options → Commandes, aucune par défaut) : elle l'ouvre de n'importe où et le referme
+(aussi depuis l'éditeur, quand aucun champ n'est en cours de saisie).
 
 
 - **À gauche**, votre équipe (6 emplacements) ; **au centre**, la fiche du Pokémon sélectionné ; **à droite**, la
@@ -172,8 +175,9 @@ peuvent aussi être réglés sur un format double ; pas encore de tournoi en dou
 Music » (modèle dans `resourcepack-template/` du dépôt `Cobblemon-Battle-Showtime`) et déposez vos `.ogg` dans ses dossiers
 `lobby`, `intro`, `battle`, `victory`, `defeat` (voir son `LISEZ-MOI.txt`) ; un ancien pack « Phantasmon Music »
 marche toujours. Les morceaux décochés sont lus dans `config/phantasmon-music.json` puis enregistrés dans
-`config/cobblemon_battle_showtime-music.json`. Elles sont tirées au hasard ; F3 + T recharge après un ajout. La touche **N**, le bouton **♪ Musiques** du lobby ou
-Mod Menu → Phantasmon → Configurer ouvrent le menu des musiques, qui permet de décocher les morceaux qu'on ne veut pas entendre et d'écouter chacun.
+`config/cobblemon_battle_showtime-music.json`. Elles sont tirées au hasard ; F3 + T recharge après un ajout. La page **Musiques** du menu H, le bouton **♪ Musiques** du lobby, la
+musique du menu de Showtime (sans touche par défaut : à attribuer dans Options → Commandes) ou Mod Menu → Phantasmon →
+Configurer ouvrent le menu des musiques, qui permet de décocher les morceaux qu'on ne veut pas entendre et d'écouter chacun.
 
 **Regarder un combat** : visez un joueur en combat Ghost (ou son avatar dans le Global Hub), **R** → « Regarder le
 combat Ghost ». L'écran de combat de Cobblemon s'ouvre en mode spectateur et les Pokémon apparaissent devant les deux
@@ -182,8 +186,9 @@ dresseurs ; le bouton Retour arrête. Les joueurs voient « X regarde le combat 
 Abandonner donne la victoire à l'adversaire ; une déconnexion annule le combat sans vainqueur. Les Pokémon
 retrouvent leur état normal après le combat.
 
-**Revoir ses combats (touche K)** : chaque combat Ghost entre deux joueurs est enregistré à la fin du combat, et les deux
-joueurs en reçoivent une copie. Le menu Replays a deux onglets : « Mes replays » (les 20 plus récents, plus les
+**Revoir ses combats (menu H → Replays)** : chaque combat Ghost entre deux joueurs est enregistré à la fin du combat,
+et les deux joueurs en reçoivent une copie. L'onglet **Replays** du menu H ouvre le menu des replays (connecté au
+backend) ; Échap revient au menu H, **H** ou la croix ferment tout. Le menu Replays a deux onglets : « Mes replays » (les 20 plus récents, plus les
 favoris ★, jamais remplacés, 50 au plus) et « Partagés avec moi » (une pastille compte les nouveaux). Cliquez un replay
 pour voir le décor, les deux équipes, la durée, la taille et le vainqueur (« Autre version » s'il a été enregistré avec
 une autre version de Cobblemon ou de Showtime : il se lance quand même, l'affichage peut différer) ; les boutons permettent de le partager à un joueur par
@@ -205,16 +210,20 @@ le relance depuis le début. Impossible pendant un combat, un lobby ou en specta
 La touche **H** ouvre le menu Phantasmon, et la même touche le referme. Il s'ouvre même sans connexion au backend,
 pour vous laisser saisir son adresse. Tant qu'aucune adresse n'est saisie, il ne montre que **Paramètres**, et le reste
 du mod ne répond pas : les autres touches affichent un message qui renvoie ici, les commandes `/phantasmon` n'existent
-pas. Ses pages :
+pas. Ses pages, dans l'ordre de la barre de gauche :
 
-- **Hubs** : le gestionnaire des hubs (voir la section suivante).
+- **Replays** (connecté au backend) : ouvre le menu des replays (voir « Revoir ses combats »).
+- **Hubs** (connecté au backend) : le gestionnaire des hubs (voir la section suivante).
+- Les pages des extensions, comme **Tournois** avec Phantasmon Events.
 - **Musiques** : pour chaque moment (lobby, combat, victoire, défaite), les morceaux des packs de ressources actifs.
   Décochez ceux qui ne doivent jamais être tirés au sort ; ▶ Écouter les essaie.
 - **Paramètres** : l'adresse du backend de votre communauté (`http(s)://hôte[:port]`), avec **Tester** et
   **Enregistrer** ; elle sert dès l'enregistrement, sans relancer le jeu. On y choisit aussi le style des menus
   (V1 ou Cobblemon) et on y règle les extensions installées, comme Phantasmon Events.
-- **Récompenses** et **Admins** (admins seulement) : donner ou retirer une apparence, une intro ou une ambiance
-  réservée à un joueur ; ajouter ou retirer un admin par son pseudo.
+
+Les admins voient en plus, après Musiques, les pages d'outils des extensions (le maître du jeu de trahison avec
+Phantasmon Events), puis **Récompenses** et **Admins** : donner ou retirer une apparence, une intro ou une ambiance
+réservée à un joueur ; ajouter ou retirer un admin par son pseudo. **Paramètres** reste en dernier.
 
 ## 8. Le Global Hub (Phantasmon Network)
 

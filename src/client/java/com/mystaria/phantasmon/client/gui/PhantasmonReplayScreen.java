@@ -124,8 +124,26 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 	private boolean dragging;
 	private double dragOffset;
 
-	public PhantasmonReplayScreen() {
+	/** The Phantasmon menu it was opened from (its Replays tab, 2026-12-06): Escape goes back to it. */
+	private final net.minecraft.client.gui.screens.Screen parent;
+
+	public PhantasmonReplayScreen(net.minecraft.client.gui.screens.Screen parent) {
 		super(Component.translatable("phantasmon.replay.title"));
+		this.parent = parent;
+	}
+
+	@Override
+	public void onClose() {
+		Minecraft.getInstance().setScreen(parent);
+	}
+
+	/** Closes the menu it was opened from too: a replay starting, the close button, the menu's key. */
+	private void closeAll() {
+		if (parent != null) {
+			parent.onClose();
+		} else {
+			Minecraft.getInstance().setScreen(null);
+		}
 	}
 
 	/** The backend says the lists changed (a battle recorded, a replay shared): an open menu reads them again. */
@@ -353,7 +371,7 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 						return;
 					}
 					if (Minecraft.getInstance().screen == this) {
-						onClose();
+						closeAll();
 					}
 					if (!com.mystaria.phantasmon.client.replay.ReplayPlayer.start(contents, entry.winnerUuid)
 							&& Minecraft.getInstance().player != null) {
@@ -470,8 +488,12 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 			}
 			return true;
 		}
-		if (keyCode == 256 || PhantasmonKeybinds.isReplayKey(keyCode, scanCode)) {
+		if (keyCode == 256) {
 			onClose();
+			return true;
+		}
+		if (PhantasmonKeybinds.isMenuKey(keyCode, scanCode)) {
+			closeAll(); // the menu's key closes it, from its sub-screens too
 			return true;
 		}
 		List<ReplayEntry> shown = entries(tab);
@@ -518,7 +540,7 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 			return super.mouseClicked(mouseX, mouseY, button);
 		}
 		if (inside(x, y, CLOSE_X, CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE)) {
-			onClose();
+			closeAll();
 			return true;
 		}
 		for (Tab which : Tab.values()) {
@@ -641,7 +663,7 @@ public final class PhantasmonReplayScreen extends PhantasmonCanvasScreen {
 		renderHeaderPlates(graphics);
 		drawText(graphics, upper(Component.translatable("phantasmon.replay.title").getString()), 31, 32, 2f, WHITE, true, 1.5f);
 		String keyHint = Component.translatable("phantasmon.replay.key_hint",
-				PhantasmonKeybinds.replayKeyName()).getString();
+				PhantasmonKeybinds.menuKeyName()).getString();
 		drawText(graphics, fitText(keyHint, 600, 2f, false, 0f), CLOSE_X - 16 - Math.min(600, textWidth(keyHint, 2f, false, 0f)),
 				32, 2f, DIM, false, 0f);
 		renderCloseButton(graphics, CLOSE_X, CLOSE_Y, CLOSE_SIZE, inside(mx, my, CLOSE_X, CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE));

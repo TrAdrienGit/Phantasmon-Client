@@ -31,16 +31,16 @@ Racine : `com.mystaria.phantasmon.client`.
 |---|---|---|
 | (racine) | Point d'entrée, câblage des événements, touches | `PhantasmonClient`, `PhantasmonKeybinds` |
 | `auth` | Handshake de version, preuve Mojang, JWT en mémoire, renouvellement | `AuthService`, `AuthSession`, `SessionRefreshScheduler` |
-| `network` | Client REST JSON, client WebSocket, DTO communs, traduction des codes d'erreur, ping de santé | `BackendConfig`, `BackendJsonClient`, `PhantasmonWebSocketClient`, `BackendErrorMessages`, `BackendHealthPinger`, `PingToggle` |
+| `network` | Client REST JSON, client WebSocket, DTO communs, traduction des codes d'erreur, ping de santé | `BackendConfig`, `BackendJsonClient`, `PhantasmonWebSocketClient`, `BackendErrorMessages`, `BackendHealthPinger`, `PingToggle`, `BackendGate` (rien n'agit sans adresse de backend) |
 | `command` | Arbre Brigadier `/phantasmon …` | `PhantasmonCommands` |
 | `pokemon` | REST Pokémon, ouverture du PC, natures, Puissance Cachée, sexe, objets de combat et objets virtuels, types de boîtes, apparences (TODO-37), version des données Cobblemon | `PokemonClient`, `PcOpener`, `NatureModifiers`, `HiddenPowerCalculator`, `PokemonGender`, `CobblemonHeldItems`, `VirtualItems`, `PcBoxTypes`, `PokemonLook`, `LookTextures`, `CobblemonDataVersion` |
 | `pokemon.showdown` | Analyse du format Showdown et conversion en identifiants Cobblemon ; export Showdown (noms anglais) | `ShowdownParser`, `ShowdownImportMapper`, `CobblemonIdentifiers` |
 | `ghost` | Session WebSocket de présence, entités Ghost locales | `GhostSession`, `GhostEntityManager` |
-| `gui` | Écrans PC, éditeur, échange et leur socle commun | `PhantasmonCanvasScreen`, `PhantasmonPcScreen`, `PhantasmonPcEditScreen`, `PhantasmonTradeScreen`, `PokemonGuiRendering` |
+| `gui` | Écrans PC, éditeur, échange, lobby de combat, replays et leur socle commun ; passage du PC de Cobblemon au PC Phantasmon (D-43) ; `gui.menu` : le menu Phantasmon (touche H) et ses pages | `PhantasmonCanvasScreen`, `PhantasmonPcScreen`, `PhantasmonPcEditScreen`, `PhantasmonTradeScreen`, `PhantasmonBattleLobbyScreen`, `PhantasmonReplayScreen`, `PcSwap`, `PokemonGuiRendering`, `menu.PhantasmonMenuScreen` |
 | `trade` | Échange en direct (état + contrôleur) ; notifications des échanges asynchrones, retirés du client (TODO-22) | `LiveTradeController`, `LiveTradeState`, `LiveTradeListener`, `TradeNotificationListener` |
 | `replay` | Replays de combats : enregistrement sur l'hôte, envoi différé, fichier `.phr`, lecteur en jeu et sa barre, terrain aplani | `ReplayRecorder`, `ReplayClient`, `ReplayFile`, `ReplayPlayer`, `ReplayGround`, `FinePaint` |
 | `admin` | Rôle admin : session, commandes `/phantasmon admin …`, appels REST d'administration | `AdminSession`, `AdminCommands`, `AdminClient`, `CommandTreeRefresher` |
-| `api` | API publique pour les add-ons (Phantasmon Events) : session, backend, WebSocket, roues, combats contre un PNJ, onglets du gestionnaire des hubs | `PhantasmonApi`, `PhantasmonBattleAI`, `HubManagerTab`, `MenuHost` |
+| `api` | API publique pour les add-ons (Phantasmon Events) : session, backend, WebSocket, roues, combats contre un PNJ, onglets du gestionnaire des hubs, pages du menu (emplacement `MenuSlot.MAIN` ou `TOOLS`) | `PhantasmonApi`, `PhantasmonBattleAI`, `HubManagerTab`, `MenuHost` |
 | `compat` | Mods facultatifs : Cobblemon Battle Extras, Mod Menu, Emotecraft, Simple Voice Chat | `BattleExtrasCompat`, `PhantasmonModMenu`, `emotecraft`, `voicechat` |
 | `voice` | Vocal des hubs avec Simple Voice Chat (D-36) | `HubVoice` |
 | `audio` | Sons du mod | `PhantasmonSounds` |

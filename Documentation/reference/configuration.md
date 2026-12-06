@@ -22,7 +22,7 @@
 | Réglage | Valeur | Où |
 |---|---|---|
 | Version Cobblemon enregistrée sur les Pokémon créés | celle du Cobblemon installé (`1.8.1` si illisible) | `pokemon/CobblemonDataVersion` |
-| Lien de mise à jour proposé si la version est refusée | `https://modrinth.com/mod/phantasmon` (factice) | `auth/AuthService` |
+| Lien de mise à jour proposé si la version est refusée | `https://github.com/TrAdrienGit/Phantasmon-Client/releases` (en attendant une page Modrinth ou CurseForge, TODO-3) | `auth/AuthService` |
 | Position + heartbeat WebSocket | toutes les 1 s | `ghost/GhostSession` |
 | Vérification du renouvellement du JWT | toutes les 60 s, marge de 30 s avant expiration | `auth/SessionRefreshScheduler`, `auth/AuthSession` |
 | Ping de santé (si activé) | toutes les 30 s, délai de 2 s | `network/BackendHealthPinger` |
@@ -50,7 +50,7 @@ Le JWT n'est **jamais** écrit sur disque.
 
 | Fichier | Réglages |
 |---|---|
-| `gradle.properties` | `minecraft_version=1.21.1`, `loader_version=0.18.1`, `loom_version=1.18-SNAPSHOT`, `fabric_api_version=0.116.17+1.21.1`, `cobblemon_version=gBW3vLC7` (identifiant de version **Modrinth** du build Fabric 1.8.1 ; ne pas le remplacer par `1.8.1`, ambigu avec le build NeoForge), `version` (le dernier chiffre monte à chaque build local) |
+| `gradle.properties` | `minecraft_version=1.21.1`, `loader_version=0.18.1`, `loom_version=1.18-SNAPSHOT`, `fabric_api_version=0.116.17+1.21.1`, `cobblemon_version=gBW3vLC7` (identifiant de version **Modrinth** du build Fabric 1.8.1 ; ne pas le remplacer par `1.8.1`, ambigu avec le build NeoForge), `showtime_version` (Cobblemon Battle Showtime, depuis le Maven local), `voicechat_api_version` (API de Simple Voice Chat, facultative), `version` (le dernier chiffre monte à chaque build local ; 0.2.0 à la première publication) |
 | `build.gradle` | Loom (`splitEnvironmentSourceSets`, mappings officiels), dépôt Maven Modrinth, `kotlin-stdlib` en `compileOnly`, JUnit 5, `options.release = 21`, le jeu de sources `client` branché sur les tests |
 | `src/main/resources/fabric.mod.json` | Identifiant `phantasmon`, `environment: client`, points d'entrée, dépendances (`fabricloader >= 0.18.1`, `minecraft ~1.21.1`, `java >= 21`, `fabric-api`, `cobblemon >= 1.8.1`, `cobblemon_battle_showtime >=1.7.39 <2.0.0`), licence `Apache-2.0`, liens `homepage`/`sources` vers le dépôt GitHub |
 | `src/client/resources/phantasmon.client.mixins.json` | 25 Mixins client, `defaultRequire = 1` (ceux de la mise en scène sont dans Cobblemon Battle Showtime, D-37) |

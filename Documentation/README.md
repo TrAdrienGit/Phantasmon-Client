@@ -4,7 +4,8 @@ Mod Fabric **client uniquement** pour Minecraft 1.21.1 + Cobblemon 1.8.1 : créa
 combat de **Ghost Pokémon**, en dialogue avec le
 [Phantasmon Backend](https://github.com/TrAdrienGit/Phantasmon-Backend).
 
-**Dernière révision complète : 2026-12-01, sur le commit `a5175a1`.**
+**Dernière révision complète : 2026-12-07, sur le commit `9ac4e3f`** (avec les changements non commités du
+2026-12-05 et du 2026-12-06 : PC par le PC de Cobblemon, replays dans le menu H, publication en bundle).
 
 ## Par où commencer
 
@@ -18,6 +19,7 @@ combat de **Ghost Pokémon**, en dialogue avec le
 | Comprendre le code | [`architecture/client-architecture.md`](architecture/client-architecture.md) |
 | Savoir où en est le projet | [`project/status.md`](project/status.md), [`project/known-issues.md`](project/known-issues.md) |
 | Coder sur ce dépôt (humain ou agent IA) | [`agents/client-agent-context.md`](agents/client-agent-context.md) |
+| Publier le mod (Modrinth, CurseForge, GitHub) | [`publication/release-checklist.md`](publication/release-checklist.md) |
 
 ## Organisation
 
@@ -51,11 +53,13 @@ Documentation/
 ├── project/
 │   ├── status.md                    avancement, non implémenté (miroir)
 │   ├── known-issues.md              bugs connus, TODO, dette technique, limites (miroir)
-│   └── development-journal.md       historique détaillé des passes de développement (§4.1 à §4.45)
+│   └── development-journal.md       historique détaillé des passes de développement (§4.1 à §4.111)
+├── publication/                     page Modrinth / CurseForge (en anglais), liste de contrôle, audit des plateformes
 ├── agents/
 │   └── client-agent-context.md      règles pour les agents IA qui codent ici
 └── research/
-    └── cobblemon-custom-pokemon.md  note sur le format des données Cobblemon (miroir)
+    ├── cobblemon-custom-pokemon.md  note sur le format des données Cobblemon (miroir)
+    └── …                            plans d'étude : combat double, nouvelles Mégas, Showdown, inter-serveurs
 ```
 
 **Miroir** : le document existe à l'identique dans le dépôt Backend. Une modification doit être reportée dans
@@ -70,8 +74,9 @@ dupliqué ici.
 
 ## Conventions
 
-- **Langue** : documentation en français ; noms de fichiers en anglais, en minuscules avec tirets (sauf la
-  maquette livrée `design/trade-screen/SPEC_ECRAN_ECHANGE.md`, nom d'origine conservé).
+- **Langue** : documentation en français (sauf `publication/`, en anglais pour les plateformes) ; noms de fichiers
+  en anglais, en minuscules avec tirets (sauf la maquette livrée `design/trade-screen/SPEC_ECRAN_ECHANGE.md`, nom
+  d'origine conservé).
 - **Format** : Markdown (GitHub Flavored), diagrammes Mermaid.
 - **Source de vérité** : la documentation décrit le code **tel qu'il est** ; en cas de doute, le code et les tests
   font foi, puis [`architecture/decisions.md`](architecture/decisions.md), puis les

@@ -47,11 +47,11 @@ de données et sur l'IA.
 | C2 | « a SHA-256 hash of its address rather than the address in clear (a hash of a known public address can still be matched to it) ». |
 | C3 | Section « For admins » : ce qu'un admin peut faire aux joueurs (PC, Pokémon, combat, muet, verrou du chat, redémarrage). |
 | C4 | La ligne fausse sur les commandes est remplacée par la vraie liste (`/phantasmon login`, `/phantasmon hub leave`, `/hc`). |
-| C5 | **U** au lieu de **P** avec LeagueWay, dit aux deux endroits. |
+| C5 | **U** au lieu de **P** avec LeagueWay, dit aux deux endroits. Sans objet depuis le 2026-12-06 : le PC n'a plus de touche par défaut (D-43). |
 | C6 | Events : section « Mirror hubs » et « Network and privacy » disent qui envoie quoi, et demandent l'accord des serveurs. |
 | C7 | Events : sections League Reborn, hubs miroirs, jeu de trahison (vocal compris), pages web publiques ; journal des changements et galerie à jour. |
 | C8 | `cobblemon_battle_showtime >=1.7.30 <2.0.0` dans les deux `fabric.mod.json`, les pages et les listes de contrôle : publier Showtime dans sa version actuelle d'abord. |
-| C9 | Events : `phantasmon >=0.1.66 <0.2.0` ; Phantasmon se publie dans sa version courante (0.1.66 ou plus), plus en 0.1.0. |
+| C9 | Events : `phantasmon >=0.2.0 <0.3.0` ; Phantasmon et Events se publient en 0.2.0 (2026-12-07). |
 | C10 | « NOT AN OFFICIAL MINECRAFT PRODUCT… » en gras à la fin des deux descriptions, et dans le `NOTICE` d'Events. |
 | C11 | Ligne « Author: MystAria. Contact: the issue tracker » dans les deux descriptions, avec le lien des tickets GitHub. Pas d'adresse e-mail (décision du 2026-11-25) : la règle vient des lignes directrices de Minecraft, que ni Modrinth ni CurseForge ne contrôlent (Showtime est passé sans contact) ; un suivi de tickets n'est ni un chat ni un forum. |
 | C12 | Crédit Pokémon Reborn (Amethyst et l'équipe de Reborn, rebornevo.com) dans la description (« Credits »), le `NOTICE` et `fabric.mod.json` d'Events (description et `contributors`), avec « not affiliated with or endorsed by the Pokémon Reborn team ». Le Readme de Reborn ne demande aucune forme particulière ; il nomme l'équipe. Smogon crédité aussi. |

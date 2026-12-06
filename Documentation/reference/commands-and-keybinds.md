@@ -1,13 +1,13 @@
 # Commandes et touches
 
 > Source : `command/PhantasmonCommands.java`, `PhantasmonKeybinds.java`, `wheel/GhostWheelOptions.java`.
-> Vérifié le 2026-11-25. Toutes les commandes sont **côté client** (Brigadier Fabric) : elles fonctionnent sur
+> Vérifié le 2026-12-06. Toutes les commandes sont **côté client** (Brigadier Fabric) : elles fonctionnent sur
 > n'importe quel serveur, sans permission.
 
 ## 1. Touches
 
 **Sans adresse de backend** (2026-12-03, `network/BackendGate`) : rien du mod n'agit tant que l'adresse n'est pas
-saisie dans *H → Paramètres*. Les touches P et K (et celles d'Events) affichent un message dans le chat qui l'indique,
+saisie dans *H → Paramètres*. La touche du PC, si le joueur en a attribué une (et celles d'Events), affiche un message dans le chat qui l'indique,
 les commandes `/phantasmon` et `/hc` n'apparaissent pas, la roue d'interaction n'a pas d'entrée Ghost et la touche O
 saute l'équipe Phantasm.
 
@@ -16,10 +16,15 @@ Catégorie « Phantasmon » dans *Options → Commandes*. Les choix du joueur so
 
 | Identifiant | Touche par défaut | Action |
 |---|---|---|
-| `key.cobblemon_battle_showtime.menu` (touche de Cobblemon Battle Showtime depuis D-37) | **N** | Ouvre le menu de Showtime : intros, scène, animations du dresseur, musique (cocher les morceaux du pack à jouer, les écouter), réglages |
-| `key.phantasmon.open_pc` | **P** (**U** quand LeagueWay est installé, 2026-11-19) | Ouvrir le PC ; rappuyer le referme (2026-11-28) |
-| `key.phantasmon.hub_manager` | **H** | Menu Phantasmon, ouvert sur les hubs (placer, supprimer ses ancres ; gestion complète pour un admin). Sans connexion au backend, il s'ouvre quand même, sur les Réglages (adresse du backend), sans les pages qui ont besoin du backend (2026-11-18). Sans adresse de backend saisie, il ne montre que les Paramètres (2026-12-03) |
-| `key.phantasmon.replays` | **K** | Menu Replays : ses combats enregistrés et ceux qu'on lui a partagés ; rappuyer le referme (2026-11-29). Il faut être connecté au backend |
+| `key.cobblemon_battle_showtime.menu` (touche de Cobblemon Battle Showtime depuis D-37) | aucune depuis le 2026-12-06 (à attribuer dans Options → Commandes, ou Mod Menu) | Ouvre le menu de Showtime : intros, scène, animations du dresseur, musique (cocher les morceaux du pack à jouer, les écouter), réglages |
+| `key.phantasmon.open_pc` | aucune depuis le 2026-12-06 (avant : **P**, **U** avec LeagueWay) | Ouvrir le PC Phantasmon de n'importe où, une fois attribuée ; rappuyer le referme. Sinon, le PC s'ouvre par un bloc PC de Cobblemon (bouton ⇄ en haut à droite de son PC, D-43) |
+| `key.phantasmon.hub_manager` | **H** | Menu Phantasmon (onglets depuis le 2026-12-06 : Replays, Hubs, Tournois avec Events, Musique, puis pour un admin Maître du jeu, Récompenses, Admins, et Paramètres), ouvert sur les hubs (placer, supprimer ses ancres ; gestion complète pour un admin). Sans connexion au backend, il s'ouvre quand même, sur les Réglages (adresse du backend), sans les pages qui ont besoin du backend (2026-11-18). Sans adresse de backend saisie, il ne montre que les Paramètres (2026-12-03) |
+
+Le menu Replays n'a plus de touche depuis le 2026-12-06 (K retirée) : il s'ouvre par l'onglet **Replays** du menu H (connecté au
+backend, dans un monde). Échap y ramène au menu H ; H ou la croix ferment tout.
+
+**PC** (D-43) : clic droit sur un bloc PC de Cobblemon ouvre son PC ; le bouton ⇄ au-dessus de son coin haut droit
+passe au PC Phantasmon, dont le même bouton ⇄, au même endroit et de même taille, ramène au PC de Cobblemon.
 
 **Touche « Cacher l'équipe » de Cobblemon** (`key.cobblemon.hideparty`, **O** par défaut) : fait défiler équipe
 Cobblemon → équipe Phantasm (overlay Phantasmon à gauche de l'écran, Ghost sorti en surbrillance) → rien → équipe
@@ -47,8 +52,8 @@ dans la barre de saisie.
 
 ### PC et Pokémon
 
-Aucune commande (D-39) : tout se fait dans l'écran PC, ouvert par sa touche (**P** par défaut, **U** quand LeagueWay
-est installé) : import Showdown (fenêtre de collage avec vérification en direct), export, édition, déplacements,
+Aucune commande (D-39) : tout se fait dans l'écran PC, ouvert depuis le PC de Cobblemon (bloc PC, bouton ⇄, D-43) ou par
+sa touche si le joueur en a attribué une : import Showdown (fenêtre de collage avec vérification en direct), export, édition, déplacements,
 clonage, suppression, recherche et boîtes d'équipe.
 
 ### Ghost
@@ -107,4 +112,5 @@ d'un serveur) ; invisibles pour les autres. Le backend vérifie chaque demande l
 | `/phantasmon admin ping` | Active/désactive l'affichage de `GET /health` toutes les 30 s dans le chat (ancien `toggle-ping`) |
 
 Les aperçus de mise en scène appartiennent à Cobblemon Battle Showtime (D-37), qui n'a aucune commande : les intros,
-ambiances et stades se prévisualisent dans son menu (touche **N**).
+ambiances et stades se prévisualisent dans son menu (sans touche par défaut depuis le 2026-12-06 : à attribuer
+dans *Options → Commandes*, ou par Mod Menu).

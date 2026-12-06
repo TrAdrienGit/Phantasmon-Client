@@ -44,7 +44,7 @@ Minecraft doit être extraite dans une classe testable et couverte.
 
 ### PC et éditeur
 
-- [ ] **P** ouvre le PC ; équipe, fiche et grille affichées ; modèles 3D centrés dans les cases.
+- [ ] Bloc PC de Cobblemon → bouton ⇄ ouvre le PC Phantasmon, le ⇄ au-dessus du PC Phantasmon y revient (même boîte), fermer le PC Phantasmon libère le PC (D-43) ; la touche « Ouvrir le PC », une fois attribuée, l'ouvre aussi ; équipe, fiche et grille affichées ; modèles 3D centrés dans les cases.
 - [ ] Glisser PC → équipe vide, PC → équipe occupée (échange), équipe ↔ équipe, PC ↔ PC, vers une autre boîte.
 - [ ] IMPORTER avec plusieurs Pokémon Showdown ; texte invalide → message d'erreur.
 - [ ] SUPPRIMER → confirmation → Pokémon disparu.
@@ -53,6 +53,17 @@ Minecraft doit être extraite dans une classe testable et couverte.
 - [ ] Sexe : espèce mixte (bascule), espèce à sexe fixe ou asexuée (grisé), import avec `(M)` / `(F)`.
 - [ ] Formes (Arceus Fée, Motisma Lavage, Ogerpon Fontaine…) et chromatiques correctement rendus.
 - [ ] Échelles d'interface 1 à 4 et fenêtre 1280×720 : écrans entiers, centrés, cliquables.
+
+### Menu Phantasmon et replays
+
+- [ ] Sans adresse de backend : **H** ne montre que Paramètres ; la touche du PC (si attribuée) affiche un message.
+- [ ] Connecté : onglets dans l'ordre Replays, Hubs, Tournois (avec Events), Musique, puis pour un admin Maître du jeu
+      (avec Events), Récompenses, Admins, et Paramètres ; aucune touche par défaut pour le PC, les replays ni le menu
+      de Showtime dans *Options → Commandes*.
+- [ ] Onglet **Replays** : l'écran des replays s'ouvre ; Échap revient au menu H ; **H** ou la croix ferment tout ;
+      lancer un replay ferme les deux écrans.
+- [ ] Le PC ouvert par sa touche ou par un admin n'a pas de bouton ⇄ ; le bouton n'apparaît pas sur un PC de choix
+      d'un Pokémon (Cobblemon) ni hors connexion au backend.
 
 ### Ghost
 

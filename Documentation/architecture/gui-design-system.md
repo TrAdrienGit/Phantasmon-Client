@@ -8,7 +8,7 @@
 
 | Écran | Ouverture | Disposition |
 |---|---|---|
-| **PC** (`PhantasmonPcScreen`) | Touche **P** | Rail Équipe à gauche · fiche Pokémon au centre · grille 6×5 de la boîte à droite (◀ BOÎTE n / 16 ▶). En-tête : « PC · joueur », IMPORTER, compteurs. Pied : ligne d'état, ÉDITER / SUPPRIMER. Bouton ✕ pour fermer. |
+| **PC** (`PhantasmonPcScreen`) | Bouton ⇄ du PC de Cobblemon (`PcSwap`, D-43), ou sa touche si attribuée | Rail Équipe à gauche · fiche Pokémon au centre · grille 6×5 de la boîte à droite (◀ BOÎTE n / 16 ▶). En-tête : « PC · joueur », IMPORTER, compteurs. Pied : ligne d'état, ÉDITER / SUPPRIMER. Bouton ✕ pour fermer. |
 | **Éditeur** (`PhantasmonPcEditScreen`) | Bouton ÉDITER du PC | Fiche en aperçu en direct à gauche · formulaire à droite. En-tête : IMPORTER, indicateur « modifications non enregistrées ». Pied : ANNULER / ENREGISTRER. |
 | **Échange** (`PhantasmonTradeScreen`) | Acceptation d'une invitation d'échange | Rail équipe et fiche de chaque joueur, bouton ⇄ ÉCHANGER / PRÊT ✓, QUITTER, fenêtres « échange en cours » et « quitter ? » |
 
@@ -72,6 +72,12 @@ l'éditeur), 4 attaques avec leur type, tableau IV/EV et total EV.
   les deux bandeaux d'en-tête sont raccourcis d'autant (598 px au lieu de 688), même marge de 12 px qu'autour du
   bouton unique de l'écran d'échange (`renderHeaderPlates(g, largeur)`, constantes `HEADER_*`).
 - SUPPRIMER (ou touche Suppr) : fenêtre de confirmation.
+- Passage entre les deux PC (D-43, 2026-12-06, `gui/PcSwap`) : sur le PC de Cobblemon ouvert par un bloc PC (ou
+  `/pc`), un bouton ⇄ de 18 px (relief gris, flèches turquoise) est ajouté au-dessus de son coin haut droit
+  (`ScreenEvents.AFTER_INIT`), seulement connecté au backend et pas sur les PC de choix d'un Pokémon (`selectOverride`
+  ou sans équipe). Il ouvre `PhantasmonPcScreen` avec un `PcSwap.Link` : ce PC dessine le même bouton, en pixels
+  d'écran et non sur le canevas, au-dessus de son coin haut droit ; il rouvre le PC de Cobblemon sur sa dernière boîte.
+  Le lien du serveur au PC reste ouvert entre les deux ; fermer le PC Phantasmon envoie `UnlinkPlayerFromPCPacket`.
 - Types de boîte (TODO-36, 2026-11-11) : bouton BOÎTE VRAC / BOÎTE ÉQUIPES dans l'en-tête de la boîte. Une boîte
   équipes montre ses 5 lignes séparées (bandeaux en relief, cases un peu moins hautes), chaque ligne = une équipe ; un
   double-clic sur un Pokémon de la ligne échange la ligne et l'équipe, colonne par colonne (le 1er de la ligne devient
@@ -149,14 +155,16 @@ Refonte des menus au niveau du menu de Cobblemon Battle Showtime (référence de
   et **V1** (cyan sur fond marine), choisies dans les paramètres (`PhantasmonTheme`).
 - `PhantasmonMenuScreen` : en-tête, barre latérale des catégories, page, ligne d'état, dialogues. En pixels GUI (pas
   le canevas 1600 × 900 des écrans PC / échange). Ouvert par **H** (Hubs), Mod Menu (Paramètres), le lobby de combat
-  et la touche N de Showtime (Musiques). Hors connexion au backend : pas de page Hubs.
+  et la musique du menu de Showtime (Musiques, `ShowtimeBridge`). Hors connexion au backend : pas de pages Replays ni
+  Hubs ; sans adresse de backend, Paramètres seuls (`BackendGate`). L'onglet **Replays** n'a pas de page : il ouvre
+  `PhantasmonReplayScreen` avec le menu pour parent (Échap y revient, H ou la croix ferment les deux).
 - `RowList` : liste à lignes de Showtime (note, sous-titre, choix, interrupteur avec écoute et étoile, rangée de
   boutons, champ texte), défilement à la molette ou à la barre.
 - `MenuDialog` : fenêtre de saisie ou de confirmation (rouge si destructive), Tab / Entrée / Échap.
 - `RewardsPage` (admins) : charger un joueur par son pseudo, voir ses récompenses (✕ pour en retirer une), + DONNER : type
   (filtre, aura, taille), lequel, espèce (nom français, anglais ou identifiant ; vide = toutes), note.
-- Pages : `SettingsPage` (adresse du backend : Tester `GET /health`, Par défaut, Enregistrer pour le prochain
-  lancement ; apparence), `MusicPage` (comme Showtime : dossiers, génération, favoris, écoute, textes de Showtime),
+- Pages : `SettingsPage` (adresse du backend, aucune par défaut : Tester `GET /health`, Enregistrer, utilisée tout
+  de suite ; apparence ; réglages des add-ons), `MusicPage` (comme Showtime : dossiers, génération, favoris, écoute, textes de Showtime),
   `HubsPage` (le gestionnaire des hubs, ci-dessous).
 
 **Gestionnaire des hubs** (`HubsPage`)
@@ -170,8 +178,10 @@ Refonte des menus au niveau du menu de Cobblemon Battle Showtime (référence de
   à la page Réglages, sous « Extensions » (libellé, note sous la ligne, état, action au clic ; l'add-on garde et
   enregistre sa valeur). Phantasmon Events : « Synchronisation des terrains de hub ».
 - **Pages d'add-ons** (2026-11-11) : `PhantasmonApi.registerMenuPage(MenuPageEntry)` ajoute une catégorie au menu,
-  après Hubs (Phantasmon Events : « Tournois ») ; la page implémente `MenuPage` (publique), dessine avec `MenuUi`
-  (publics aussi : `width`, `paragraph` pour un texte qui passe à la ligne) et reçoit un `MenuHost` (ligne d'état,
+  après Hubs (Phantasmon Events : « Tournois ») ; `registerMenuPage(entry, MenuSlot.TOOLS)` la place après Musique
+  (Events : le maître du jeu de trahison). Ordre depuis le 2026-12-06 : Replays (ouvre l'écran des replays), Hubs,
+  pages `MAIN`, Musique, pages `TOOLS`, Récompenses et Admins (admins), Réglages ; la page implémente `MenuPage`
+  (publique), dessine avec `MenuUi` (publics aussi : `width`, `paragraph` pour un texte qui passe à la ligne) et reçoit un `MenuHost` (ligne d'état,
   confirmation, petit formulaire). `MenuPage.wide()` agrandit le menu à 640 × 360. `PhantasmonApi.openMenu(id)`
   ouvre le menu sur une page ; `PhantasmonApi.drawPlayerHead` dessine la tête d'un joueur (skin du serveur, sinon
   Mojang, gardé pour la session).

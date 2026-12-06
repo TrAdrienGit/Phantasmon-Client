@@ -222,15 +222,35 @@ public final class PhantasmonApi {
 			java.util.function.Function<MenuHost, com.mystaria.phantasmon.client.gui.menu.MenuPage> factory) {
 	}
 
-	private static final List<MenuPageEntry> MENU_PAGES = new CopyOnWriteArrayList<>();
+	/**
+	 * Where an add-on's page sits in the menu's sidebar (2026-12-06): Replays, Hubs, the {@code MAIN} pages, Music,
+	 * the {@code TOOLS} pages (an admin's or a game master's), Rewards, Admins, Settings.
+	 */
+	public enum MenuSlot { MAIN, TOOLS }
 
-	/** Adds a page to the Phantasmon menu, after Hubs. */
+	private static final List<MenuPageEntry> MENU_PAGES = new CopyOnWriteArrayList<>();
+	private static final List<MenuPageEntry> TOOL_PAGES = new CopyOnWriteArrayList<>();
+
+	/** Adds a page to the Phantasmon menu, after Hubs (the {@code MAIN} slot). */
 	public static void registerMenuPage(MenuPageEntry page) {
-		MENU_PAGES.add(page);
+		registerMenuPage(page, MenuSlot.MAIN);
 	}
 
+	/** Adds a page to the Phantasmon menu, in the given slot. */
+	public static void registerMenuPage(MenuPageEntry page, MenuSlot slot) {
+		(slot == MenuSlot.TOOLS ? TOOL_PAGES : MENU_PAGES).add(page);
+	}
+
+	/** Every add-on page, the {@code MAIN} slot first. */
 	public static List<MenuPageEntry> menuPages() {
-		return List.copyOf(MENU_PAGES);
+		List<MenuPageEntry> all = new java.util.ArrayList<>(MENU_PAGES);
+		all.addAll(TOOL_PAGES);
+		return List.copyOf(all);
+	}
+
+	/** The add-on pages of one slot, in registration order. */
+	public static List<MenuPageEntry> menuPages(MenuSlot slot) {
+		return List.copyOf(slot == MenuSlot.TOOLS ? TOOL_PAGES : MENU_PAGES);
 	}
 
 	/**

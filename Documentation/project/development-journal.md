@@ -2669,3 +2669,24 @@ de commandes (`requires` sur chaque racine `phantasmon` et sur `hc` : Brigadier 
 `PhantasmonApi` offre `isBackendSet()` et `requireBackend()` aux extensions ; `get`, `post` et `delete` renvoient un
 futur en échec au lieu de planter. Côté Events : commande `/phantasmon event`, touche des tournois, touches du jeu de
 trahison (carte, MJ, menu), et la page Tournois n'est visible qu'une fois connecté.
+
+### 4.111 Une seule touche par défaut avant la publication (2026-12-06, D-43)
+
+Avant la première publication (0.2.0), le modpack a assez de touches : Phantasmon ne garde que **H**.
+
+- **PC** : plus de touche par défaut (`InputConstants.UNKNOWN`, la touche « Ouvrir le PC » reste attribuable).
+  `gui/PcSwap` ajoute, par `ScreenEvents.AFTER_INIT`, un bouton ⇄ (18 px, relief gris, flèches turquoise) au-dessus
+  du coin haut droit du PC de Cobblemon (`PCGUI`), seulement connecté au backend et pas sur un PC de choix d'un
+  Pokémon. Il ouvre `PhantasmonPcScreen` avec un `PcSwap.Link`, qui dessine le même bouton hors du canevas et rouvre
+  le PC de Cobblemon sur sa dernière boîte. Le lien du serveur au PC reste ouvert pendant l'aller-retour ; fermer le
+  PC Phantasmon envoie `UnlinkPlayerFromPCPacket`, comme le PC de Cobblemon.
+- **Replays** : touche K supprimée (`key.phantasmon.replays`, `phantasmon.replay.not_connected` retirées). Onglet
+  **Replays** en tête du menu H (catégorie `REPLAYS`, sans page) : il ouvre `PhantasmonReplayScreen(parent)` ; Échap
+  revient au menu, H, la croix ou le lancement d'un replay ferment les deux.
+- **Menu H** : ordre Replays, Hubs, pages `MAIN` des add-ons (Tournois), Musique, pages `TOOLS` (maître du jeu de
+  trahison), Récompenses, Admins, Paramètres. `PhantasmonApi.MenuSlot` et `registerMenuPage(entry, slot)` ;
+  `registerMenuPage(entry)` reste en `MAIN`.
+- **Showtime** : son menu n'a plus de touche par défaut (dépôt Showtime).
+- Publication préparée en un seul projet, fichier principal = bundle d'Events avec Phantasmon imbriqué.
+
+À valider en jeu.

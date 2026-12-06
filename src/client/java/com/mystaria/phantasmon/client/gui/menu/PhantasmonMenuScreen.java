@@ -22,7 +22,8 @@ import com.mystaria.phantasmon.client.hub.HubController;
  */
 public final class PhantasmonMenuScreen extends Screen {
 
-	public enum Category { HUBS, REWARDS, ADMINS, MUSIC, SETTINGS }
+	/** REPLAYS (2026-12-06) has no page: its tab opens the replay menu, which comes back here on Escape. */
+	public enum Category { HUBS, REPLAYS, REWARDS, ADMINS, MUSIC, SETTINGS }
 
 	private static final int HEADER_H = 24;
 	private static final int SIDEBAR_W = 92;
@@ -101,21 +102,29 @@ public final class PhantasmonMenuScreen extends Screen {
 		}
 		boolean hubs = hubAccess != null && hubAccess.session().isAuthenticated()
 				&& net.minecraft.client.Minecraft.getInstance().player != null;
+		// Order (2026-12-06): Replays, Hubs, the add-ons' main pages (Events: Tournaments), Music, their tool pages
+		// (Events: the betrayal game's game master), then an admin's Rewards and Admins, and Settings last.
 		if (hubs) {
+			navs.add(new Nav(Category.REPLAYS, null)); // the replays live on the backend and play in the world
 			navs.add(new Nav(Category.HUBS, null));
 		}
-		for (var addon : com.mystaria.phantasmon.client.api.PhantasmonApi.menuPages()) {
-			if (addon.visible().getAsBoolean()) {
-				navs.add(new Nav(null, addon));
-			}
-		}
+		addAddonPages(navs, com.mystaria.phantasmon.client.api.PhantasmonApi.MenuSlot.MAIN);
+		navs.add(new Nav(Category.MUSIC, null));
+		addAddonPages(navs, com.mystaria.phantasmon.client.api.PhantasmonApi.MenuSlot.TOOLS);
 		if (hubs && AdminSession.isAdmin()) {
 			navs.add(new Nav(Category.REWARDS, null)); // admins give the looks (TODO-37)
 			navs.add(new Nav(Category.ADMINS, null)); // admins manage the admins (2026-11-25)
 		}
-		navs.add(new Nav(Category.MUSIC, null));
 		navs.add(new Nav(Category.SETTINGS, null));
 		return navs;
+	}
+
+	private static void addAddonPages(List<Nav> navs, com.mystaria.phantasmon.client.api.PhantasmonApi.MenuSlot slot) {
+		for (var addon : com.mystaria.phantasmon.client.api.PhantasmonApi.menuPages(slot)) {
+			if (addon.visible().getAsBoolean()) {
+				navs.add(new Nav(null, addon));
+			}
+		}
 	}
 
 	/** What the backend's pages depend on: the categories shown, the account and its admin rights. */
@@ -167,6 +176,7 @@ public final class PhantasmonMenuScreen extends Screen {
 	private MenuPage page(Nav each) {
 		return pages.computeIfAbsent(each.key(), key -> each.addon() != null ? each.addon().factory().apply(host) : switch (each.builtIn()) {
 			case HUBS -> new HubsPage(this, hubAccess.client(), hubAccess.session(), hubAccess.controller(), AdminSession.isAdmin());
+			case REPLAYS -> throw new IllegalStateException("The Replays tab opens its own screen");
 			case REWARDS -> new RewardsPage(this);
 			case ADMINS -> new AdminsPage(this);
 			case MUSIC -> new MusicPage();
@@ -408,7 +418,11 @@ public final class PhantasmonMenuScreen extends Screen {
 		for (int i = 0; i < categories.size(); i++) {
 			if (MenuUi.inside(mouseX, mouseY, left, navY(i), SIDEBAR_W, NAV_H)) {
 				MenuUi.click();
-				select(categories.get(i));
+				if (categories.get(i).builtIn() == Category.REPLAYS) {
+					minecraft.setScreen(new com.mystaria.phantasmon.client.gui.PhantasmonReplayScreen(this));
+				} else {
+					select(categories.get(i));
+				}
 				return true;
 			}
 		}

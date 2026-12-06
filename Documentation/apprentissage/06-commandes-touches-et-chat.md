@@ -66,20 +66,25 @@ Convention du projet : la méthode `executes` ne fait **qu'appeler** un gestionn
 ```java
 // PhantasmonKeybinds.java (raccourci)
 private static final String CATEGORY = "key.categories.phantasmon";
-private static final KeyMapping OPEN_PC = new KeyMapping("key.phantasmon.open_pc", GLFW.GLFW_KEY_P, CATEGORY);
-private static final KeyMapping BATTLE_WITH_TARGET = new KeyMapping("key.phantasmon.battle", GLFW.GLFW_KEY_B, CATEGORY);
+// Le PC : aucune touche par défaut (il s'ouvre depuis le PC de Cobblemon, gui/PcSwap) ; le joueur peut en attribuer une.
+private static final KeyMapping OPEN_PC = new KeyMapping("key.phantasmon.open_pc",
+        InputConstants.UNKNOWN.getValue(), CATEGORY);
+// Le menu Phantasmon : H, la seule touche par défaut du mod.
+private static final KeyMapping OPEN_HUB_MANAGER = new KeyMapping("key.phantasmon.hub_manager", GLFW.GLFW_KEY_H, CATEGORY);
 
 public static void register() {
     KeyBindingHelper.registerKeyBinding(OPEN_PC);          // apparaît dans Options → Commandes
-    KeyBindingHelper.registerKeyBinding(BATTLE_WITH_TARGET);
+    KeyBindingHelper.registerKeyBinding(OPEN_HUB_MANAGER);
 }
 
-public static void tick(…) {                               // appelé à chaque tick client
+public static void tick(PcOpener pcOpener, Runnable openHubManager) {   // appelé à chaque tick client
     while (OPEN_PC.consumeClick()) {
-        pokemonCommands.openPc();
+        if (BackendGate.check()) {                         // sans adresse de backend : un message, rien d'autre
+            pcOpener.openPc();
+        }
     }
-    while (BATTLE_WITH_TARGET.consumeClick()) {
-        liveBattle.inviteTargetedPlayer();
+    while (OPEN_HUB_MANAGER.consumeClick()) {
+        openHubManager.run();
     }
 }
 ```
@@ -89,6 +94,9 @@ public static void tick(…) {                               // appelé à chaqu
   l'identifiant ne change pas**.
 - `consumeClick()` renvoie vrai une fois par appui (y compris un appui survenu entre deux ticks) : l'action n'est
   pas répétée tant que la touche reste enfoncée.
+- `InputConstants.UNKNOWN` : une touche « non attribuée ». Le joueur en choisit une s'il le veut ; tant qu'il ne
+  le fait pas, `consumeClick()` ne renvoie jamais vrai. Moins il y a de touches par défaut, moins il y a de conflits
+  avec les autres mods d'un modpack.
 - « Viser un joueur » : `Minecraft.getInstance().crosshairPickEntity` donne l'entité sous le réticule.
 
 ## 6.3 Le texte : `Component`

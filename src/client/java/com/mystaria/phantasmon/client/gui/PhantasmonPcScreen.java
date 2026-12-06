@@ -114,6 +114,25 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 	private static final int CLOSE_SIZE = 36;
 	private static final int CLOSE_X = 1585 - 6 - CLOSE_SIZE;
 	private static final int CLOSE_Y = 15 + (48 - CLOSE_SIZE) / 2;
+	/**
+	 * Back to Cobblemon's PC when this PC was opened from it (2026-12-06, {@link PcSwap}): the same ⇄ button as there,
+	 * outside the frame, above its top-right corner (the header has no room left). Drawn in screen units, not on the
+	 * canvas, so it has exactly the size of Cobblemon's.
+	 */
+	private static final int SWAP_SIZE = PcSwap.iconSize(1);
+
+	private int swapX() {
+		return Math.round(originX + CANVAS_W * scale) - SWAP_SIZE;
+	}
+
+	private int swapY() {
+		return Math.round(originY) - SWAP_SIZE - 3;
+	}
+
+	private boolean overSwap(double mouseX, double mouseY) {
+		return cobblemonPc != null && mouseX >= swapX() && mouseX < swapX() + SWAP_SIZE
+				&& mouseY >= swapY() && mouseY < swapY() + SWAP_SIZE;
+	}
 	private static final int IMPORT_X = HEADER_IMPORT_X;
 	private static final int IMPORT_Y = 15;
 	private static final int IMPORT_W = HEADER_PAIR_W;
@@ -207,12 +226,21 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 
 	/** {@code ownerUuid} null = the player's own PC. */
 	public PhantasmonPcScreen(PokemonClient pokemonClient, AuthSession session, java.util.UUID ownerUuid, String ownerName) {
+		this(pokemonClient, session, ownerUuid, ownerName, null);
+	}
+
+	/** {@code cobblemonPc}: Cobblemon's PC it was opened from (a PC block), or null (its key, an admin's command). */
+	public PhantasmonPcScreen(PokemonClient pokemonClient, AuthSession session, java.util.UUID ownerUuid, String ownerName,
+			PcSwap.Link cobblemonPc) {
 		super(Component.translatable("phantasmon.pc.title"));
 		this.pokemonClient = pokemonClient;
 		this.session = session;
 		this.ownerUuid = ownerUuid;
 		this.ownerName = ownerName;
+		this.cobblemonPc = cobblemonPc;
 	}
+
+	private final PcSwap.Link cobblemonPc;
 
 	private boolean someoneElses() {
 		return ownerUuid != null && !ownerUuid.equals(session.playerUuid());
@@ -237,6 +265,9 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 	public void onClose() {
 		com.mystaria.phantasmon.client.audio.PhantasmonSounds.play(com.mystaria.phantasmon.client.audio.PhantasmonSounds.Sfx.PC_LOGOUT);
 		super.onClose();
+		if (cobblemonPc != null) {
+			cobblemonPc.unlink();
+		}
 	}
 
 	@Override
@@ -1010,6 +1041,11 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 			onClose();
 			return true;
 		}
+		if (overSwap(mouseX, mouseY)) {
+			com.mystaria.phantasmon.client.audio.PhantasmonSounds.play(com.mystaria.phantasmon.client.audio.PhantasmonSounds.Sfx.PC_LOGOUT);
+			cobblemonPc.back(); // the server's PC link stays: Cobblemon's PC opens again on its last box
+			return true;
+		}
 		if (inside(x, y, IMPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H)) {
 			com.mystaria.phantasmon.client.audio.PhantasmonSounds.play(com.mystaria.phantasmon.client.audio.PhantasmonSounds.Sfx.PRESSING_A);
 			openImport();
@@ -1413,6 +1449,13 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 		renderFooter(graphics, mx, my);
 		renderDraggedModel(graphics);
 		endCanvas(graphics);
+		if (cobblemonPc != null) {
+			boolean hot = !deleteConfirmOpen && !importOpen && overSwap(mouseX, mouseY);
+			PcSwap.drawIcon(graphics, swapX(), swapY(), 1, hot);
+			if (hot) {
+				setTooltipForNextRenderPass(Component.translatable("phantasmon.pc.swap.to_cobblemon"));
+			}
+		}
 		if (!deleteConfirmOpen && !importOpen) {
 			renderIssuePopup(graphics, mx, my);
 		}
@@ -1448,6 +1491,7 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 		String totals = upper(Component.translatable("phantasmon.pc.screen.count", pcCount, PC_CAPACITY).getString());
 		drawText(g, totals, CLOSE_X - 14 - textWidth(totals, 2f, false, 1f), 32, 2f, MUTED, false, 1f);
 		renderCloseButton(g, CLOSE_X, CLOSE_Y, CLOSE_SIZE, inside(mx, my, CLOSE_X, CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE));
+
 
 		renderImportButton(g, IMPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H, inside(mx, my, IMPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H));
 		renderExportButton(g, EXPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H, inside(mx, my, EXPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H));

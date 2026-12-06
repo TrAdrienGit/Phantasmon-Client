@@ -13,12 +13,14 @@ Full documentation (player guide, commands, architecture, build and QA guides, s
 | Feature | How |
 |---|---|
 | **Login** | Automatic on world/server join when the backend is up (Mojang session proof → JWT, kept in memory and auto-refreshed). Manual fallback: `/phantasmon login`. Version handshake first; outdated clients get a download link. |
-| **PC** | **P** (**U** when LeagueWay is installed). Team rail, full Pokémon card (3D model, types, item, nature ±, ability, Tera, Hidden Power, moves with types, IV/EV), 16 boxes × 30 slots, loose boxes or team boxes (one team per row), named boxes, word search. Drag & drop between any slots (move or swap), multi-pick, whole team into a row. Showdown import window (paste, live check, model preview) and export. Delete with confirmation. |
+| **PC** | From a Cobblemon PC block (⇄ button), or a key you bind. Team rail, full Pokémon card (3D model, types, item, nature ±, ability, Tera, Hidden Power, moves with types, IV/EV), 16 boxes × 30 slots, loose boxes or team boxes (one team per row), named boxes, word search. Drag & drop between any slots (move or swap), multi-pick, whole team into a row. Showdown import window (paste, live check, model preview) and export. Delete with confirmation. |
 | **Editor** | **ÉDITER** in the PC. Live preview card + form: nickname, gender (when the species allows it), level, shiny, ability (species' own), held item (battle items, Z-Crystals and Mega Stones held virtually, searchable), nature, Tera type, *terastallized from the start*, IVs/EVs (live EV total, Hidden Power), 4 moves (searchable, no duplicates). |
 | **Ghost Pokémon** | Cobblemon's party keys on the Ghost overlay (**O** cycles to it, up / down picks, **R** sends out or recalls), with Cobblemon's Poké Ball animations. Rendered client-side with Cobblemon's own models (forms, gender, shiny, looks won as rewards), follows you smoothly, roams around when you stand still, despawns on recall, death, dimension change or disconnect. |
 | **Live trade** | Cobblemon's interaction wheel (**R** on a player → *Ghost Trade*). The other player clicks **[Accept]** in chat; both get the trade screen, pick an offer, flag *ready*: the backend swaps both Pokémon atomically. |
 | **Ghost battle** | The wheel (**R** on a player → *Ghost Battle*), or an event NPC (Phantasmon Events). A lobby to pick the format (Smogon formats), the intro, the scene and the field; the backend picks a host client, which runs Cobblemon's own battle engine; both players get Cobblemon's native battle UI, staged by Cobblemon Battle Showtime. Optional 90 s turn timer. Spectators through the wheel (*Watch the Ghost battle*), also mid-battle. |
 | **Hubs** (Phantasmon Network) | Players of different servers meet in shared hubs: avatars with skins, chat, 3D voice (Simple Voice Chat), emotes, trades and battles across servers. Managed in the Phantasmon menu (**H**). |
+| **Replays** | Every Ghost battle recorded for both players: recent and favourite replays, sharing with another player, playback in the world (pause, step, ×1 / ×2 / ×5). Opened from the Phantasmon menu's **Replays** tab. |
+| **Phantasmon menu** | **H**, the only default key: Replays, Hubs, add-on pages (Tournaments with Phantasmon Events), Music, add-on tools, Rewards and Admins for admins, Settings (backend address). Until a backend address is set, it only shows Settings and the rest of the mod does nothing. |
 | **Rewards** | Looks (recoloured textures, glowing shells, auras, size) and reserved intros and ambiances, given by an admin. |
 | **Commands** | Only `/phantasmon login`, `/phantasmon hub leave\|chat`, `/hc` and the admin ones (D-39). Full list: [`commands-and-keybinds.md`](./Documentation/reference/commands-and-keybinds.md). |
 
@@ -38,7 +40,7 @@ All player-facing text is translated (French and English); backend errors arrive
 ## Requirements
 
 - **JDK 25** to build (Loom requirement). JDK 21 is enough to *play*.
-- A Minecraft 1.21.1 client with Fabric Loader, Fabric API and Cobblemon 1.8.1.
+- A Minecraft 1.21.1 client with Fabric Loader, Fabric API, Cobblemon 1.8.1 and Cobblemon Battle Showtime 1.7.39 or later.
 - A reachable Phantasmon Backend. There is no default address: enter your community's in the Phantasmon menu (**H**, Settings page; used as soon as it is saved) or as `backend_url` in `config/phantasmon.json` (created empty on first launch; a hand edit needs a restart). Without one, the mod connects nowhere.
 - A premium (Microsoft) Minecraft account — offline accounts are not supported.
 
@@ -70,11 +72,12 @@ src/client/java/com/mystaria/phantasmon/client/
 ├── command/     # /phantasmon login and chat actions (Brigadier, client-side)
 ├── compat/      # optional mods (Battle Extras, Mod Menu, Emotecraft, Simple Voice Chat)
 ├── ghost/       # presence WebSocket session, client-only Ghost entities, looks
-├── gui/         # PC, editor, trade screens and the Phantasmon menu
+├── gui/         # PC (and its ⇄ swap with Cobblemon's PC), editor, trade, lobby, replay screens and the Phantasmon menu
 ├── hub/         # hubs (Phantasmon Network): avatars, builds, chat, hub manager
 ├── mixin/       # Mixins (interaction wheel, party keys, Ghost labels, hub builds, Battle Extras, looks)
 ├── network/     # REST + WebSocket clients, error-code translation
 ├── pokemon/     # DTOs, Showdown parser/mapper, natures, Hidden Power, gender
+├── replay/      # battle replays: recording on the host, .phr files, in-world player
 ├── trade/       # live trade state/controller
 ├── version/     # client/backend version compatibility
 ├── voice/       # hub voice through Simple Voice Chat

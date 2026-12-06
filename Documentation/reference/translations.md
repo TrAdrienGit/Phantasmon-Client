@@ -1,7 +1,7 @@
 # Traductions (i18n)
 
-> Fichiers : `src/main/resources/assets/phantasmon/lang/fr_fr.json` et `en_us.json` (224 clés chacun, identiques au
-> 2026-10-03). Exigence du CAD Partie 3 §L : français et anglais dès la V1, aucune chaîne en dur.
+> Fichiers : `src/main/resources/assets/phantasmon/lang/fr_fr.json` et `en_us.json` (762 clés chacun, identiques au
+> 2026-12-07). Exigence du CAD Partie 3 §L : français et anglais dès la V1, aucune chaîne en dur.
 
 ## 1. Règles
 
@@ -22,16 +22,25 @@
 
 | Préfixe | Nombre de clés | Usage |
 |---|---|---|
-| `phantasmon.trade.*` | 71 | Échange en direct (écran, invitations) et asynchrone, erreurs d'échange |
-| `phantasmon.pc.*` | 72 | Écran PC et éditeur (libellés, boutons, aide, confirmations) |
-| `phantasmon.battle.*` | 38 | Invitations, chrono, fin de combat, erreurs |
-| `phantasmon.pokemon.*` | 28 | Commandes Pokémon, import, export, erreurs de légalité et de place |
-| `phantasmon.auth.*` | 15 | Connexion, version, erreurs Mojang |
-| `phantasmon.ghost.*` | 10 | Sortie/rappel, connexion WebSocket |
+| `phantasmon.battle.*` | 163 | Lobby, invitations, chrono, formats, fin de combat, spectateurs, erreurs |
+| `phantasmon.pc.*` | 113 | Écran PC et éditeur (libellés, boutons, aide, confirmations), bouton ⇄ vers le PC de Cobblemon (D-43) |
+| `phantasmon.hub_manager.*` | 74 | Gestionnaire des hubs (page Hubs du menu) |
+| `phantasmon.replay.*` | 70 | Menu des replays et lecteur |
+| `phantasmon.hub.*` | 65 | Hubs : ancres, entrée, chat, modération |
+| `phantasmon.trade.*` | 64 | Échange en direct (écran, invitations), erreurs d'échange |
+| `phantasmon.rewards.*`, `phantasmon.look.*` | 48 | Récompenses et apparences (TODO-37) |
+| `phantasmon.admin.*`, `phantasmon.admins.*` | 35 | Commandes d'admin, page Admins |
+| `phantasmon.ghost.*` | 19 | Sortie/rappel, overlay de l'équipe Phantasm, connexion WebSocket |
+| `phantasmon.settings.*`, `phantasmon.ui.*` | 22 | Page Paramètres (adresse du backend), style des menus |
+| `phantasmon.auth.*` | 16 | Connexion, version, erreurs Mojang |
+| `phantasmon.pokemon.*` | 15 | Import, export, erreurs de légalité et de place |
+| `cobblemon.ability.*` | 14 | Talents des nouvelles Méga-Évolutions (D-42), absents de Cobblemon |
+| `phantasmon.music.*`, `phantasmon.menu.*` | 21 | Menu Phantasmon (catégories, Musiques) |
 | `phantasmon.error.*` | 8 | Erreurs génériques (`not_authenticated`, `network`, `ownership_mismatch`, `unknown`, `request_reused`, `rate_limited`, `validation_failed`, `malformed_request`) |
-| `key.phantasmon.*`, `key.categories.phantasmon` | 5 | Touches et leur catégorie |
-| `phantasmon.ping.*` | 2 | Ping de santé |
-| `phantasmon.wheel.*` | 2 | Entrées de la roue Cobblemon |
+| `phantasmon.move.*` | 4 | Puissance, précision, PP des attaques |
+| `key.phantasmon.*`, `key.categories.phantasmon` | 3 | Touches (`open_pc`, `hub_manager`) et leur catégorie |
+| `phantasmon.wheel.*` | 3 | Entrées de la roue Cobblemon |
+| `phantasmon.ping.*`, `phantasmon.preview.*`, `phantasmon.no_backend` | 5 | Ping de santé, aperçus enregistrés, message sans adresse de backend |
 
 ## 3. Codes d'erreur traduits
 
