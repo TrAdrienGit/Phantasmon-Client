@@ -168,7 +168,7 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
       (H shows only Settings); with a test backend it logs in, opens the PC, sends a Ghost out, runs a battle against a
       second account, and the Tournaments page opens. Then the same with **Phantasmon alone**.
 - [ ] Follow `self-hosting.md` once on a blank machine (or a VM), module included, to check that a stranger can do it.
-- [ ] GitHub releases, as in « GitHub releases » above: `v<P>` on Phantasmon-Client (Phantasmon alone), `v<E>` on
+- [x] GitHub releases (0.2.0, 2026-12-07), as in « GitHub releases » above: `v<P>` on Phantasmon-Client (Phantasmon alone), `v<E>` on
       Phantasmon-Events (bundle, Events alone, server module), `v<P>` on Phantasmon-Backend (backend jar).
 - [ ] Modrinth: create the project, upload the version with both files, tick the disclosures. Reviewed before going
       public.
