@@ -148,6 +148,8 @@ public final class BattleVisuals {
 				boolean staged = !inProgress && stageSendOuts();
 				if (!keepCamera) {
 					BattleCameraDirector.start(STAGE);
+					// Not one of its trainers: a spectator, filmed as the public sees the field (Showtime's Animation camera).
+					BattleCameraDirector.setSpectating(player != null && !trainers.containsValue(player));
 				}
 				UUID self = viewpoint;
 				for (var side : new BattleInitializePacket.BattleSideDTO[] { init.getSide1(), init.getSide2() }) {

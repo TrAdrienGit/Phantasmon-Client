@@ -175,6 +175,8 @@ public final class BattleFieldScenes {
 				scene = new Scene(level);
 				scenes.put(battleUuid, scene);
 				scene.initialize(init);
+				// Its Pokémon move about the field as in the player's own battles (Showtime's Animation camera).
+				com.mystaria.showtime.api.ShowtimeHooks.stageDistantBattle(scene);
 				tell(watcher -> watcher.started(battleUuid, init));
 				startAmbiance(battleUuid);
 			} else if (scene != null) {
@@ -243,6 +245,7 @@ public final class BattleFieldScenes {
 		scenes.values().removeIf(scene -> {
 			if (scene.level != level) {
 				scene.generation++;
+				com.mystaria.showtime.api.ShowtimeHooks.endDistantBattle(scene);
 				return true;
 			}
 			return false;
@@ -252,7 +255,7 @@ public final class BattleFieldScenes {
 		}
 	}
 
-	private static final class Scene implements ActionEffectPlayer.Scene {
+	private static final class Scene implements ActionEffectPlayer.Scene, com.mystaria.showtime.api.BattleStage {
 
 		final ClientLevel level;
 		/** Showdown actor id ("p1", "p2") → trainer uuid. */
@@ -281,6 +284,38 @@ public final class BattleFieldScenes {
 		@Override
 		public int generation() {
 			return generation;
+		}
+
+		// Showtime's view of the field (BattleStage): side "p1" stands for the local side, "p2" for the other.
+
+		@Override
+		public Entity pokemonAt(String pnx) {
+			return entityAt(pnx);
+		}
+
+		@Override
+		public Entity activePokemon(boolean local) {
+			java.util.List<Entity> active = activePokemons(local);
+			return active.isEmpty() ? null : active.get(0);
+		}
+
+		@Override
+		public java.util.List<Entity> activePokemons(boolean local) {
+			String actor = local ? "p1" : "p2";
+			java.util.List<Entity> active = new java.util.ArrayList<>();
+			for (char slot = 'a'; slot < 'a' + slots; slot++) {
+				PokemonEntity entity = entityAt(actor + slot);
+				if (entity != null) {
+					active.add(entity);
+				}
+			}
+			return active;
+		}
+
+		@Override
+		public Vec3 trainerPosition(boolean local) {
+			Player trainer = trainer(local ? "p1" : "p2");
+			return trainer == null ? null : trainer.position();
 		}
 
 		void initialize(BattleInitializePacket init) {
@@ -404,6 +439,7 @@ public final class BattleFieldScenes {
 		/** Everything removed at once, no animation; timers of this scene do nothing any more. */
 		void discard() {
 			generation++;
+			com.mystaria.showtime.api.ShowtimeHooks.endDistantBattle(this);
 			Set<PokemonEntity> all = new HashSet<>(entities.values());
 			all.addAll(leaving);
 			entities.clear();
