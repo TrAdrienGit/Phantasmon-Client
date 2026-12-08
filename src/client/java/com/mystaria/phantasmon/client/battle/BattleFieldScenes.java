@@ -75,7 +75,9 @@ public final class BattleFieldScenes {
 			Scene scene = scenes.get(battleUuid);
 			java.util.List<net.minecraft.world.phys.Vec3> spots = new java.util.ArrayList<>();
 			if (scene != null) {
-				scene.entities.values().forEach(entity -> spots.add(entity.position()));
+				// Where each slot's Pokémon came out, kept after a faint or a recall (2026-12-08): the field stays put
+				// while a slot is empty and while the Pokémon move about it (Showtime's Animation camera).
+				spots.addAll(scene.homes.values());
 			}
 			return spots;
 		});
@@ -262,6 +264,8 @@ public final class BattleFieldScenes {
 		final Map<String, UUID> trainers = new HashMap<>();
 		/** Slot ("p1a"...) → entity standing for it. */
 		final Map<String, PokemonEntity> entities = new HashMap<>();
+		/** Slot ("p1a"...) → where its last Pokémon came out; kept when the slot empties. */
+		final Map<String, Vec3> homes = new LinkedHashMap<>();
 		/** Slots whose trainer (and the other one) aren't loaded here yet: sent out once one is. */
 		final Map<String, BattleInitializePacket.ActiveBattlePokemonDTO> pending = new LinkedHashMap<>();
 		final Set<PokemonEntity> leaving = new HashSet<>();
@@ -399,6 +403,7 @@ public final class BattleFieldScenes {
 			Vec3 beside = BattleVisuals.besideOnSlot(at, facing, pnx, slots, entity.getBbWidth());
 			entity.setPos(beside.x, beside.y, beside.z);
 			entities.put(pnx, entity);
+			homes.put(pnx, beside);
 			BattleShowtime.glow(entity, tera.get(dto.getUuid().toString()));
 		}
 
