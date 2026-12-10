@@ -65,9 +65,11 @@ public class PhantasmonClient implements ClientModInitializer {
 			pingToggle.onJoin();
 			refreshScheduler.start();
 			authService.autoLoginIfBackendHealthy();
+			com.mystaria.phantasmon.client.gui.menu.CommunityOfferScreen.onJoin(client);
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			pingToggle.onDisconnect();
+			com.mystaria.phantasmon.client.gui.menu.CommunityOfferScreen.onDisconnect();
 			refreshScheduler.stop();
 			com.mystaria.phantasmon.client.battle.BattleVisuals.clear();
 			com.mystaria.phantasmon.client.battle.BattleFieldScenes.clear();
@@ -90,6 +92,7 @@ public class PhantasmonClient implements ClientModInitializer {
 				com.mystaria.phantasmon.client.hub.HubBuilds.onChunkLoad(level, chunk.getPos()));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			ghostSession.onClientTick();
+			com.mystaria.phantasmon.client.gui.menu.CommunityOfferScreen.tick(client);
 			pcOpener.tick();
 			com.mystaria.phantasmon.client.battle.TrainerProfiles.tick();
 			liveTrade.tick();

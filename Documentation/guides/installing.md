@@ -37,6 +37,10 @@ Tant qu'aucune adresse de backend n'est saisie, le mod ne fait rien. Touche **H*
 l'adresse donnée par votre communauté, **Tester**, puis **Enregistrer** ; elle sert tout de suite, sans relancer le
 jeu.
 
+Sur le serveur Cobblemon Academy, rien à saisir : une fenêtre propose de rejoindre la communauté Phantasmon de ses
+joueurs. **Rejoindre** enregistre l'adresse et vous connecte ; **Non merci** n'envoie rien et la question ne revient
+plus ; Échap la remet au prochain lancement du jeu.
+
 Ensuite, en entrant dans un monde, le mod vérifie que le backend répond, puis vous connecte automatiquement (rien ne
 s'affiche si le backend est injoignable). En cas de besoin : `/phantasmon login`.
 

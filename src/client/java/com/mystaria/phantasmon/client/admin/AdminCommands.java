@@ -29,6 +29,8 @@ import com.mystaria.phantasmon.client.pokemon.PcOpener;
  * <ul>
  *   <li>{@code pc <player>} — that player's PC, handled as if it were one's own;</li>
  *   <li>{@code stopbattle <player>} — ends the battle (draw) or cancels the lobby that player is in;</li>
+ *   <li>{@code deleteplayer <player>} — deletes that player's account and data, after a click on [Delete for good]
+ *   (D-45: for a player who asks and no longer has the mod);</li>
  *   <li>{@code reboot} — restarts the backend, after a click on the [Confirm] chat button;</li>
  *   <li>{@code battle solo} — a live Ghost battle against a mirror of one's own team, played by Cobblemon's AI
  *   (2026-10-07): spectatable, never stored;</li>
@@ -41,6 +43,9 @@ import com.mystaria.phantasmon.client.pokemon.PcOpener;
  */
 public final class AdminCommands {
 
+	/** The player the last {@code deleteplayer} named, until its button is clicked. */
+	private static String toDelete;
+
 	private AdminCommands() {
 	}
 
@@ -50,6 +55,16 @@ public final class AdminCommands {
 		ChatActions.register("admin.reboot", () -> admin.reboot(session.accessToken())
 				.thenAccept(ignored -> chat(Component.translatable("phantasmon.admin.rebooting").withStyle(ChatFormatting.GOLD)))
 				.exceptionally(ex -> fail(ex)));
+		ChatActions.register("admin.deleteplayer", () -> {
+			String name = toDelete;
+			toDelete = null;
+			if (name != null) {
+				admin.deletePlayer(session.accessToken(), name)
+						.thenAccept(deleted -> chat(Component.translatable("phantasmon.admin.player_deleted", deleted.player())
+								.withStyle(ChatFormatting.GOLD)))
+						.exceptionally(ex -> fail(ex));
+			}
+		});
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
 			LiteralArgumentBuilder<FabricClientCommandSource> node = ClientCommandManager.literal("admin")
 					.requires(source -> AdminSession.isAdmin())
@@ -67,6 +82,13 @@ public final class AdminCommands {
 										? "phantasmon.admin.battle_stopped" : "phantasmon.admin.lobby_stopped", stopped.player())
 										.withStyle(ChatFormatting.GOLD)))
 								.exceptionally(ex -> fail(ex));
+						return Command.SINGLE_SUCCESS;
+					})))
+					.then(ClientCommandManager.literal("deleteplayer").then(playerArgument().executes(context -> {
+						toDelete = StringArgumentType.getString(context, "player");
+						chat(Component.translatable("phantasmon.admin.delete_confirm", toDelete).withStyle(ChatFormatting.RED)
+								.append(" ")
+								.append(ChatActions.button("phantasmon.admin.delete_button", "admin.deleteplayer", ChatFormatting.RED)));
 						return Command.SINGLE_SUCCESS;
 					})))
 					.then(ClientCommandManager.literal("reboot").executes(context -> {

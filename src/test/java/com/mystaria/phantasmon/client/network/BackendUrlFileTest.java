@@ -44,6 +44,18 @@ class BackendUrlFileTest {
 	}
 
 	@Test
+	void clearingTheAddressKeepsTheOtherKeysAndTheCommunityIsNotOfferedAgain() throws IOException {
+		Path file = write("{\"backend_url\": \"https://phantasmon.example.org\", \"other\": 1}");
+
+		assertEquals(true, BackendUrlFile.clear(file));
+
+		assertNull(BackendUrlFile.load(file));
+		assertEquals("", BackendUrlFile.saved(file));
+		assertEquals(true, BackendUrlFile.offerAnswered(file));
+		assertEquals(true, Files.readString(file).contains("\"other\": 1"));
+	}
+
+	@Test
 	void onlyBareHttpOrHttpsOriginsAreAccepted() {
 		assertEquals(URI.create("http://127.0.0.1:8080"), BackendUrlFile.parse(" http://127.0.0.1:8080 "));
 		assertNull(BackendUrlFile.parse("localhost:8080"));

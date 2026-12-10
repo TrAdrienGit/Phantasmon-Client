@@ -143,6 +143,9 @@ public final class AuthService {
 						new AuthSessionRequestDto(user.getProfileId(), user.getName(), serverId),
 						AuthSessionResponseDto.class))
 				.thenAccept(response -> {
+					if (!BackendConfig.isSet()) {
+						return; // the address was cleared meanwhile (Settings): stay out
+					}
 					session.update(user.getProfileId(), user.getName(), response);
 					report("phantasmon.auth.success");
 					onAuthenticated.run();

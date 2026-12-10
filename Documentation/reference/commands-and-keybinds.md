@@ -102,6 +102,7 @@ d'un serveur) ; invisibles pour les autres. Le backend vérifie chaque demande l
 |---|---|
 | `/phantasmon admin pc <joueur>` | Ouvre le PC de ce joueur et permet tout comme si c'était le sien (déplacer, éditer, importer, exporter, supprimer) |
 | `/phantasmon admin stopbattle <joueur>` | Arrête le combat de ce joueur (match nul, aucun vainqueur) ou annule son lobby |
+| `/phantasmon admin deleteplayer <joueur>` | Supprime pour toujours le compte et les données de ce joueur, après un clic sur [Supprimer pour toujours] ; pour un joueur qui le demande et n'a plus le mod (D-45) |
 | `/phantasmon admin battle solo` | Combat Ghost contre un miroir de votre équipe Ghost, joué par l'IA de Cobblemon (format Libre, sans lobby) ; regardable par les autres, non enregistré (D-32) |
 | `/phantasmon admin reboot` | Redémarre le backend, après un clic sur [Confirmer] (combats en cours : match nul ; les clients se reconnectent seuls) |
 | `/phantasmon admin hub mute <joueur> <durée>` | Rend ce joueur muet dans le chat des hubs pour la durée donnée (`30m`, `2h`, `7d` ; un nombre seul = minutes ; 365 jours au plus). Gardé au redémarrage du backend (TODO-31) |

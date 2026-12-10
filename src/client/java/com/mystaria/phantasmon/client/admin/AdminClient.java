@@ -36,6 +36,15 @@ public final class AdminClient {
 				token, PlayerRef.class);
 	}
 
+	public record Deleted(boolean deleted, String player) {
+	}
+
+	/** Deletes a player's account and personal data for good (D-45). */
+	public CompletableFuture<Deleted> deletePlayer(String token, String name) {
+		return http.delete(BackendConfig.BASE_URL.resolve("/admin/players/" + URLEncoder.encode(name, StandardCharsets.UTF_8)),
+				token, Deleted.class);
+	}
+
 	public CompletableFuture<Stopped> stopBattle(String token, String playerName) {
 		return http.post(BackendConfig.BASE_URL.resolve("/admin/battles/stop"), Map.of("player", playerName), token, Stopped.class);
 	}

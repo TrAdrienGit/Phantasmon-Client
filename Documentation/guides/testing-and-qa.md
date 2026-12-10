@@ -57,6 +57,14 @@ Minecraft doit être extraite dans une classe testable et couverte.
 ### Menu Phantasmon et replays
 
 - [ ] Sans adresse de backend : **H** ne montre que Paramètres ; la touche du PC (si attribuée) affiche un message.
+- [ ] Paramètres → « Me déconnecter et effacer l'adresse » : déconnexion, champ vide, menu réduit à Paramètres ; adresse
+      saisie de nouveau : le compte et les Pokémon sont là.
+- [ ] Compte de test, Paramètres → bouton rouge : mauvais pseudo refusé ; bon pseudo : compte supprimé, adresse effacée.
+      Adresse saisie de nouveau : compte vide. L'adversaire ne voit plus le replay de leur combat.
+- [ ] Onglet Confidentialité lisible en entier, et le bouton ouvre `PRIVACY.md`.
+- [ ] Sans adresse, sur `play.cobblemon.academy` : la fenêtre « Communauté Phantasmon » s'ouvre après quelques
+      secondes. Échap : elle revient au prochain lancement. Non merci : elle ne revient plus. Rejoindre : connexion
+      aussitôt, adresse affichée dans Paramètres. Ailleurs, ou avec une adresse déjà saisie : aucune fenêtre.
 - [ ] Connecté : onglets dans l'ordre Replays, Hubs, Tournois (avec Events), Musique, puis pour un admin Maître du jeu
       (avec Events), Récompenses, Admins, et Paramètres ; aucune touche par défaut pour le PC, les replays ni le menu
       de Showtime dans *Options → Commandes*.

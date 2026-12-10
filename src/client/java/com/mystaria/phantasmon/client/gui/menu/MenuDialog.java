@@ -75,6 +75,7 @@ class MenuDialog {
 	final List<Component> message = new ArrayList<>();
 	final List<Input> inputs = new ArrayList<>();
 	final Component confirmLabel;
+	Component cancelLabel = Component.translatable("phantasmon.hub_manager.cancel");
 	final boolean danger;
 	final Consumer<List<String>> onConfirm;
 	Runnable onClose;
@@ -229,7 +230,7 @@ class MenuDialog {
 		if (error != null) {
 			MenuUi.text(g, error, left + 12, buttonY() - 12, width() - 24, c.danger());
 		}
-		MenuUi.button(g, cancelX(), buttonY(), BUTTON_W, BUTTON_H, Component.translatable("phantasmon.hub_manager.cancel"),
+		MenuUi.button(g, cancelX(), buttonY(), BUTTON_W, BUTTON_H, cancelLabel,
 				MenuUi.inside(mouseX, mouseY, cancelX(), buttonY(), BUTTON_W, BUTTON_H), false, true);
 		boolean hover = !busy && MenuUi.inside(mouseX, mouseY, confirmX(), buttonY(), BUTTON_W, BUTTON_H);
 		if (danger) {

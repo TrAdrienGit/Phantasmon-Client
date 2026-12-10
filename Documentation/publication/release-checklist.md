@@ -17,7 +17,7 @@ hosting guide linked from the page: `Phantasmon-Backend/Documentation/guides/sel
 |---|---|
 | Projects (2026-12-04) | **One project, « Phantasmon »**, on each site. Each version has two files: the **main file** is the bundle (Phantasmon Events with Phantasmon nested inside, jar-in-jar), because launchers only install and update the main file and the community uses Events; **Phantasmon alone** is the additional file. No separate « Phantasmon Events » project. Showtime keeps its own project, declared as a dependency. |
 | Sounds `pc_login.ogg`, `pc_logout.ogg`, `pressing_a.ogg` | Checked by the author: fine to publish (2026-11-18). |
-| Default backend address | **None** (2026-11-25): the player enters their community's on the Settings page; the mod connects nowhere and does nothing until then (2026-12-03). |
+| Default backend address | **None** (2026-11-25): the player enters their community's on the Settings page; the mod connects nowhere and does nothing until then (2026-12-03). On the Cobblemon Academy server only, the mod offers the author's backend and uses it if the player clicks Join (2026-12-10, D-44). |
 | Age | No age statement on the page, as Simple Voice Chat (2026-11-25). |
 | Author | MystAria on both sites; GitHub links stay on the source account (2026-11-25). |
 | Community named on the page | Made for a community on the Cobblemon Academy server, usable by any community that hosts its backend; « not affiliated with Cobblemon Academy » (2026-12-04). |
@@ -55,7 +55,7 @@ Checked against Modrinth's Content Rules (version of 2026-08-13), as for Showtim
 
 | Rule | What it means for Phantasmon |
 |---|---|
-| 1.11 Data sent to a remote server must be clearly disclosed | **The main point.** The description's "Network and privacy" says what goes to the backend, Events included (mirror hubs' blocks, with the opt-out), and to Mojang, and that there is no default backend. Tick the **external system interaction** disclosure. Keep that section true if the network behaviour changes. |
+| 1.11 Data sent to a remote server must be clearly disclosed | **The main point.** The description's "Network and privacy" says what goes to the backend, Events included (mirror hubs' blocks, with the opt-out), and to Mojang, that there is no default backend, and that the author's is offered, never set without consent, on the Cobblemon Academy server (D-44). Tick the **external system interaction** disclosure. Keep that section true if the network behaviour changes. |
 | Usefulness / public resources | The mod needs a backend: the page says so at the top, explains who it is for, and links the self-hosting guide and the sources. |
 | 1.3 / 1.9 / 4 Trademarks, endorsement, copyright | No game assets; Pokémon Reborn, Smogon and Showdown credited; the Minecraft notice and the "not affiliated" notice end the description, with the contact. |
 | 2.1 / 2.2 Clear description, English | Done; which file to pick, what it adds, how to use it, dependencies, network. |
@@ -119,7 +119,7 @@ Phantasmon
 - Spectators, and replays of every battle (Phantasmon menu): favourites, sharing, playback in game
 - Hubs: meet, trade and battle with players of other servers; voice with Simple Voice Chat
 - Rewards: auras, looks, reserved intros and ambiances
-- One menu (H); no default backend: enter your community's address in Settings
+- One menu (H); no default backend: enter your community's address in Settings (offered in one click on Cobblemon Academy)
 - French and English
 
 Events extension

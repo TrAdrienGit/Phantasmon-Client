@@ -210,7 +210,7 @@ le relance depuis le début. Impossible pendant un combat, un lobby ou en specta
 La touche **H** ouvre le menu Phantasmon, et la même touche le referme. Il s'ouvre même sans connexion au backend,
 pour vous laisser saisir son adresse. Tant qu'aucune adresse n'est saisie, il ne montre que **Paramètres**, et le reste
 du mod ne répond pas : les autres touches affichent un message qui renvoie ici, les commandes `/phantasmon` n'existent
-pas. Ses pages, dans l'ordre de la barre de gauche :
+pas. Sur le serveur Cobblemon Academy, une fenêtre vous propose l'adresse de la communauté de ses joueurs. Ses pages, dans l'ordre de la barre de gauche :
 
 - **Replays** (connecté au backend) : ouvre le menu des replays (voir « Revoir ses combats »).
 - **Hubs** (connecté au backend) : le gestionnaire des hubs (voir la section suivante).
@@ -220,6 +220,9 @@ pas. Ses pages, dans l'ordre de la barre de gauche :
 - **Paramètres** : l'adresse du backend de votre communauté (`http(s)://hôte[:port]`), avec **Tester** et
   **Enregistrer** ; elle sert dès l'enregistrement, sans relancer le jeu. On y choisit aussi le style des menus
   (V1 ou Cobblemon) et on y règle les extensions installées, comme Phantasmon Events.
+  Sous l'adresse, **Me déconnecter et effacer l'adresse** (votre compte reste sur le backend) et, en rouge, **Me
+  déconnecter, effacer l'adresse et mes données personnelles** : le compte est supprimé pour toujours, après avoir retapé
+  votre pseudo. L'onglet **Confidentialité** dit ce que le backend sait de vous ([politique complète](../../PRIVACY.md)).
 
 Les admins voient en plus, après Musiques, les pages d'outils des extensions (le maître du jeu de trahison avec
 Phantasmon Events), puis **Récompenses** et **Admins** : donner ou retirer une apparence, une intro ou une ambiance

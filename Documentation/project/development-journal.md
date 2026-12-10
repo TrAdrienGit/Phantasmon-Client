@@ -2702,3 +2702,25 @@ Avant la première publication (0.2.0), le modpack a assez de touches : Phantasm
   défaut ailleurs dans les packs (Aegislash, Honedge, Doublade, Sandygast, Tympole...), corrigé du même coup.
 
 Validé en jeu le 2026-12-10.
+
+### 4.113 Backend proposé sur Cobblemon Academy (2026-12-10, D-44)
+
+- `network/CommunityBackend` (pur, testé) : le serveur concerné, l'adresse proposée et la condition (bon serveur, aucune
+  adresse dans le fichier, question jamais répondue). `BackendUrlFile` retient la réponse (`community_offer_answered`).
+- `gui/menu/CommunityOfferScreen` : le dialogue du menu H (`MenuDialog`, bouton d'annulation renommable) dans un écran
+  seul, ouvert après 3 s en jeu sans autre écran, une fois par lancement au plus. Seul un clic accepte, jamais Entrée.
+- `GhostSession.normalizedAddress` devient `network/ServerAddress.normalized`, sans changement d'effet.
+
+À valider en jeu.
+
+### 4.114 Suppression de compte et confidentialité (2026-12-10, D-45)
+
+- Backend : `AccountDeletionService` (déconnexion, puis une transaction SQL), `DELETE /account`,
+  `DELETE /admin/players/{name}`, point d'extension `PlayerDataEraser` (Events : `EventsPlayerDataEraser`,
+  `GameAnonymizer`), jetons refusés après suppression, journaux supprimés après 30 jours, fichiers `.gz` compris.
+- Client : `SettingsPage` a deux onglets (Général, Confidentialité) et deux boutons sous l'adresse ; `AccountClient`,
+  `BackendUrlFile.clear`. L'adresse n'est effacée qu'après la réponse du backend. Effacer l'adresse compte comme une
+  réponse à la question d'Academy (D-44).
+- `/phantasmon admin deleteplayer <joueur>`, confirmé par un bouton du chat.
+
+Validé en jeu le 2026-12-10.

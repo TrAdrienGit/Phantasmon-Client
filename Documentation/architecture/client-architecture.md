@@ -83,7 +83,9 @@ ou de l'écran (`PcOpener`, `LiveTradeController`, `LiveBattleController`…). L
   et rien ne se connecte (ni connexion automatique, ni ping, ni WebSocket) ; H ouvre la page Réglages. Depuis le
   2026-11-25, une adresse enregistrée dans Réglages sert tout de suite (`BackendConfig.use`) : la session sur l'ancien
   backend est fermée (`PhantasmonClient.leaveBackend`) et la connexion au nouveau part aussitôt, sans redémarrer ; le
-  menu H ouvert refait sa barre latérale et les pages du backend quand la session change (`refreshSession`). Voir
+  menu H ouvert refait sa barre latérale et les pages du backend quand la session change (`refreshSession`). Sur le
+  serveur Cobblemon Academy, un joueur sans adresse se voit proposer celle de la communauté
+  (`network/CommunityBackend`, `gui/menu/CommunityOfferScreen`, D-44). Voir
   [`reference/configuration.md`](../reference/configuration.md).
 - **REST** : `BackendJsonClient` (Gson, `LOWER_CASE_WITH_UNDERSCORES`) : les DTO restent en camelCase. En-tête
   `Authorization: Bearer` ajouté pour les routes protégées. Une erreur structurée devient `BackendApiException`

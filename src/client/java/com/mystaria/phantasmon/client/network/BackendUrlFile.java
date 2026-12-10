@@ -10,6 +10,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonPrimitive;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +27,8 @@ public final class BackendUrlFile {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private static final String KEY = "backend_url";
+	/** True once the player answered the community backend's question ({@link CommunityBackend}), yes or no. */
+	private static final String OFFER_KEY = "community_offer_answered";
 
 	private BackendUrlFile() {
 	}
@@ -91,6 +94,33 @@ public final class BackendUrlFile {
 
 	/** Writes {@code url} as the backend URL (settings screen, which then uses it at once). False if it could not. */
 	public static boolean save(Path file, URI url) {
+		return write(file, KEY, new JsonPrimitive(url.toString()));
+	}
+
+	/**
+	 * Empties the backend URL (settings screen, D-45). The community's question counts as answered: someone who leaves is
+	 * not asked to come back. False if it could not.
+	 */
+	public static boolean clear(Path file) {
+		return write(file, KEY, new JsonPrimitive("")) && saveOfferAnswered(file);
+	}
+
+	/** Remembers that the community backend's question was answered: never asked again. False if it could not. */
+	public static boolean saveOfferAnswered(Path file) {
+		return write(file, OFFER_KEY, new JsonPrimitive(true));
+	}
+
+	static boolean offerAnswered(Path file) {
+		try {
+			JsonObject json = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
+			return json != null && json.has(OFFER_KEY) && json.get(OFFER_KEY).getAsBoolean();
+		} catch (IOException | JsonParseException | IllegalStateException | UnsupportedOperationException ex) {
+			return false;
+		}
+	}
+
+	/** Sets one key of the file, the others kept. */
+	private static boolean write(Path file, String key, JsonPrimitive value) {
 		JsonObject json = new JsonObject();
 		try {
 			if (Files.exists(file)) {
@@ -102,11 +132,11 @@ public final class BackendUrlFile {
 		} catch (IOException | JsonParseException | IllegalStateException ex) {
 			LOG.warn("Cannot read {} before saving: rewritten", file, ex);
 		}
-		json.addProperty(KEY, url.toString());
+		json.add(key, value);
 		try {
 			Files.createDirectories(file.getParent());
 			Files.writeString(file, GSON.toJson(json) + System.lineSeparator(), StandardCharsets.UTF_8);
-			LOG.info("Backend URL saved in {}: {}", file, url);
+			LOG.info("Saved in {}: {} = {}", file, key, value);
 			return true;
 		} catch (IOException ex) {
 			LOG.warn("Cannot write {}", file, ex);

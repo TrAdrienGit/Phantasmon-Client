@@ -41,7 +41,7 @@ All player-facing text is translated (French and English); backend errors arrive
 
 - **JDK 25** to build (Loom requirement). JDK 21 is enough to *play*.
 - A Minecraft 1.21.1 client with Fabric Loader, Fabric API, Cobblemon 1.8.1 and Cobblemon Battle Showtime 1.7.39 or later.
-- A reachable Phantasmon Backend. There is no default address: enter your community's in the Phantasmon menu (**H**, Settings page; used as soon as it is saved) or as `backend_url` in `config/phantasmon.json` (created empty on first launch; a hand edit needs a restart). Without one, the mod connects nowhere.
+- A reachable Phantasmon Backend. There is no default address: enter your community's in the Phantasmon menu (**H**, Settings page; used as soon as it is saved) or as `backend_url` in `config/phantasmon.json` (created empty on first launch; a hand edit needs a restart). Without one, the mod connects nowhere. On the Cobblemon Academy server, the mod offers its community's address, used only if you accept.
 - A premium (Microsoft) Minecraft account — offline accounts are not supported.
 
 ## Build & run
@@ -96,3 +96,7 @@ The PC, editor and trade screens extend `gui/PhantasmonCanvasScreen`: a 1600×90
 ## License
 
 Apache License 2.0 — see [`LICENSE`](./LICENSE). Free to use, modify and redistribute; forks and redistributions must keep [`NOTICE`](./NOTICE) and credit the original author.
+
+## Privacy
+
+What a backend knows about you, for how long, and how to delete it: [PRIVACY.md](PRIVACY.md).

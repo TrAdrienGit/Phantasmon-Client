@@ -56,7 +56,7 @@ de données et sur l'IA.
 | C11 | Ligne « Author: MystAria. Contact: the issue tracker » dans les deux descriptions, avec le lien des tickets GitHub. Pas d'adresse e-mail (décision du 2026-11-25) : la règle vient des lignes directrices de Minecraft, que ni Modrinth ni CurseForge ne contrôlent (Showtime est passé sans contact) ; un suivi de tickets n'est ni un chat ni un forum. |
 | C12 | Crédit Pokémon Reborn (Amethyst et l'équipe de Reborn, rebornevo.com) dans la description (« Credits »), le `NOTICE` et `fabric.mod.json` d'Events (description et `contributors`), avec « not affiliated with or endorsed by the Pokémon Reborn team ». Le Readme de Reborn ne demande aucune forme particulière ; il nomme l'équipe. Smogon crédité aussi. |
 | C13 | « How it was made » des deux pages : icônes d'objets dessinées par des scripts écrits avec l'IA, placeholders du jeu de trahison. |
-| D3 | Plus d'adresse de backend par défaut dans le code (`BackendUrlFile`) : fichier créé vide, aucune connexion tant que le joueur n'a rien saisi, H ouvre sur Réglages. |
+| D3 | Plus d'adresse de backend par défaut dans le code (`BackendUrlFile`) : fichier créé vide, aucune connexion tant que le joueur n'a rien saisi, H ouvre sur Réglages. Depuis le 2026-12-10, notre adresse est proposée sur le serveur Cobblemon Academy, avec l'accord du joueur (D-44) : celui qui héberge devient responsable des données de ces joueurs, et la politique de confidentialité et la suppression de compte de la ligne D3 plus bas redeviennent utiles. |
 
 **Décisions :**
 
@@ -65,7 +65,7 @@ de données et sur l'IA.
 | D1 | Garder les collisions des constructions de hub : LeagueWay fait pareil sans souci. |
 | D2 | Une option côté joueur, **activée par défaut** : Réglages du menu H → « Synchronisation des terrains de hub » (`MirrorSharing`, `config/phantasmon-events.json`, `share_mirror_blocks`). Désactivée, `MirrorCapture` ne lit et n'envoie plus rien. La page d'Events le dit, avec « only set up a mirror hub on a server whose owners agree ». |
 | D3 | Aucune adresse par défaut (fait, voir plus haut). |
-| D4 | Aucune mention d'âge, comme Simple Voice Chat (sa page Modrinth n'en a pas). |
+| D4 | Aucune mention d'âge sur la page de publication, comme Simple Voice Chat (sa page Modrinth n'en a pas). `PRIVACY.md` (2026-12-10, D-45) dit seulement de demander à un parent sous l'âge du consentement (15 ans en France). |
 | D5 | Rien à trancher : le compte GitHub est celui de la personne, « MystAria » le nom d'auteur sur Modrinth et CurseForge. |
 | D6 | Cocher la case IA sur Modrinth et accepter un refus éventuel ; CurseForge n'a pas de règle équivalente. |
 

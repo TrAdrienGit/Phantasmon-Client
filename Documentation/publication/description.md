@@ -42,6 +42,9 @@ hosts its own backend.
 - **You join a community that runs Phantasmon:** install the mod, press **H**, enter the backend address your community
   gives you on the Settings page, and save. It connects at once, without restarting the game. There is no default
   address: until you enter one, the mod connects nowhere and does nothing.
+- **You play on the Cobblemon Academy server:** the first time you join it without a backend address, the mod asks
+  whether you want to join the Phantasmon community of its players, hosted by the mod's author. One click accepts;
+  if you refuse, nothing is sent.
 - **You run it for your own community:** host the backend (free and open source: a small Java program and a PostgreSQL
   database), then give its address to your players. The guide is linked [below](#host-your-own-backend).
 
@@ -253,8 +256,9 @@ again by hand), `/phantasmon hub leave`, and `/hc <message>` for the hub's chat.
 
 Phantasmon is an online mod: it needs a backend, and it talks to it while you play.
 
-- **The backend**: only the one whose address **you** enter in Settings (`config/phantasmon.json`). There is no
-  default: until you enter one, the mod connects nowhere. Whoever hosts that backend is responsible for the data it
+- **The backend**: only the one whose address **you** enter in Settings (`config/phantasmon.json`), or accept when
+  the mod offers its author's on the Cobblemon Academy server. There is no default: until you enter or accept one,
+  the mod connects nowhere. Whoever hosts that backend is responsible for the data it
   keeps. The mod sends it:
   - your Minecraft UUID and username (your account there);
   - your Pokémon, trades, battles, their results and their replays;
@@ -264,13 +268,15 @@ Phantasmon is an online mod: it needs a backend, and it talks to it while you pl
   - your emotes, your pose and whether your microphone is on, so the other players see them;
   - the moves of your Ghost battles, relayed by the backend to your opponent and the spectators;
   - in a hub: your **chat messages**, relayed to the hub's players and written with your username in the backend's
-    log files (kept until they rotate out, 5 GB by default), so admins can moderate; your **voice** (Simple Voice
+    log files (kept 30 days by default), so admins can moderate; your **voice** (Simple Voice
     Chat), relayed to the hub's players as it is and never recorded;
   - for an admin who copies a zone of their world into a hub's build: the blocks of that zone;
   - **with Events**: event NPCs, tournaments, registrations and results; and, near the source zone of a mirror hub,
     the blocks of that zone, as described above (you can turn it off).
 - **Mojang**: to log in, the mod proves your Minecraft session to Mojang's session server, the same check a Minecraft
   server makes; your password and tokens never reach the backend. Player skins come from Mojang as in vanilla.
+- **Deleting your data**: Settings has a button that deletes your account and personal data on the backend, at once. The
+  Privacy tab next to it sums up the [privacy policy](https://github.com/TrAdrienGit/Phantasmon-Client/blob/main/PRIVACY.md).
 - Nothing else, and no other server. Nothing is sent when no backend is set or reachable. Tournament results and
   players' names are shown on the backend's public web pages.
 

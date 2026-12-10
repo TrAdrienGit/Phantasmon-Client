@@ -39,6 +39,8 @@ public final class BackendErrorMessages {
 			Map.entry("ERROR_ADMIN_ALREADY", "phantasmon.admin.error.already"),
 			Map.entry("ERROR_ADMIN_NOT_FOUND", "phantasmon.admin.error.not_found"),
 			Map.entry("ERROR_ADMIN_SELF", "phantasmon.admin.error.self"),
+			Map.entry("ERROR_ACCOUNT_ADMIN", "phantasmon.account.error.admin"),
+			Map.entry("ERROR_ACCOUNT_IN_GAME", "phantasmon.account.error.in_game"),
 			Map.entry("ERROR_ADMIN_FILE", "phantasmon.admin.error.file"),
 			Map.entry("ERROR_ADMIN_NOTHING_TO_STOP", "phantasmon.admin.error.nothing_to_stop"),
 			Map.entry("ERROR_BATTLE_UNKNOWN_FORMAT", "phantasmon.battle.error.unknown_format"),

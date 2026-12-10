@@ -64,6 +64,11 @@ public final class PhantasmonMenuScreen extends Screen {
 		return hubAccess != null && hubAccess.session().isAuthenticated();
 	}
 
+	/** The session on the backend; only while {@link #connected()}. */
+	com.mystaria.phantasmon.client.auth.AuthSession session() {
+		return hubAccess.session();
+	}
+
 	/** Phantasmon's client gives the Hubs page its access once, at startup. */
 	public static void bindHubs(HubAccess access) {
 		hubAccess = access;
