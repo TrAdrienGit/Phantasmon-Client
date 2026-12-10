@@ -2711,7 +2711,7 @@ Validé en jeu le 2026-12-10.
   seul, ouvert après 3 s en jeu sans autre écran, une fois par lancement au plus. Seul un clic accepte, jamais Entrée.
 - `GhostSession.normalizedAddress` devient `network/ServerAddress.normalized`, sans changement d'effet.
 
-À valider en jeu.
+Validé en jeu le 2026-12-10.
 
 ### 4.114 Suppression de compte et confidentialité (2026-12-10, D-45)
 
