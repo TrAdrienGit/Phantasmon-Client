@@ -172,5 +172,7 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
       Phantasmon-Events (bundle, Events alone, server module), `v<P>` on Phantasmon-Backend (backend jar).
 - [ ] Modrinth: create the project, upload the version with both files, tick the disclosures. Reviewed before going
       public.
-- [ ] CurseForge: create the project, upload the bundle, then Phantasmon alone as its additional file. Reviewed before
-      going public.
+- [x] CurseForge: create the project, upload the bundle, then Phantasmon alone as its additional file. Reviewed before
+      going public. Published: <https://www.curseforge.com/minecraft/mc-mods/phantasmon>.
+- [ ] Every later version: publish the GitHub releases (Client and Events, tag `v` + version) once CurseForge has
+      accepted the file. They are what the update check reads (D-46): players are told at once.

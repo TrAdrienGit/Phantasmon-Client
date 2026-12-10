@@ -112,10 +112,10 @@ Component.translatable("phantasmon.ghost.sendout_confirmed", species)   // avec 
 Styles et clics : un message peut contenir un lien cliquable ou un bouton qui exécute une commande.
 
 ```java
-// auth/AuthService.java
-MutableComponent link = Component.translatable("phantasmon.auth.download_link")
-        .withStyle(ChatFormatting.AQUA, ChatFormatting.UNDERLINE)
-        .withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL_PLACEHOLDER)));
+// version/UpdateCheck.java
+Component.translatable("phantasmon.auth.download_link").withStyle(style -> style
+        .withColor(ChatFormatting.AQUA).withUnderlined(true)
+        .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, PAGE)));
 ```
 
 | Action de clic | Effet | Usage dans Phantasmon |

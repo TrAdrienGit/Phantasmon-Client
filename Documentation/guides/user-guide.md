@@ -222,7 +222,8 @@ pas. Sur le serveur Cobblemon Academy, une fenêtre vous propose l'adresse de la
   (V1 ou Cobblemon) et on y règle les extensions installées, comme Phantasmon Events.
   Sous l'adresse, **Me déconnecter et effacer l'adresse** (votre compte reste sur le backend) et, en rouge, **Me
   déconnecter, effacer l'adresse et mes données personnelles** : le compte est supprimé pour toujours, après avoir retapé
-  votre pseudo. L'onglet **Confidentialité** dit ce que le backend sait de vous ([politique complète](../../PRIVACY.md)).
+  votre pseudo. **Prévenir des nouvelles versions** : un message dans le chat, une fois par lancement du jeu, quand une
+  version plus récente est sortie, avec le lien CurseForge. L'onglet **Confidentialité** dit ce que le backend sait de vous ([politique complète](../../PRIVACY.md)).
 
 Les admins voient en plus, après Musiques, les pages d'outils des extensions (le maître du jeu de trahison avec
 Phantasmon Events), puis **Récompenses** et **Admins** : donner ou retirer une apparence, une intro ou une ambiance

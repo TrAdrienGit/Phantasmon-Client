@@ -28,8 +28,8 @@ n'importe quel serveur. Les autres joueurs ne voient vos Ghost que s'ils ont aus
      pas le `-sources.jar`.
 5. Lancer le jeu. Les mods ne sont chargés qu'au démarrage : relancer le jeu après chaque mise à jour du jar.
 
-Le mod n'est pas encore publié sur Modrinth ni CurseForge (première publication prévue en 0.2.0, un seul projet
-« Phantasmon » avec ces deux fichiers).
+Le mod est publié sur [CurseForge](https://www.curseforge.com/minecraft/mc-mods/phantasmon) : un seul projet
+« Phantasmon » avec ces deux fichiers. Un message dans le chat prévient quand une version plus récente est sortie.
 
 ## 3. Premier lancement
 

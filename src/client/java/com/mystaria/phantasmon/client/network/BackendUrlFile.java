@@ -29,6 +29,8 @@ public final class BackendUrlFile {
 	private static final String KEY = "backend_url";
 	/** True once the player answered the community backend's question ({@link CommunityBackend}), yes or no. */
 	private static final String OFFER_KEY = "community_offer_answered";
+	/** False once the player switched the update check off (D-46). */
+	private static final String UPDATES_KEY = "check_updates";
 
 	private BackendUrlFile() {
 	}
@@ -117,6 +119,20 @@ public final class BackendUrlFile {
 		} catch (IOException | JsonParseException | IllegalStateException | UnsupportedOperationException ex) {
 			return false;
 		}
+	}
+
+	/** Whether newer versions are looked for: yes unless switched off. */
+	public static boolean checksUpdates(Path file) {
+		try {
+			JsonObject json = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
+			return json == null || !json.has(UPDATES_KEY) || json.get(UPDATES_KEY).getAsBoolean();
+		} catch (IOException | JsonParseException | IllegalStateException | UnsupportedOperationException ex) {
+			return true;
+		}
+	}
+
+	public static boolean saveChecksUpdates(Path file, boolean on) {
+		return write(file, UPDATES_KEY, new JsonPrimitive(on));
 	}
 
 	/** Sets one key of the file, the others kept. */

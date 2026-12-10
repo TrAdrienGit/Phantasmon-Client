@@ -17,13 +17,15 @@
 |---|---|---|
 | `backend_url` | vide : **aucune adresse par défaut** depuis le 2026-11-25 (avant : `https://server-linux.example.ts.net`, notre backend). Le joueur saisit l'adresse de sa communauté dans le menu H, page Réglages ; les instances déjà installées gardent la leur. | `http://` ou `https://` + hôte + port éventuel, sans chemin ni paramètres (une barre finale est tolérée). `https` donne un WebSocket `wss`. Enregistrée depuis la page Réglages (menu H), l'adresse sert tout de suite : déconnexion de l'ancien backend et connexion au nouveau, sans redémarrer (2026-11-25). Modifié à la main, le fichier n'est relu qu'au lancement du jeu. Valeur vide, absente ou invalide, ou fichier illisible : aucun backend, le mod ne se connecte nulle part (ligne dans le log, `BackendUrlFile`). |
 | `community_offer_answered` | absente | `true` quand le joueur a répondu, oui ou non, à la question posée sur le serveur Cobblemon Academy (D-44, `network/CommunityBackend`). La retirer, avec `backend_url` vide, fait reposer la question. |
+| `check_updates` | absente (oui) | `false` quand le joueur a coupé l'annonce des nouvelles versions dans Paramètres (D-46). |
 
 ## 1. Constantes du code
 
 | Réglage | Valeur | Où |
 |---|---|---|
 | Version Cobblemon enregistrée sur les Pokémon créés | celle du Cobblemon installé (`1.8.1` si illisible) | `pokemon/CobblemonDataVersion` |
-| Lien de mise à jour proposé si la version est refusée | `https://github.com/TrAdrienGit/Phantasmon-Client/releases` (en attendant une page Modrinth ou CurseForge, TODO-3) | `auth/AuthService` |
+| Lien de mise à jour (nouvelle version, version refusée) | `https://www.curseforge.com/minecraft/mc-mods/phantasmon` | `version/UpdateCheck` |
+| Dernière version connue | dernière release GitHub de `Phantasmon-Client`, et des add-ons inscrits par `PhantasmonApi.registerUpdateCheck` | `version/UpdateCheck` |
 | Position + heartbeat WebSocket | toutes les 1 s | `ghost/GhostSession` |
 | Vérification du renouvellement du JWT | toutes les 60 s, marge de 30 s avant expiration | `auth/SessionRefreshScheduler`, `auth/AuthSession` |
 | Ping de santé (si activé) | toutes les 30 s, délai de 2 s | `network/BackendHealthPinger` |

@@ -2724,3 +2724,13 @@ Validé en jeu le 2026-12-10.
 - `/phantasmon admin deleteplayer <joueur>`, confirmé par un bouton du chat.
 
 Validé en jeu le 2026-12-10.
+
+### 4.115 Annonce des nouvelles versions (2026-12-10, D-46)
+
+- `version/UpdateCheck` : une fois par lancement, en rejoignant un monde, lit la dernière release GitHub de Phantasmon et
+  des add-ons inscrits (`PhantasmonApi.registerUpdateCheck`, Events) ; un message dans le chat, lien vers CurseForge.
+- Réglage « Prévenir des nouvelles versions » (`check_updates`). Le message « nouvelle version » de la connexion au
+  backend est retiré (doublon) ; le refus d'une version trop ancienne reste, avec le lien CurseForge.
+- Showtime : sa vérification interrogeait Modrinth, où le projet n'existe pas ; elle lit maintenant GitHub.
+
+Validé en jeu le 2026-12-10.

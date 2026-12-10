@@ -42,8 +42,9 @@ profiling, and nothing is sold.
 - **Everyone** can see the tournaments' web pages: usernames, skins and results.
 - **The community's admins** can open your PC, and read the hub chat in the logs if they run the server.
 - **Mojang** is asked for your skin and to check your login.
-- Cobblemon Battle Showtime, which Phantasmon needs, asks Modrinth whether a new version exists. It sends nothing about
-  your account.
+- **GitHub** is asked, once per game launch, whether a new version exists: by Phantasmon when a backend address is set
+  (can be turned off in Settings), and by Cobblemon Battle Showtime, which Phantasmon needs (can be turned off in its
+  menu). GitHub sees your IP address and the installed version, nothing about your account.
 
 ## Deleting your data
 
@@ -122,8 +123,9 @@ de publicité, pas de profilage, rien n'est vendu.
 - **Les admins de la communauté** peuvent ouvrir ton PC, et lire le chat des hubs dans les journaux s'ils gèrent le
   serveur.
 - **Mojang** est interrogé pour ton skin et pour vérifier ta connexion.
-- Cobblemon Battle Showtime, nécessaire à Phantasmon, demande à Modrinth si une nouvelle version existe. Il n'envoie rien
-  sur ton compte.
+- **GitHub** est interrogé, une fois par lancement du jeu, pour savoir si une nouvelle version existe : par Phantasmon
+  quand une adresse de backend est enregistrée (se coupe dans Paramètres), et par Cobblemon Battle Showtime, nécessaire à
+  Phantasmon (se coupe dans son menu). GitHub voit ton adresse IP et la version installée, rien sur ton compte.
 
 ## Supprimer tes données
 

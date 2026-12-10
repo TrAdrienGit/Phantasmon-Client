@@ -61,6 +61,8 @@ Minecraft doit être extraite dans une classe testable et couverte.
       saisie de nouveau : le compte et les Pokémon sont là.
 - [ ] Compte de test, Paramètres → bouton rouge : mauvais pseudo refusé ; bon pseudo : compte supprimé, adresse effacée.
       Adresse saisie de nouveau : compte vide. L'adversaire ne voit plus le replay de leur combat.
+- [ ] Version installée plus ancienne que la dernière release GitHub, adresse saisie : un seul message par lancement, en
+      rejoignant un monde, lien vers CurseForge. Aucun sans adresse, réglage coupé, ou version à jour.
 - [ ] Onglet Confidentialité lisible en entier, et le bouton ouvre `PRIVACY.md`.
 - [ ] Sans adresse, sur `play.cobblemon.academy` : la fenêtre « Communauté Phantasmon » s'ouvre après quelques
       secondes. Échap : elle revient au prochain lancement. Non merci : elle ne revient plus. Rejoindre : connexion

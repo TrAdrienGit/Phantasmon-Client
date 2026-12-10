@@ -66,6 +66,7 @@ public class PhantasmonClient implements ClientModInitializer {
 			refreshScheduler.start();
 			authService.autoLoginIfBackendHealthy();
 			com.mystaria.phantasmon.client.gui.menu.CommunityOfferScreen.onJoin(client);
+			client.execute(com.mystaria.phantasmon.client.version.UpdateCheck::onJoin);
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			pingToggle.onDisconnect();

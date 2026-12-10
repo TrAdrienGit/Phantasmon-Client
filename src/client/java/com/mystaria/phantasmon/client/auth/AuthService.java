@@ -6,10 +6,8 @@ import java.util.concurrent.CompletionException;
 import com.mojang.authlib.exceptions.AuthenticationException;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -23,6 +21,7 @@ import com.mystaria.phantasmon.client.network.BackendJsonClient;
 import com.mystaria.phantasmon.client.network.HealthResponseDto;
 import com.mystaria.phantasmon.client.network.RefreshRequestDto;
 import com.mystaria.phantasmon.client.network.VersionResponseDto;
+import com.mystaria.phantasmon.client.version.UpdateCheck;
 import com.mystaria.phantasmon.client.version.VersionCompatibility;
 
 /**
@@ -35,12 +34,6 @@ import com.mystaria.phantasmon.client.version.VersionCompatibility;
 public final class AuthService {
 
 	private static final String MOD_ID = "phantasmon";
-
-	/**
-	 * Where a newer version is found: the project's GitHub releases (2026-11-03), until it is published on
-	 * Modrinth or CurseForge (CAD Partie 3 §J).
-	 */
-	private static final String DOWNLOAD_URL_PLACEHOLDER = "https://github.com/TrAdrienGit/Phantasmon-Client/releases";
 
 	private final BackendJsonClient httpClient;
 	private final AuthSession session;
@@ -131,9 +124,7 @@ public final class AuthService {
 			reportVersionIncompatible(version.minSupportedVersion());
 			return CompletableFuture.completedFuture(null);
 		}
-		if (status == VersionCompatibility.Status.OUTDATED) {
-			report("phantasmon.auth.version_outdated", version.currentVersion());
-		}
+		// Merely outdated: UpdateCheck tells the player, once per game session (D-46).
 
 		// The serverId must be a one-time challenge from our backend: a join proof made for any other server
 		// (which that server could replay to us) is refused (SEC-1).
@@ -181,10 +172,7 @@ public final class AuthService {
 
 	private static void reportVersionIncompatible(String minSupportedVersion) {
 		MutableComponent message = Component.translatable("phantasmon.auth.version_incompatible", minSupportedVersion);
-		MutableComponent link = Component.translatable("phantasmon.auth.download_link")
-				.withStyle(ChatFormatting.AQUA, ChatFormatting.UNDERLINE)
-				.withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL_PLACEHOLDER)));
-		reportComponent(message.append(" ").append(link));
+		reportComponent(message.append(" ").append(UpdateCheck.link()));
 	}
 
 	private static void report(String translationKey, Object... args) {

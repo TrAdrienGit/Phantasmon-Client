@@ -81,6 +81,14 @@ final class SettingsPage implements MenuPage {
 					PhantasmonTheme.toggle();
 					rebuild();
 				});
+		boolean updates = BackendUrlFile.checksUpdates(BackendConfig.FILE);
+		list.toggle(Component.translatable("phantasmon.settings.check_updates"), updates, () -> {
+			if (!BackendUrlFile.saveChecksUpdates(BackendConfig.FILE, !updates)) {
+				screen.status(Component.translatable("phantasmon.settings.save_failed"), MenuUi.p().danger());
+			}
+			rebuild();
+		});
+		list.note(Component.translatable("phantasmon.settings.check_updates.hint"));
 		var toggles = com.mystaria.phantasmon.client.api.PhantasmonApi.settingToggles();
 		if (!toggles.isEmpty()) {
 			list.header(Component.translatable("phantasmon.settings.addons"));

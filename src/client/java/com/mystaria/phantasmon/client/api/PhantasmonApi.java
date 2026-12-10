@@ -272,6 +272,14 @@ public final class PhantasmonApi {
 		return List.copyOf(SETTING_TOGGLES);
 	}
 
+	/**
+	 * Has the update check (D-46) also watch an add-on: {@code repository} is its "owner/name" on GitHub, whose releases
+	 * are tagged "v" + version. The message links to Phantasmon's CurseForge page.
+	 */
+	public static void registerUpdateCheck(String modId, String repository) {
+		com.mystaria.phantasmon.client.version.UpdateCheck.watch(modId, repository);
+	}
+
 	/** Opens the Phantasmon menu on an add-on's page ({@link #registerMenuPage}), or its first page if hidden. */
 	public static void openMenu(String pageId) {
 		Minecraft mc = Minecraft.getInstance();

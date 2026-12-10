@@ -277,6 +277,9 @@ Phantasmon is an online mod: it needs a backend, and it talks to it while you pl
   server makes; your password and tokens never reach the backend. Player skins come from Mojang as in vanilla.
 - **Deleting your data**: Settings has a button that deletes your account and personal data on the backend, at once. The
   Privacy tab next to it sums up the [privacy policy](https://github.com/TrAdrienGit/Phantasmon-Client/blob/main/PRIVACY.md).
+- **GitHub**: once per game launch, when a backend address is set, the mod asks GitHub's public API (`api.github.com`)
+  whether a newer version exists, and tells you in the chat. The request carries the installed version and, like any
+  connection, your IP address; no username, no account data. Turn it off in Settings.
 - Nothing else, and no other server. Nothing is sent when no backend is set or reachable. Tournament results and
   players' names are shown on the backend's public web pages.
 

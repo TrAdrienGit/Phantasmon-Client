@@ -48,7 +48,7 @@ Racine : `com.mystaria.phantasmon.client`.
 | `wheel` | Entrées Phantasmon dans la roue d'interaction Cobblemon | `GhostWheelOptions` |
 | `hub` | Phantasmon Network : Anchors du serveur (REST, partagés par ses joueurs, D-30), détection d'entrée, invitation, `HubMove`, chat du Hub, rendu du cube, avatars des joueurs distants (entités client) ; conversion de coordonnées (logique pure) | `HubController`, `HubCommands`, `HubClient`, `HubCoordinates`, `HubAvatars`, `HubAvatarEntity` |
 | `mixin` | 25 Mixins (voir [`mixins.md`](mixins.md)) | |
-| `version` | Comparaison de versions (logique pure) | `VersionCompatibility` |
+| `version` | Comparaison de versions (logique pure), annonce des nouvelles versions (D-46) | `VersionCompatibility`, `UpdateCheck` |
 
 Convention : la logique métier vit dans des classes « handler » ou « controller », séparées du câblage Brigadier
 ou de l'écran (`PcOpener`, `LiveTradeController`, `LiveBattleController`…). Les DTO sont des `record` Java en camelCase.

@@ -56,6 +56,17 @@ class BackendUrlFileTest {
 	}
 
 	@Test
+	void updatesAreCheckedUntilSwitchedOff() throws IOException {
+		Path file = write("{\"backend_url\": \"https://phantasmon.example.org\"}");
+		assertEquals(true, BackendUrlFile.checksUpdates(file));
+
+		BackendUrlFile.saveChecksUpdates(file, false);
+
+		assertEquals(false, BackendUrlFile.checksUpdates(file));
+		assertEquals("https://phantasmon.example.org", BackendUrlFile.saved(file));
+	}
+
+	@Test
 	void onlyBareHttpOrHttpsOriginsAreAccepted() {
 		assertEquals(URI.create("http://127.0.0.1:8080"), BackendUrlFile.parse(" http://127.0.0.1:8080 "));
 		assertNull(BackendUrlFile.parse("localhost:8080"));

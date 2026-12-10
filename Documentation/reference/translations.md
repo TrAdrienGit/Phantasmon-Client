@@ -33,8 +33,8 @@
 | `phantasmon.ghost.*` | 19 | Sortie/rappel, overlay de l'équipe Phantasm, connexion WebSocket |
 | `phantasmon.community_offer.*` | 8 | Question posée sur Cobblemon Academy (D-44) |
 | `phantasmon.privacy.*`, `phantasmon.account.*` | 15 | Onglet Confidentialité, refus de suppression d'un compte (D-45) |
-| `phantasmon.settings.*`, `phantasmon.ui.*` | 39 | Page Paramètres (adresse du backend), style des menus |
-| `phantasmon.auth.*` | 16 | Connexion, version, erreurs Mojang |
+| `phantasmon.settings.*`, `phantasmon.ui.*` | 41 | Page Paramètres (adresse du backend), style des menus |
+| `phantasmon.auth.*`, `phantasmon.update.*` | 16 | Connexion, version, erreurs Mojang, nouvelle version |
 | `phantasmon.pokemon.*` | 15 | Import, export, erreurs de légalité et de place |
 | `cobblemon.ability.*` | 14 | Talents des nouvelles Méga-Évolutions (D-42), absents de Cobblemon |
 | `phantasmon.music.*`, `phantasmon.menu.*` | 21 | Menu Phantasmon (catégories, Musiques) |
