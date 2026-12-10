@@ -78,7 +78,14 @@ Le moteur de Cobblemon est du code serveur mono-thread (contexte GraalJS + `Batt
   backend (acteur de l'invité). Il envoie lui-même `BattleInitializePacket`, que Cobblemon ne réserve qu'à sa
   classe `PlayerBattleActor`.
 - `placeStartingPokemon` remplit les emplacements actifs depuis la requête Showdown (Cobblemon le fait
-  normalement via l'entité qu'il fait sortir dans le monde).
+  normalement via l'entité qu'il fait sortir dans le monde). `InitializeInstructionIllusionMixin` les place avant
+  lui, depuis les messages `switch` de Showdown, avec le déguisement d'Illusion (argument `[is]`).
+- **Illusion** (Zoroark, Zorua ; 2026-12-09) : Showdown choisit le déguisement (le dernier Pokémon de l'équipe, dans
+  son ordre du moment, non K.O. et autre que lui-même) et le retire au premier coup d'une attaque offensive.
+  Cobblemon donne le déguisement dans les paquets de l'adversaire et des spectateurs, le vrai Pokémon dans ceux de
+  son dresseur. Juste avant le paquet qui fait sortir un de ses Pokémon déguisés, l'acteur envoie à son dresseur un
+  `IllusionVisual` (hôte : en local, invité : relayé, identifiant `phantasmon:illusion`), pour que son entité de
+  terrain porte aussi le déguisement. `BattleReplacePokemonPacket` met fin à l'illusion.
 
 ## 5. Mise en scène (`BattleVisuals`)
 
@@ -92,6 +99,11 @@ Forme, chromatique et sexe : comme pour les Ghost dans le monde, les **aspects**
 la main dans `PokemonEntity.ASPECTS` (le moteur de rendu ne lit que ces données synchronisées, qu'aucun serveur ne
 remplit ici). Côté hôte, `GhostBattlePokemonFactory` force les aspects de la forme **en dernier**, avec `shiny` et
 `male`/`female`, pour qu'ils partent complets dans les paquets.
+
+Illusion : l'entité d'un Pokémon déguisé est construite avec l'apparence du déguisement (espèce, forme, sexe,
+chromatique, aspects) et son vrai niveau, chez tous les joueurs. Quand l'illusion tombe
+(`BattleReplacePokemonPacket`), le vrai Pokémon la remplace sur place, sans faisceau, et pousse son cri une seconde
+plus tard, comme `IllusionEffect.revert` de Cobblemon. Les combats vus de loin (`BattleFieldScenes`) font de même.
 
 ## 6. Animations d'attaque
 

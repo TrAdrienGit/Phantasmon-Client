@@ -982,6 +982,22 @@ public final class LiveBattleController implements LiveBattleListener {
 					}
 
 					@Override
+					public void illusion(boolean toHost, IllusionVisual visual) {
+						// Same queue as the packets: the disguise is known before the send-out that follows it.
+						if (toHost) {
+							Runnable apply = () -> BattleVisuals.illusion(visual);
+							if (System.currentTimeMillis() < holdHostUntil || !hostHeld.isEmpty()) {
+								hostHeld.add(apply);
+							} else {
+								Minecraft.getInstance().execute(apply);
+							}
+						} else if (!solo) {
+							send("BattlePacket", Map.of("battle_uuid", currentBattle, "id", IllusionVisual.PACKET_ID,
+									"payload", Base64.getEncoder().encodeToString(visual.toBytes())));
+						}
+					}
+
+					@Override
 					public void failed() {
 						Map<String, Object> result = new HashMap<>();
 						result.put("battle_uuid", currentBattle);
@@ -1056,6 +1072,10 @@ public final class LiveBattleController implements LiveBattleListener {
 			}
 			if (ActionEffectEvent.PACKET_ID.equals(id)) {
 				ActionEffectPlayer.play(ActionEffectEvent.fromBytes(Base64.getDecoder().decode(string(data.get("payload")))), null);
+				return;
+			}
+			if (IllusionVisual.PACKET_ID.equals(id)) {
+				BattleVisuals.illusion(IllusionVisual.fromBytes(Base64.getDecoder().decode(string(data.get("payload")))));
 				return;
 			}
 			NetworkPacket<?> packet = CobblemonPackets.decode(new CobblemonPackets.Encoded(string(data.get("id")),

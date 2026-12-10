@@ -10,6 +10,9 @@ import com.cobblemon.mod.common.api.net.NetworkPacket;
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleInitializePacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleSetTeamPokemonPacket;
+import com.cobblemon.mod.common.net.messages.client.battle.BattleSwitchPokemonPacket;
+import com.cobblemon.mod.common.api.pokemon.PokemonPropertyExtractor;
+import com.cobblemon.mod.common.battles.ActiveBattlePokemon;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -30,6 +33,11 @@ public class GhostBattleActor extends BattleActor {
 	private final String playerName;
 	private final Consumer<NetworkPacket<?>> sink;
 	private boolean initializeSent;
+	/** Where this player's own disguised send-outs are told ({@link IllusionVisual}); nowhere by default. */
+	private Consumer<IllusionVisual> illusions = visual -> {
+	};
+	/** Real uuids told disguised and not cleared since: a later plain switch-in clears them. */
+	private final java.util.Set<UUID> disguised = new java.util.HashSet<>();
 
 	public GhostBattleActor(UUID playerUuid, String playerName, List<BattlePokemon> team, Consumer<NetworkPacket<?>> sink) {
 		super(playerUuid, new java.util.ArrayList<>(team));
@@ -103,14 +111,50 @@ public class GhostBattleActor extends BattleActor {
 		return leads;
 	}
 
+	/** Battle thread: where this player's own disguised send-outs are told, before the packets that send them out. */
+	public void onIllusion(Consumer<IllusionVisual> illusions) {
+		this.illusions = illusions;
+	}
+
 	@Override
 	public void sendUpdate(NetworkPacket<?> packet) {
 		super.sendUpdate(packet);
 		if (packet instanceof BattleSetTeamPokemonPacket && !initializeSent) {
 			initializeSent = true;
 			placeStartingPokemon(getBattle());
+			for (BattleActor actor : getSide().getActors()) {
+				var active = actor.getActivePokemon();
+				for (int slot = 0; slot < active.size(); slot++) {
+					tellIllusion(actor.getShowdownId() + (char) ('a' + slot), active.get(slot));
+				}
+			}
 			sink.accept(new BattleInitializePacket(getBattle(), getSide()));
 		}
+		if (packet instanceof BattleSwitchPokemonPacket switchPacket && switchPacket.isAlly()) {
+			try {
+				tellIllusion(switchPacket.getPnx(), getBattle().getActorAndActiveSlotFromPNX(switchPacket.getPnx()).getSecond());
+			} catch (RuntimeException ex) {
+				// not a position of this battle: nothing to tell
+			}
+		}
 		sink.accept(packet);
+	}
+
+	/** Tells this player the disguise of its own Pokémon now at {@code pnx}, or clears an earlier one. */
+	private void tellIllusion(String pnx, ActiveBattlePokemon active) {
+		BattlePokemon pokemon = active == null ? null : active.getBattlePokemon();
+		if (pokemon == null) {
+			return;
+		}
+		BattlePokemon illusion = active.getIllusion();
+		if (illusion != null) {
+			disguised.add(pokemon.getUuid());
+			var disguise = illusion.getEffectedPokemon();
+			String properties = disguise.createPokemonProperties(PokemonPropertyExtractor.SPECIES, PokemonPropertyExtractor.GENDER,
+					PokemonPropertyExtractor.FORM, PokemonPropertyExtractor.SHINY).asString(" ");
+			illusions.accept(new IllusionVisual(pnx, pokemon.getUuid().toString(), properties, List.copyOf(disguise.getAspects())));
+		} else if (disguised.remove(pokemon.getUuid())) {
+			illusions.accept(IllusionVisual.none(pnx, pokemon.getUuid().toString()));
+		}
 	}
 }

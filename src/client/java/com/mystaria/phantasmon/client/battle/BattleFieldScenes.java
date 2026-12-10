@@ -16,6 +16,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleFaintPacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleInitializePacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleSwitchPokemonPacket;
+import com.cobblemon.mod.common.net.messages.client.battle.BattleReplacePokemonPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -353,7 +354,30 @@ public final class BattleFieldScenes {
 				}
 			} else if (packet instanceof BattleFaintPacket faint) {
 				recall(faint.getPnx());
+			} else if (packet instanceof BattleReplacePokemonPacket replace) {
+				reveal(replace.getPnx(), replace.getRealPokemon());
 			}
+		}
+
+		/** Illusion broken: the real Pokémon takes the disguise's place where it stands (no beam), then cries. */
+		private void reveal(String pnx, BattleInitializePacket.ActiveBattlePokemonDTO real) {
+			PokemonEntity old = entityAt(pnx);
+			if (old == null || Minecraft.getInstance().level != level) {
+				if (pending.containsKey(pnx)) {
+					pending.put(pnx, real);
+				}
+				return;
+			}
+			PokemonEntity entity = BattleVisuals.sendOutEntity(level, real, old.position(), old.getYRot(), null, this::later, true);
+			entities.put(pnx, entity);
+			level.removeEntity(old.getId(), Entity.RemovalReason.DISCARDED);
+			BattleShowtime.glow(entity, tera.get(real.getUuid().toString()));
+			later(1.0f, () -> {
+				if (!entity.isRemoved()) {
+					CobblemonPackets.dispatchLocally(new com.cobblemon.mod.common.net.messages.client.animation.PlayPosableAnimationPacket(
+							entity.getId(), Set.of("cry"), java.util.List.of()));
+				}
+			});
 		}
 
 		void transform(FormeChangeVisual change) {

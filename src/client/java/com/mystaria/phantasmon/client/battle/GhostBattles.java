@@ -218,6 +218,13 @@ public final class GhostBattles {
 		default void formeChange(FormeChangeVisual change) {
 		}
 
+		/**
+		 * The disguise of a player's own Pokémon about to be sent out ({@code toHost}: the host's, else the guest's),
+		 * told right before the packet that sends it out. Battle thread.
+		 */
+		default void illusion(boolean toHost, IllusionVisual visual) {
+		}
+
 		/** A public update the engine sends its spectators (see {@code PokemonBattleSpectatorMixin}). Battle thread. */
 		default void spectator(NetworkPacket<?> packet) {
 		}
@@ -341,6 +348,8 @@ public final class GhostBattles {
 				};
 				GhostBattleActor guest = new GhostBattleActor(guestUuid, guestName, guestPokemon, sink);
 				guestRef[0] = guest;
+				host.onIllusion(visual -> callbacks.illusion(true, visual));
+				guest.onIllusion(visual -> callbacks.illusion(false, visual));
 				// The picked format (TODO-24): Cobblemon's singles or doubles plus the rules Showdown's engine applies
 				// itself (Sleep Clause Mod, Terastal Clause...), and the format's level for everyone (0 = their own).
 				BattleFormat base = doubles ? BattleFormat.Companion.getGEN_9_DOUBLES() : BattleFormat.Companion.getGEN_9_SINGLES();

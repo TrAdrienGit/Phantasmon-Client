@@ -22,6 +22,7 @@ import com.cobblemon.mod.common.net.messages.client.battle.BattleEndPacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleFaintPacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleInitializePacket;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleSwitchPokemonPacket;
+import com.cobblemon.mod.common.net.messages.client.battle.BattleReplacePokemonPacket;
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 
@@ -94,6 +95,14 @@ public final class BattleVisuals {
 	private static final Map<String, PokemonEntity> entities = new HashMap<>();
 	/** Entities playing their recall beam, removed once it's over (or right away by {@link #clear}). */
 	private static final Set<PokemonEntity> leaving = new HashSet<>();
+	/**
+	 * Real uuid → disguise of our own Pokémon under Illusion ({@link IllusionVisual}), told right before its send-out.
+	 * Kept through {@link #clear} (told before the battle's initialization), dropped when the illusion ends.
+	 */
+	private static final Map<UUID, IllusionVisual> disguises = new HashMap<>();
+	/** Cobblemon's {@code IllusionEffect.revert}: the cry comes this long after the model changes back. */
+	private static final float REVEAL_CRY_DELAY = 1.0F;
+
 	/** Bumped by {@link #clear}, so timers scheduled for a previous battle do nothing. */
 	private static int generation;
 
@@ -172,6 +181,10 @@ public final class BattleVisuals {
 						}
 					}
 				}
+			} else if (packet instanceof BattleReplacePokemonPacket replace) {
+				// Illusion broken (Cobblemon's ReplaceInstruction): the real Pokémon takes the disguise's place.
+				disguises.remove(replace.getRealPokemon().getUuid());
+				reveal(replace.getPnx(), replace.getRealPokemon());
 			} else if (quiet && packet instanceof BattleSwitchPokemonPacket switchPacket) {
 				remove(switchPacket.getPnx());
 				sendOut(switchPacket.getPnx(), switchPacket.getNewPokemon(), true);
@@ -198,6 +211,7 @@ public final class BattleVisuals {
 				BattleShowtime.clear();
 				new HashSet<>(entities.keySet()).forEach(BattleVisuals::recall);
 				trainers.clear();
+				disguises.clear();
 			}
 		} catch (Exception ex) {
 			// Never let a cosmetic failure break the battle UI.
@@ -376,7 +390,7 @@ public final class BattleVisuals {
 			return;
 		}
 		PokemonEntity entity = sendOutEntity(level, dto, placement.position(), placement.yaw(), placement.trainer(), BattleVisuals::later,
-				instant);
+				instant, disguises.get(dto.getUuid()));
 		// Doubles: moved aside once its size is known, the bigger the farther.
 		Vec3 facing = Vec3.directionFromRotation(0f, placement.yaw());
 		Vec3 at = besideOnSlot(placement.position(), facing, pnx, slots, entity.getBbWidth());
@@ -403,23 +417,39 @@ public final class BattleVisuals {
 	/** {@code instant}: already out (a battle joined under way), standing there with no throw, beam or cry. */
 	static PokemonEntity sendOutEntity(ClientLevel level, BattleInitializePacket.ActiveBattlePokemonDTO dto, Vec3 at, float yaw,
 			Player trainer, Later later, boolean instant) {
+		return sendOutEntity(level, dto, at, yaw, trainer, later, instant, null);
+	}
+
+	/** {@code disguise}: our own Pokémon under Illusion, drawn as the Pokémon it looks like (null: as itself). */
+	private static PokemonEntity sendOutEntity(ClientLevel level, BattleInitializePacket.ActiveBattlePokemonDTO dto, Vec3 at,
+			float yaw, Player trainer, Later later, boolean instant, IllusionVisual disguise) {
 		// Not PokemonProperties.create(): it initialises a default moveset through Cobblemon's moveset builders,
 		// a server datapack registry that is empty on a client connected to a remote/LAN server (crashed the
 		// guest's send-outs). apply() only sets the visual properties, like the Ghost entities do.
 		Pokemon pokemon = new Pokemon();
-		dto.getProperties().apply(pokemon);
+		Set<String> aspects = dto.getAspects();
+		if (disguise != null && disguise.disguised()) {
+			com.cobblemon.mod.common.api.pokemon.PokemonProperties.Companion.parse(disguise.properties()).apply(pokemon);
+			Integer battleLevel = dto.getProperties().getLevel();
+			if (battleLevel != null) {
+				pokemon.setLevel(battleLevel);
+			}
+			aspects = new HashSet<>(disguise.aspects());
+		} else {
+			dto.getProperties().apply(pokemon);
+		}
 		// The shiny model is chosen from the Pokémon's shiny flag, not only from the aspect (sent-out
 		// shinies were drawn normal).
-		pokemon.setShiny(dto.getAspects().contains("shiny"));
-		pokemon.setForcedAspects(new HashSet<>(dto.getAspects()));
+		pokemon.setShiny(aspects.contains("shiny"));
+		pokemon.setForcedAspects(new HashSet<>(aspects));
 		pokemon.updateAspects();
 		PokemonEntity entity = new PokemonEntity(level, pokemon, CobblemonEntities.POKEMON);
 		entity.setId(VISUAL_IDS.getAndDecrement()); // client-only: far from the server's ids, which it could remove
 		// The renderer reads the entity's synched ASPECTS, normally filled by Cobblemon's server delegate; a
 		// client-only entity has none, so special forms rendered as the base model (TODO-12). Same as the Ghosts.
-		entity.getEntityData().set(PokemonEntity.Companion.getASPECTS(), new HashSet<>(dto.getAspects()));
+		entity.getEntityData().set(PokemonEntity.Companion.getASPECTS(), new HashSet<>(aspects));
 		// The look's size (TODO-37), carried by an aspect; its filter and aura are read from the aspects when drawn.
-		com.mystaria.phantasmon.client.pokemon.LookAuras.applyScale(entity, com.mystaria.phantasmon.client.pokemon.PokemonLook.fromAspects(dto.getAspects()));
+		com.mystaria.phantasmon.client.pokemon.LookAuras.applyScale(entity, com.mystaria.phantasmon.client.pokemon.PokemonLook.fromAspects(aspects));
 		// Same for the label's level (default 1).
 		entity.getEntityData().set(PokemonEntity.Companion.getLABEL_LEVEL(), pokemon.getLevel());
 		entity.setNoAi(true);
@@ -448,7 +478,7 @@ public final class BattleVisuals {
 		level.addEntity(entity);
 		PhantasmonEntities.register(entity);
 
-		boolean shiny = dto.getAspects().contains("shiny");
+		boolean shiny = aspects.contains("shiny");
 		later.run(THROW_DURATION, () -> entity.setPhasingTargetId(-1));
 		later.run(SEND_OUT_DURATION, () -> {
 			if (entity.getBeamMode() == BEAM_RECALL || entity.isRemoved()) {
@@ -464,6 +494,55 @@ public final class BattleVisuals {
 			}
 		});
 		return entity;
+	}
+
+	/**
+	 * Illusion broken: the Pokémon at {@code pnx} turns into {@code real} where it stands, then cries (and its shiny
+	 * ring), as Cobblemon's {@code IllusionEffect.revert} does.
+	 */
+	private static void reveal(String pnx, BattleInitializePacket.ActiveBattlePokemonDTO real) {
+		PokemonEntity old = entities.get(pnx);
+		if (old == null || old.isRemoved()) {
+			return; // not out yet: its send-out will draw it as itself
+		}
+		ClientLevel level = Minecraft.getInstance().level;
+		if (level == null) {
+			return;
+		}
+		float yaw = old.getYRot();
+		PokemonEntity entity = sendOutEntity(level, real, old.position(), yaw, null, BattleVisuals::later, true);
+		entities.put(pnx, entity);
+		level.removeEntity(old.getId(), Entity.RemovalReason.DISCARDED);
+		BattleShowtime.onSentOut(entity, real.getUuid());
+		if (quiet) {
+			return;
+		}
+		boolean shiny = real.getAspects().contains("shiny");
+		later(REVEAL_CRY_DELAY, () -> {
+			if (entity.isRemoved()) {
+				return;
+			}
+			CobblemonPackets.dispatchLocally(new PlayPosableAnimationPacket(entity.getId(), Set.of("cry"), List.of()));
+			if (shiny) {
+				CobblemonPackets.dispatchLocally(new SpawnSnowstormEntityParticlePacket(
+						ResourceLocation.fromNamespaceAndPath("cobblemon", "shiny_ring"), entity.getId(),
+						List.of("shiny_particles", "middle"), null, List.of()));
+			}
+		});
+	}
+
+	/** Our own Pokémon's disguise under Illusion, told by the host right before the packet that sends it out. */
+	public static void illusion(IllusionVisual visual) {
+		try {
+			UUID uuid = UUID.fromString(visual.uuid());
+			if (visual.disguised()) {
+				disguises.put(uuid, visual);
+			} else {
+				disguises.remove(uuid);
+			}
+		} catch (RuntimeException ex) {
+			LOG.warn("Ignored a malformed Illusion visual", ex);
+		}
 	}
 
 	/** Starts Cobblemon's recall beam toward {@code trainer} (null: in place); the caller removes the entity after {@link #recallSeconds}. */

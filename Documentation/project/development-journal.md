@@ -2690,3 +2690,15 @@ Avant la première publication (0.2.0), le modpack a assez de touches : Phantasm
 - Publication préparée en un seul projet, fichier principal = bundle d'Events avec Phantasmon imbriqué.
 
 À valider en jeu.
+
+### 4.112 Illusion de Zoroark et boucle de Kyurem (2026-12-09)
+
+- **Illusion** : un Zoroark ou Zorua sort avec l'apparence du Pokémon choisi par Showdown (dernier non K.O. de
+  l'équipe), chez les deux joueurs, en tête comme en cours de combat, jusqu'au premier coup offensif qui la brise ;
+  le vrai Pokémon prend alors sa place et crie. `IllusionVisual`, `InitializeInstructionIllusionMixin`, gestion de
+  `BattleReplacePokemonPacket` dans `BattleVisuals` et `BattleFieldScenes`.
+- **Kyurem** : le pack CCC joue son `cry`, marqué en boucle, pour ses attaques spéciales et de statut ; Cobblemon ne
+  l'arrêtait jamais (animation rejouée sans fin). `BedrockActiveAnimationLoopMixin` l'arrête après un cycle. Même
+  défaut ailleurs dans les packs (Aegislash, Honedge, Doublade, Sandygast, Tympole...), corrigé du même coup.
+
+Validé en jeu le 2026-12-10.

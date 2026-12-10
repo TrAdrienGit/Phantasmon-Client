@@ -8,6 +8,8 @@
 		"ActionEffectTimelineMixin",
 		"ActionEffectInstructionsMixin",
 		"MoveInstructionMixin",
+		"InitializeInstructionIllusionMixin",
+		"BedrockActiveAnimationLoopMixin",
 		"InteractWheelGuiAccessor",
 		"InteractWheelGuiFactoryMixin",
 		"PokemonEntityMixin",
