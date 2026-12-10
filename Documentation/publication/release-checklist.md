@@ -143,6 +143,62 @@ Decided 2026-12-06: each repository releases what it builds; the bundle goes wit
 The Events release notes say which Phantasmon version the bundle holds, that Events alone needs Phantasmon `<P>`
 installed beside it, and that the bundle and Phantasmon alone must never be installed together.
 
+### The CurseForge text in the release notes
+
+The notes of the Events and Client releases end with the text to paste on CurseForge (2026-12-10), folded, in a block with
+a copy button. On the **Phantasmon-Events** release, the one of the main file (the bundle):
+
+````markdown
+<details>
+<summary>CurseForge file description (copy and paste)</summary>
+
+```markdown
+**Phantasmon <P> with the Events extension <E>**: <one sentence on this version>.
+
+This is the main file: install this one jar. Phantasmon alone is in the additional files. Never install both.
+
+**What's new in Phantasmon**
+- <change, as a player sees it>
+
+**What's new in Events**
+- <change, as a player sees it>
+
+**Requires:** Minecraft 1.21.1, Fabric, Fabric API, Cobblemon 1.8.1+, Cobblemon Battle Showtime <minimum>+, and the address of a Phantasmon backend.
+```
+
+</details>
+````
+
+On the **Phantasmon-Client** release, the one of the additional file (Phantasmon alone):
+
+````markdown
+<details>
+<summary>CurseForge additional file description (copy and paste)</summary>
+
+```markdown
+**Phantasmon <P> alone**, without the Events extension. Never install it together with the main file, which already contains it.
+
+**What's new**
+- <change, as a player sees it>
+
+**Requires:** Minecraft 1.21.1, Fabric, Fabric API, Cobblemon 1.8.1+, Cobblemon Battle Showtime <minimum>+, and the address of a Phantasmon backend.
+```
+
+</details>
+````
+
+The block is the whole changelog of the CurseForge file, in English, and stands on its own: what is new since the last
+version **published on CurseForge**, seen by a player, then what it requires. Nothing that only makes sense on GitHub
+(backend jar, commits, relative links), and no code block inside it.
+
+1. Create each release as a **draft** (`gh release create v<version> --draft --target <commit> --title … --notes-file …
+   <files>`): its page already holds the files and the text, but only the repositories' owner sees it, and the update
+   check ignores it.
+2. MystAria uploads the files on CurseForge, picks Markdown for the changelog and pastes each
+   block (copy button at its top right).
+3. Once CurseForge has accepted the files, publish the drafts: `gh release edit v<version> --draft=false --latest`.
+   Players are told of the new version from then on.
+
 ## Gallery to prepare
 
 In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
@@ -174,5 +230,5 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
       public.
 - [x] CurseForge: create the project, upload the bundle, then Phantasmon alone as its additional file. Reviewed before
       going public. Published: <https://www.curseforge.com/minecraft/mc-mods/phantasmon>.
-- [ ] Every later version: publish the GitHub releases (Client and Events, tag `v` + version) once CurseForge has
-      accepted the file. They are what the update check reads (D-46): players are told at once.
+- [ ] Every later version: GitHub releases as drafts (Client and Events, tag `v` + version) with the CurseForge text,
+      published once CurseForge has accepted the files: the update check reads them (D-46).
