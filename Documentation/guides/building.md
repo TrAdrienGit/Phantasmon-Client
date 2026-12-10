@@ -91,7 +91,12 @@ couleur dans le script (valeurs reprises du CSS de la maquette).
 ## 6. Intégration continue
 
 `.github/workflows/build.yml` (chaque push et pull request) : validation du wrapper Gradle, JDK **25** Microsoft,
-`./gradlew build` (compilation et tests), jars publiés en artefact.
+`./gradlew build` (compilation et tests), jars publiés en artefact. Gradle est mis en cache (`setup-gradle`).
+
+Showtime est pris sur sa branche `main` et publié en Maven local, puis le build reçoit sa version réelle
+(`-Pshowtime_version=…` lue dans son `gradle.properties`) au lieu de celle écrite ici : l'ordre des push et les
+montées de version locales faisaient échouer le build quand les deux ne concordaient pas (2026-12-06 et 08). Events
+fait de même pour Showtime et Phantasmon.
 
 ## 7. Mettre à jour une dépendance
 

@@ -19,6 +19,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
+      # Caches Gradle's downloads: a plugin repository that does not answer once no longer fails the build.
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v6
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       # Cobblemon Battle Showtime (D-37): Phantasmon compiles against it from Maven local.
@@ -30,8 +33,10 @@ jobs:
       - name: publish Cobblemon Battle Showtime to Maven local
         working-directory: Cobblemon-Battle-Showtime
         run: chmod +x ./gradlew && ./gradlew publishToMavenLocal
+      # Built against the Showtime just published, whatever version its main branch has reached: the version pinned
+      # here can be ahead of it (pushed first) or behind it (bumped by a later build).
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build -Pshowtime_version=$(grep '^version=' Cobblemon-Battle-Showtime/gradle.properties | cut -d= -f2 | tr -d '\r')
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
