@@ -36,6 +36,9 @@ public final class RewardContent {
 	public static void refresh() {
 		PhantasmonApi.get("/rewards/mine", PokemonLook.Reward[].class)
 				.thenAccept(won -> Minecraft.getInstance().execute(() -> {
+					if (!PhantasmonApi.isAuthenticated()) {
+						return; // logged out meanwhile
+					}
 					java.util.Set<String> wonIntros = new java.util.HashSet<>();
 					java.util.Set<String> wonAmbiances = new java.util.HashSet<>();
 					for (PokemonLook.Reward reward : won == null ? new PokemonLook.Reward[0] : won) {

@@ -25,7 +25,7 @@ public final class AdminSession {
 			return;
 		}
 		client.me(session.accessToken())
-				.thenAccept(me -> set(me != null && me.admin()))
+				.thenAccept(me -> set(me != null && me.admin() && session.isAuthenticated()))
 				.exceptionally(ex -> {
 					set(false);
 					return null;
@@ -46,7 +46,7 @@ public final class AdminSession {
 		if (boundClient == null || boundSession == null || !boundSession.isAuthenticated()) {
 			return;
 		}
-		boundClient.me(boundSession.accessToken()).thenAccept(me -> set(me != null && me.admin()));
+		boundClient.me(boundSession.accessToken()).thenAccept(me -> set(me != null && me.admin() && boundSession.isAuthenticated()));
 	}
 
 	public static void clear() {

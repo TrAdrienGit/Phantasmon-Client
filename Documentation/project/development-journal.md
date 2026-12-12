@@ -2734,3 +2734,17 @@ Validé en jeu le 2026-12-10.
 - Showtime : sa vérification interrogeait Modrinth, où le projet n'existe pas ; elle lit maintenant GitHub.
 
 Validé en jeu le 2026-12-10.
+
+### 4.116 Déconnexion sans quitter le monde (2026-12-10)
+
+- Demande : après « Me déconnecter », les hubs, les PNJ et les entrées Phantasmon de la roue restaient.
+- Causes : `HubBuilds.reset` oubliait les blocs sans les retirer (prévu pour la sortie du monde) ; Events ne nettoyait
+  qu'à la sortie du monde ; la roue ne regardait que l'adresse ; une session expirée n'effaçait que les jetons.
+- `PhantasmonClient.endSession` arrête tout, `PhantasmonApi.onBackendLeft` prévient les add-ons, les réponses tardives
+  sont ignorées. Les commandes sont relues, l'arbre du serveur est gardé.
+- Connexion perdue sans l'avoir voulu : 30 s de délai (`OutageTimer`), pour qu'une coupure brève ne fasse pas disparaître
+  le sol d'un hub sous les joueurs.
+- Éditeurs du jeu de trahison : fermés, sauf s'ils contiennent un travail non enregistré.
+- La copie d'un hub miroir en solo est faite de vrais blocs du monde du joueur : elle reste.
+
+Validé en jeu le 2026-12-12.

@@ -56,6 +56,33 @@ public final class PhantasmonApi {
 		return authSession != null && authSession.isAuthenticated();
 	}
 
+	/** Logged in and the live connection open: what needs another player or the backend right now can work. */
+	public static boolean isConnected() {
+		return isAuthenticated() && ghostSession != null && ghostSession.isConnected();
+	}
+
+	private static final List<Runnable> BACKEND_LEFT = new CopyOnWriteArrayList<>();
+
+	/**
+	 * Runs {@code listener} on the client thread when what comes from the backend must go while the player stays in the
+	 * world (2026-12-10): logged out ({@link #isAuthenticated()} is then false), or connection lost for 30 s (still true,
+	 * it is being retried). Leaving the world is not told here: Fabric's disconnect event is.
+	 */
+	public static void onBackendLeft(Runnable listener) {
+		BACKEND_LEFT.add(listener);
+	}
+
+	/** Phantasmon's client: tells the add-ons; one failing does not keep the others from stopping. */
+	public static void backendLeft() {
+		for (Runnable listener : BACKEND_LEFT) {
+			try {
+				listener.run();
+			} catch (RuntimeException ex) {
+				org.slf4j.LoggerFactory.getLogger(PhantasmonApi.class).warn("An add-on failed to stop with the backend session", ex);
+			}
+		}
+	}
+
 	/** The fingerprint Phantasmon gives the current server or single-player world (D-30). */
 	public static String serverFingerprint() {
 		return GhostSession.serverFingerprint();

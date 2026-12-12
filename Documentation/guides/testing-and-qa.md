@@ -59,6 +59,10 @@ Minecraft doit être extraite dans une classe testable et couverte.
 - [ ] Sans adresse de backend : **H** ne montre que Paramètres ; la touche du PC (si attribuée) affiche un message.
 - [ ] Paramètres → « Me déconnecter et effacer l'adresse » : déconnexion, champ vide, menu réduit à Paramètres ; adresse
       saisie de nouveau : le compte et les Pokémon sont là.
+- [ ] Même déconnexion debout dans un hub, avec un PNJ d'Events en vue et l'équipe Ghost affichée : constructions, noms,
+      avatars, PNJ et ambiance disparaissent aussitôt, l'équipe Cobblemon revient, la roue (R) sur un joueur n'a plus
+      d'entrée Phantasmon. Adresse saisie de nouveau : tout revient sans quitter le monde.
+- [ ] Backend arrêté plus de 30 s : même disparition ; relancé : tout revient. Moins de 30 s : les constructions restent.
 - [ ] Compte de test, Paramètres → bouton rouge : mauvais pseudo refusé ; bon pseudo : compte supprimé, adresse effacée.
       Adresse saisie de nouveau : compte vide. L'adversaire ne voit plus le replay de leur combat.
 - [ ] Version installée plus ancienne que la dernière release GitHub, adresse saisie : un seul message par lancement, en

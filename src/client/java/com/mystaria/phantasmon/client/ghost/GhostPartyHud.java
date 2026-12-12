@@ -125,7 +125,7 @@ public final class GhostPartyHud {
 			mode = HidePartyBinding.INSTANCE.getShouldHide() ? Mode.NONE : Mode.COBBLEMON;
 		}
 		mode = switch (mode) {
-			case COBBLEMON -> com.mystaria.phantasmon.client.network.BackendGate.open() ? Mode.GHOST : Mode.NONE;
+			case COBBLEMON -> session.isAuthenticated() ? Mode.GHOST : Mode.NONE;
 			case GHOST -> Mode.NONE;
 			case NONE -> Mode.COBBLEMON;
 		};
@@ -142,6 +142,17 @@ public final class GhostPartyHud {
 	public static void teamChanged() {
 		if (instance != null) {
 			instance.lastRefresh = 0;
+		}
+	}
+
+	/** Logged out of the backend, or cut off for long (2026-12-10): Cobblemon's party takes its place and keys back. */
+	public void endSession() {
+		team = new PokemonDto[SLOTS];
+		loaded = false;
+		selected = 0;
+		if (mode == Mode.GHOST) {
+			mode = Mode.COBBLEMON;
+			HidePartyBinding.INSTANCE.setShouldHide(false);
 		}
 	}
 
@@ -165,9 +176,12 @@ public final class GhostPartyHud {
 							.filter(pokemon -> pokemon.teamSlot() != null && pokemon.teamSlot() >= 1 && pokemon.teamSlot() <= SLOTS)
 							.forEach(pokemon -> slots[pokemon.teamSlot() - 1] = pokemon);
 					Minecraft.getInstance().execute(() -> {
+						refreshing = false;
+						if (!session.isAuthenticated()) {
+							return; // logged out meanwhile
+						}
 						team = slots;
 						loaded = true;
-						refreshing = false;
 						if (slots[selected] == null) {
 							shift(1);
 						}

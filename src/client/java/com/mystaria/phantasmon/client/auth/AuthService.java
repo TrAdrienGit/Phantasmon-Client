@@ -50,6 +50,14 @@ public final class AuthService {
 		this.onAuthenticated = onAuthenticated;
 	}
 
+	/** Invoked when the session could not be renewed, its tokens already cleared: everything relying on it must stop. */
+	public void setOnExpired(Runnable onExpired) {
+		this.onExpired = onExpired;
+	}
+
+	private Runnable onExpired = () -> {
+	};
+
 	public void login() {
 		if (session.isAuthenticated()) {
 			report("phantasmon.auth.already_connected");
@@ -106,12 +114,22 @@ public final class AuthService {
 		if (!session.isAuthenticated() || !session.needsRefresh()) {
 			return;
 		}
+		String renewed = session.refreshToken();
 		httpClient.post(BackendConfig.BASE_URL.resolve("/auth/refresh"),
-				new RefreshRequestDto(session.refreshToken()), AuthSessionResponseDto.class)
-				.thenAccept(response -> session.update(session.playerUuid(), session.username(), response))
+				new RefreshRequestDto(renewed), AuthSessionResponseDto.class)
+				.thenAccept(response -> {
+					// Logged out (or in elsewhere) meanwhile: this answer must not bring the old session back.
+					if (renewed != null && renewed.equals(session.refreshToken())) {
+						session.update(session.playerUuid(), session.username(), response);
+					}
+				})
 				.exceptionally(ex -> {
+					if (renewed == null || !renewed.equals(session.refreshToken())) {
+						return null;
+					}
 					session.clear();
 					report("phantasmon.auth.session_expired");
+					onExpired.run();
 					return null;
 				});
 	}

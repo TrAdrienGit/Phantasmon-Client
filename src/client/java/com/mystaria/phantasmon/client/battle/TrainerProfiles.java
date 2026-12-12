@@ -63,6 +63,11 @@ public final class TrainerProfiles {
 		}
 	}
 
+	/** Logged out: the other players' profiles are asked again on the next backend. */
+	public static void clear() {
+		KNOWN.clear();
+	}
+
 	private static void send() {
 		if (!PhantasmonApi.isAuthenticated()) {
 			return; // sent once logged in

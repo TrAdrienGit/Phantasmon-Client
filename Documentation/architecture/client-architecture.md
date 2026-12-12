@@ -82,11 +82,16 @@ ou de l'écran (`PcOpener`, `LiveTradeController`, `LiveBattleController`…). L
   nulle part sans que le joueur l'ait choisi) : sans adresse, `BASE_URL` est `null`, `BackendConfig.isSet()` est faux
   et rien ne se connecte (ni connexion automatique, ni ping, ni WebSocket) ; H ouvre la page Réglages. Depuis le
   2026-11-25, une adresse enregistrée dans Réglages sert tout de suite (`BackendConfig.use`) : la session sur l'ancien
-  backend est fermée (`PhantasmonClient.leaveBackend`) et la connexion au nouveau part aussitôt, sans redémarrer ; le
+  backend est fermée (`PhantasmonClient.endSession`) et la connexion au nouveau part aussitôt, sans redémarrer ; le
   menu H ouvert refait sa barre latérale et les pages du backend quand la session change (`refreshSession`). Sur le
   serveur Cobblemon Academy, un joueur sans adresse se voit proposer celle de la communauté
   (`network/CommunityBackend`, `gui/menu/CommunityOfferScreen`, D-44). Voir
   [`reference/configuration.md`](../reference/configuration.md).
+- **Fin de session** (2026-12-10) : `endSession` (adresse effacée ou changée, compte supprimé, session expirée) arrête tout
+  sans quitter le monde et rend les vrais blocs ; `leaveBackend` sert quand le monde est quitté. Une connexion perdue
+  depuis 30 s (`network/OutageTimer`) retire aussi ce qui est affiché (`stopShowing`), les tentatives continuent. Un add-on
+  s'y inscrit par `PhantasmonApi.onBackendLeft`. Une réponse HTTP arrivée après la déconnexion est ignorée. Ce qui
+  demande la connexion en direct (roue) teste `PhantasmonApi.isConnected`, pas seulement l'adresse.
 - **REST** : `BackendJsonClient` (Gson, `LOWER_CASE_WITH_UNDERSCORES`) : les DTO restent en camelCase. En-tête
   `Authorization: Bearer` ajouté pour les routes protégées. Une erreur structurée devient `BackendApiException`
   (dont le code est traduit, jamais affiché tel quel). `GsonUuidSanityTest` garantit qu'un `UUID` est sérialisé en

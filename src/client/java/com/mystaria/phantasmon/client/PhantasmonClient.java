@@ -41,6 +41,9 @@ public class PhantasmonClient implements ClientModInitializer {
 	private final com.mystaria.phantasmon.client.hub.HubController hub = new com.mystaria.phantasmon.client.hub.HubController(
 			hubClient, authSession, ghostSession);
 
+	/** A connection lost for 30 s: what Phantasmon shows goes until it is back. */
+	private final com.mystaria.phantasmon.client.network.OutageTimer outage = new com.mystaria.phantasmon.client.network.OutageTimer(600);
+
 	@Override
 	public void onInitializeClient() {
 		authService.setOnAuthenticated(() -> {
@@ -52,6 +55,7 @@ public class PhantasmonClient implements ClientModInitializer {
 			// Battle replays recorded while the backend was out of reach.
 			com.mystaria.phantasmon.client.replay.ReplayClient.sendPending();
 		});
+		authService.setOnExpired(() -> net.minecraft.client.Minecraft.getInstance().execute(this::endSession));
 		com.mystaria.phantasmon.client.admin.AdminSession.bind(adminClient, authSession);
 		ghostSession.setLiveTradeListener(liveTrade);
 		ghostSession.setLiveBattleListener(liveBattle);
@@ -80,10 +84,7 @@ public class PhantasmonClient implements ClientModInitializer {
 		// Another backend address saved in Settings (2026-11-25): used at once, no restart. The old backend's session
 		// ends; in a world, the login on the new one starts (and says how it went in the chat).
 		BackendConfig.setOnChange(() -> {
-			boolean switching = authSession.isAuthenticated();
-			if (switching) {
-				leaveBackend();
-			}
+			endSession();
 			if (BackendConfig.isSet() && net.minecraft.client.Minecraft.getInstance().player != null) {
 				authService.login();
 			}
@@ -93,6 +94,9 @@ public class PhantasmonClient implements ClientModInitializer {
 				com.mystaria.phantasmon.client.hub.HubBuilds.onChunkLoad(level, chunk.getPos()));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			ghostSession.onClientTick();
+			if (outage.tick(authSession.isAuthenticated(), ghostSession.isConnected())) {
+				stopShowing(); // the connection is still being retried: everything comes back with it
+			}
 			com.mystaria.phantasmon.client.gui.menu.CommunityOfferScreen.tick(client);
 			pcOpener.tick();
 			com.mystaria.phantasmon.client.battle.TrainerProfiles.tick();
@@ -164,7 +168,35 @@ public class PhantasmonClient implements ClientModInitializer {
 		PhantasmonCommands.register(authService, ghostSession, liveTrade, liveBattle);
 	}
 
-	/** Ends the session on the backend: presence, hubs, admin rights, rewards, then the tokens. */
+	/**
+	 * The session on the backend ends while the player may stay in the world (address erased or changed, account deleted,
+	 * session expired; 2026-12-10): everything Phantasmon and its add-ons show or run stops at once. Client thread.
+	 */
+	private void endSession() {
+		ghostSession.stop(); // also ends a running trade, lobby, battle or spectated battle
+		authSession.clear();
+		com.mystaria.phantasmon.client.replay.ReplayPlayer.stop();
+		com.mystaria.phantasmon.client.hub.HubPlacement.cancel();
+		com.mystaria.phantasmon.client.admin.AdminSession.clear();
+		com.mystaria.phantasmon.client.pokemon.RewardContent.clear();
+		com.mystaria.phantasmon.client.battle.TrainerProfiles.clear();
+		stopShowing();
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.screen instanceof com.mystaria.phantasmon.client.gui.PhantasmonCanvasScreen) {
+			mc.setScreen(null); // the PC and the like; the menu stays, it shows how the disconnection went
+		}
+		// The commands follow the address. The server's tree is kept: the player is still on that server.
+		com.mystaria.phantasmon.client.admin.CommandTreeRefresher.refresh();
+	}
+
+	/** What stands in the world or on the HUD goes: hubs, their avatars, the Ghost team, the add-ons' own. */
+	private void stopShowing() {
+		hub.endSession();
+		ghostPartyHud.endSession();
+		com.mystaria.phantasmon.client.api.PhantasmonApi.backendLeft();
+	}
+
+	/** World left: the session on the backend ends with it, and what was shown went with the world. */
 	private void leaveBackend() {
 		ghostSession.stop();
 		hub.reset();

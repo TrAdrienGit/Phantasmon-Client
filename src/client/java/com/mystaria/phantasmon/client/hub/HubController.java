@@ -133,7 +133,7 @@ public final class HubController implements HubListener {
 
 	/** Every client tick. */
 	public void tick() {
-		// The builds stay up even while the backend is unreachable: they only depend on the last anchor list.
+		// The builds stay up through a short connection loss: they only depend on the last anchor list (endSession).
 		builds.tick();
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
@@ -438,6 +438,20 @@ public final class HubController implements HubListener {
 		members.clear();
 		avatars.clear();
 		lastSentState = null;
+	}
+
+	/**
+	 * Logged out of the backend, or cut off from it for long, the player still in the world (2026-12-10): hubs, avatars
+	 * and builds go. Once connected again, {@link #tick} lists the anchors anew.
+	 */
+	public void endSession() {
+		onConnectionLost();
+		rejoinAnchorUuid = null;
+		leftByHand = false;
+		anchors = List.of();
+		anchorsKey = null; // an answer still on its way is dropped (refreshAnchors)
+		hubs = List.of();
+		builds.clear();
 	}
 
 	/** Leaving the world: forget everything about this server. */

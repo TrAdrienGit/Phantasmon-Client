@@ -250,6 +250,11 @@ public final class HubBuilds {
 		sync();
 	}
 
+	/** The session on the backend ended, the world is still there: every client-only block gives way to the real one. */
+	public void clear() {
+		setAnchors(List.of());
+	}
+
 	/** World left: the blocks went with it. */
 	public void reset() {
 		forgetWorld();
