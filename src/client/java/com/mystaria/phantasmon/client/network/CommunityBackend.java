@@ -12,7 +12,8 @@ public final class CommunityBackend {
 
 	/** The server saved by the Cobblemon Academy modpack. */
 	static final String SERVER = "play.cobblemon.academy";
-	public static final URI URL = URI.create("https://server-linux.tail192969.ts.net");
+	/** The production backend (since 2026-12-12; before, the dev server's Tailscale Funnel address). */
+	public static final URI URL = URI.create("https://phantasmon.duckdns.org");
 
 	private CommunityBackend() {
 	}
