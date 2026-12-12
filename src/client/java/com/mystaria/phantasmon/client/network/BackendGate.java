@@ -26,7 +26,7 @@ public final class BackendGate {
 		}
 		var player = Minecraft.getInstance().player;
 		if (player != null) {
-			player.displayClientMessage(Component.translatable("phantasmon.no_backend").withStyle(ChatFormatting.GOLD), false);
+			player.displayClientMessage(Component.translatable("phantasmon.no_backend", com.mystaria.phantasmon.client.PhantasmonKeybinds.menuKey()).withStyle(ChatFormatting.GOLD), false);
 		}
 		return false;
 	}

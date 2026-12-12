@@ -57,6 +57,8 @@ Minecraft doit être extraite dans une classe testable et couverte.
 ### Menu Phantasmon et replays
 
 - [ ] Sans adresse de backend : **H** ne montre que Paramètres ; la touche du PC (si attribuée) affiche un message.
+- [ ] Ce message nomme la touche du menu telle qu'attribuée ; sans touche attribuée, il le dit et renvoie à
+      *Options → Commandes → Associations de touches*.
 - [ ] Paramètres → « Me déconnecter et effacer l'adresse » : déconnexion, champ vide, menu réduit à Paramètres ; adresse
       saisie de nouveau : le compte et les Pokémon sont là.
 - [ ] Même déconnexion debout dans un hub, avec un PNJ d'Events en vue et l'équipe Ghost affichée : constructions, noms,

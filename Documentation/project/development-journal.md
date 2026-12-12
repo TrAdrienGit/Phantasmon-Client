@@ -2748,3 +2748,11 @@ Validé en jeu le 2026-12-10.
 - La copie d'un hub miroir en solo est faite de vrais blocs du monde du joueur : elle reste.
 
 Validé en jeu le 2026-12-12.
+
+### 4.117 La touche du menu dans les messages (2026-12-12)
+
+- Les messages qui renvoient au menu Phantasmon (adresse du backend manquante, hub inconnu) nomment la touche choisie par
+  le joueur (`PhantasmonKeybinds.menuKey`), ou disent qu'aucune n'est attribuée et où en choisir une.
+- Les messages d'erreur du backend sur les hubs ne nomment plus de touche : « la page Hubs du menu Phantasmon ».
+
+Validé en jeu le 2026-12-12.

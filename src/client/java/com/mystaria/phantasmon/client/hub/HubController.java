@@ -693,7 +693,7 @@ public final class HubController implements HubListener {
 		list.thenAccept(all -> onClientThread(() -> {
 			HubDto hub = all.stream().filter(candidate -> candidate.name().equalsIgnoreCase(wanted)).findFirst().orElse(null);
 			if (hub == null) {
-				chat(Component.translatable("phantasmon.hub.unknown", wanted).withStyle(ChatFormatting.RED));
+				chat(Component.translatable("phantasmon.hub.unknown", wanted, com.mystaria.phantasmon.client.PhantasmonKeybinds.menuKey()).withStyle(ChatFormatting.RED));
 				return;
 			}
 			action.accept(hub);

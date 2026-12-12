@@ -36,6 +36,17 @@ public final class PhantasmonKeybinds {
 	private static final KeyMapping OPEN_HUB_MANAGER = new KeyMapping("key.phantasmon.hub_manager", GLFW.GLFW_KEY_H, CATEGORY);
 	// The replay menu has no key since 2026-12-06: it opens from the Phantasmon menu's Replays tab.
 
+	/**
+	 * The menu's key as the player bound it, for a message that sends them to the menu (2026-12-12): « touche H », or that
+	 * none is bound and where to bind one.
+	 */
+	public static net.minecraft.network.chat.Component menuKey() {
+		if (OPEN_HUB_MANAGER.isUnbound()) {
+			return net.minecraft.network.chat.Component.translatable("phantasmon.key.menu_unbound");
+		}
+		return net.minecraft.network.chat.Component.translatable("phantasmon.key.menu", OPEN_HUB_MANAGER.getTranslatedKeyMessage());
+	}
+
 	private PhantasmonKeybinds() {
 	}
 

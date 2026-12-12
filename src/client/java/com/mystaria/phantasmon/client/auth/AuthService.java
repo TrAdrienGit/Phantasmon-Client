@@ -64,7 +64,7 @@ public final class AuthService {
 			return;
 		}
 		if (!BackendConfig.isSet()) {
-			report("phantasmon.auth.no_backend");
+			report("phantasmon.auth.no_backend", com.mystaria.phantasmon.client.PhantasmonKeybinds.menuKey());
 			return;
 		}
 
