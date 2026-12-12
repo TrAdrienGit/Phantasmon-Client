@@ -110,7 +110,8 @@ droite de l'écran de combat passent à la musique suivante, basculent caméra c
 **Nouvelles Méga-Évolutions** (Légendes Z-A / Champions, D-42) : 49 formes, dont Méga-Mélodelfe, Méga-Dracolosse,
 Méga-Raichu X/Y et Méga-Absol Z. Donnez sa Méga-Gemme au Pokémon dans l'éditeur (elle s'importe aussi d'un set
 Showdown) ; elles ne marchent que dans les combats Phantasmon, en format « Libre » ou Champions. Pour voir leurs modèles, activez
-le pack de ressources « Phantasmon Megas » (sans lui, le Pokémon garde son modèle normal ; Heatran, Darkrai,
+le pack de ressources « Phantasmon Additional Resources », sur la page de téléchargement (il apporte aussi les musiques du
+hall et remplace « Phantasmon Megas » et « Phantasmon Resource Pack » ; sans lui, le Pokémon garde son modèle normal ; Heatran, Darkrai,
 Zeraora, Tatsugiri, Magearna et Zygarde n'ont pas encore de modèle).
 
 **Formats Champions** (Champions OU, Champions UU, Champions National Dex) : les équipes suivent les règles de

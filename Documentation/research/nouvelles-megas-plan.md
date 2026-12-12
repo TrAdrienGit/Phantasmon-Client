@@ -96,6 +96,8 @@ Une future version d'Academy (ou de Cobblemon, ou de CCC) apportera sans doute c
 - Le nom de l'aspect se décide à un seul endroit (`FormeChangeVisual.megaAspect`) : si Academy choisit d'autres noms,
   on ne change que là.
 - Le pack « Phantasmon Megas » est à part : il suffira de le retirer si Academy/CCC fournit ses propres modèles.
+  (2026-12-13 : il est fusionné avec les musiques du hall dans « Phantasmon Additional Resources » ; retirer les modèles
+  revient à retirer son dossier `assets/cobblemon/`.)
 - Une gemme qui deviendrait un vrai objet Minecraft est déjà reconnue par son nom (comme les anciennes gemmes).
 
 ## Organisation du développement

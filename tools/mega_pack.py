@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the "Phantasmon Megas" resource pack from Mega Showdown assets.
+"""Build the Mega models of "Phantasmon Additional Resources" from Mega Showdown assets.
 
 Takes ONLY the new Mega Evolutions (Legends Z-A / Champions) from the Mega
 Showdown mod at a pinned commit: resolvers, posers, models, animations and
@@ -10,11 +10,13 @@ and never replace one of their files.
 Usage:
     python tools/mega_pack.py              # folder pack at build/phantasmon-megas/
     python tools/mega_pack.py --zip        # also build/phantasmon-megas.zip
-    python tools/mega_pack.py --install    # copy into the game instance
+    python tools/mega_pack.py --install    # put them into the instance's "Phantasmon Additional Resources"
     python tools/mega_pack.py --no-conflict-check
 
 Standard library only; downloads use `gh api` (tree) and raw.githubusercontent.com.
 The pack is CC BY-NC-SA 4.0 material: never publish it on Modrinth/CurseForge.
+Since 2026-12-13 the models live in "Phantasmon Additional Resources" with the lobby music (no more separate
+"Phantasmon Megas" pack): --install replaces only its assets/cobblemon/, CREDITS.txt and LICENSE.md.
 """
 import argparse
 import glob
@@ -41,7 +43,9 @@ OUT = os.path.join(BUILD, "phantasmon-megas")
 OUT_ZIP = os.path.join(BUILD, "phantasmon-megas.zip")
 INSTANCE_PACKS = os.environ.get("PHANTASMON_RESOURCEPACKS") or os.path.expanduser(
     "~/Minecraft/Phantasmon/resourcepacks")
-INSTALL_NAME = "Phantasmon Megas"
+INSTALL_NAME = "Phantasmon Additional Resources"
+# What --install owns in that pack; the rest (lobby music, pack.mcmeta, README) is left as it is.
+INSTALLED = ("assets/cobblemon", "CREDITS.txt", "LICENSE.md")
 
 # Distinct, high order: our variations come after everything else, and they
 # only match when the mega aspect is present.
@@ -587,7 +591,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--zip", action="store_true", help="also write build/phantasmon-megas.zip")
     ap.add_argument("--install", action="store_true",
-                    help=f"copy the pack folder into {INSTANCE_PACKS}/{INSTALL_NAME}")
+                    help=f"put the models into {INSTANCE_PACKS}/{INSTALL_NAME}")
     ap.add_argument("--no-conflict-check", action="store_true")
     args = ap.parse_args()
 
@@ -631,10 +635,19 @@ def main():
         print(f"\nWrote {OUT_ZIP}")
     if args.install:
         dest = os.path.join(INSTANCE_PACKS, INSTALL_NAME)
-        if os.path.isdir(dest):
-            shutil.rmtree(dest)
-        shutil.copytree(OUT, dest)
-        print(f"\nInstalled into {dest}")
+        if not os.path.isdir(dest):
+            sys.exit(f"{dest} is missing: it holds the lobby music too, create it first")
+        for rel in INSTALLED:
+            target, source = os.path.join(dest, rel), os.path.join(OUT, rel)
+            if os.path.isdir(target):
+                shutil.rmtree(target)
+            elif os.path.exists(target):
+                os.remove(target)
+            if os.path.isdir(source):
+                shutil.copytree(source, target)
+            else:
+                shutil.copy2(source, target)
+        print(f"\nInstalled the models into {dest}")
 
 
 if __name__ == "__main__":

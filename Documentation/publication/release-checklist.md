@@ -26,7 +26,7 @@ hosting guide linked from the page: `Phantasmon-Backend/Documentation/guides/sel
 | Channel | **Beta**. |
 | Order | Cobblemon Battle Showtime first (1.7.39 or later, as `fabric.mod.json` requires; in its current version), then Phantasmon. |
 | Events content (2026-11-18) | League logo, Unown glyphs, type symbols, `ai/smogon_sets.json`, `ai/reborn_moves.json`: checked by the author, fine to publish. Pokémon Reborn credited in the description, Events' `NOTICE` and `fabric.mod.json`; its texts and graphics stay out of the jar. The betrayal game ships, presented as in development. |
-| « Phantasmon Megas » model pack | Never published (Mega Showdown models, CC BY-NC-SA, D-42). The page says the new Megas keep their normal model. |
+| « Phantasmon Additional Resources » pack (lobby music and Mega models, one pack since 2026-12-13) | Never on Modrinth / CurseForge (Mega Showdown models, CC BY-NC-SA, D-42): shared only on the community cloud and download page. The page says the new Megas keep their normal model without it. |
 
 ## Fields to fill in
 
