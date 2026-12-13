@@ -178,7 +178,9 @@ Music » (modèle dans `resourcepack-template/` du dépôt `Cobblemon-Battle-Sho
 marche toujours. Les morceaux décochés sont lus dans `config/phantasmon-music.json` puis enregistrés dans
 `config/cobblemon_battle_showtime-music.json`. Elles sont tirées au hasard ; F3 + T recharge après un ajout. La page **Musiques** du menu H, le bouton **♪ Musiques** du lobby, la
 musique du menu de Showtime (sans touche par défaut : à attribuer dans Options → Commandes) ou Mod Menu → Phantasmon →
-Configurer ouvrent le menu des musiques, qui permet de décocher les morceaux qu'on ne veut pas entendre et d'écouter chacun.
+Configurer ouvrent le menu des musiques, qui permet de décocher les morceaux qu'on ne veut pas entendre et d'écouter chacun. Les morceaux y sont rangés par jeu :
+chaque jeu a son séparateur, avec son nom complet, le nombre de morceaux actifs, un interrupteur pour tous ses morceaux et
+une flèche pour le replier ; les jeux repliés le restent d'une partie à l'autre.
 
 **Regarder un combat** : visez un joueur en combat Ghost (ou son avatar dans le Global Hub), **R** → « Regarder le
 combat Ghost ». L'écran de combat de Cobblemon s'ouvre en mode spectateur et les Pokémon apparaissent devant les deux

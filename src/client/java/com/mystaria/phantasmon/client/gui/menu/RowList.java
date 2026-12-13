@@ -21,7 +21,7 @@ final class RowList {
 	static final int PITCH = 20;
 	private static final int BAR_W = 5;
 
-	enum Style { NOTE, HEADER, SELECT, SWITCH, BUTTONS, FIELD, ITEM }
+	enum Style { NOTE, HEADER, SELECT, SWITCH, BUTTONS, FIELD, ITEM, GROUP }
 
 	/** A button of a {@link Style#BUTTONS} row. */
 	record Button(Component label, boolean primary, boolean danger, Runnable action) {
@@ -80,6 +80,14 @@ final class RowList {
 
 	void toggle(Component text, boolean on, Runnable click, Runnable side, Component sideText, Runnable star, boolean starred) {
 		rows.add(new Row(Style.SWITCH, text, on, click, side, sideText, star, starred, null, null));
+	}
+
+	/**
+	 * A foldable separator heading the rows below it (the music list's games, 2026-12-13): {@code fold} runs on the bar,
+	 * {@code switchAll} on its switch ({@code on}: all its rows on); {@code count} is shown before the switch.
+	 */
+	void group(Component text, Component count, boolean open, boolean on, Runnable fold, Runnable switchAll) {
+		rows.add(new Row(Style.GROUP, text, on, fold, switchAll, count, null, open, null, null));
 	}
 
 	void buttons(Button... buttons) {
@@ -198,6 +206,17 @@ final class RowList {
 						}
 					}
 				}
+				case GROUP -> {
+					// A raised bar rather than a sunken row: it heads the rows below it. starred = open.
+					boolean hovered = MenuUi.inside(mouseX, mouseY, x, rowTop, w, ROW_H);
+					g.fillGradient(x, rowTop, x + w, rowTop + ROW_H, hovered ? c.light() : c.edge(), hovered ? c.edge() : c.raised());
+					MenuUi.raised(g, x, rowTop, x + w, rowTop + ROW_H);
+					g.fill(x, rowTop, x + 3, rowTop + ROW_H, c.accent());
+					MenuUi.text(g, Component.literal(row.starred() ? "▼" : "▶"), x + 8, rowTop + 5, 10, c.accent());
+					MenuUi.toggle(g, x + w - 26, rowTop + 3, row.on());
+					MenuUi.centered(g, row.sideText(), x + w - 48, rowTop + 5, 36, c.muted());
+					MenuUi.text(g, row.text().copy().withStyle(s -> s.withBold(true)), x + 20, rowTop + 5, w - 90, c.white());
+				}
 				case ITEM -> {
 					boolean hovered = MenuUi.inside(mouseX, mouseY, x, rowTop, w, ROW_H);
 					MenuUi.row(g, x, rowTop, w, ROW_H, hovered);
@@ -265,6 +284,7 @@ final class RowList {
 					focused = row.field();
 					return true;
 				}
+				case GROUP -> action = MenuUi.inside(mouseX, mouseY, x + w - 28, rowTop, 28, ROW_H) ? row.side() : row.click();
 				case ITEM -> {
 					if (MenuUi.inside(mouseX, mouseY, x + w - 22, rowTop, 18, ROW_H)) {
 						action = row.side();

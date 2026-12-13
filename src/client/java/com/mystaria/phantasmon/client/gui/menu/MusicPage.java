@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import com.mystaria.showtime.audio.BattleMusic;
+import com.mystaria.showtime.audio.MusicGroups;
 import com.mystaria.showtime.audio.MusicSettings;
 
 /**
@@ -94,8 +95,29 @@ final class MusicPage implements MenuPage {
 			MusicSettings.setEnabled(files, false);
 			rebuild();
 		}));
+		// One foldable separator per game (2026-12-13), as in Showtime's menu; the fold is remembered.
+		for (MusicGroups.Group<ResourceLocation> group : BattleMusic.groups(files)) {
+			List<ResourceLocation> tracks = group.items();
+			boolean open = !MusicSettings.collapsed(group.id());
+			long on = tracks.stream().filter(MusicSettings::enabled).count();
+			list.group(BattleMusic.gameName(group.id()), Component.translatable(KEY + "music.group.count", on, tracks.size()), open,
+					on == tracks.size(), () -> {
+						MusicSettings.setCollapsed(group.id(), open);
+						rebuild();
+						list.layout(x, rowsY(), right, bottom); // folding shortens the list: keep the scroll in it
+					}, () -> {
+						MusicSettings.setEnabled(tracks, on != tracks.size());
+						rebuild();
+					});
+			if (open) {
+				tracks(tracks);
+			}
+		}
+	}
+
+	private void tracks(List<ResourceLocation> files) {
 		for (ResourceLocation file : files) {
-			list.toggle(Component.literal(BattleMusic.title(file)), MusicSettings.enabled(file), () -> {
+			list.toggle(Component.literal(BattleMusic.trackTitle(file)), MusicSettings.enabled(file), () -> {
 				MusicSettings.setEnabled(file, !MusicSettings.enabled(file));
 				rebuild();
 			}, () -> {
