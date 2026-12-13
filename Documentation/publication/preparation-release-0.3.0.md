@@ -12,7 +12,7 @@ journaux git (`git log v1.7.95..` et `git log v0.2.0..` dans chaque dépôt).
 | # | Point | Dépôt | État |
 |---|---|---|---|
 | 1 | BUG-14 : test des dates de tournoi instable | Events (backend) | fait (10 passages sur 10) |
-| 2 | BUG-7 : test du lobby qui attend 20 formats | Backend | à faire |
+| 2 | BUG-7 : test du lobby qui attend 20 formats | Backend (+ Events) | fait, à déployer |
 | 3 | BUG-15 : hub miroir pas réabonné après une coupure | Events | à faire |
 | 4 | « Aucune ambiance » coupe l'ambiance d'un combat vu de loin | Showtime | à faire |
 | 5 | Deux correctifs de performance | Showtime | à faire |

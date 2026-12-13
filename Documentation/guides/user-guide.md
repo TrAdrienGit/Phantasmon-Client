@@ -119,7 +119,7 @@ Pokémon Champions (Pokémon, objets, attaques et talents disponibles dans ce je
 fois, pas de Téracristallisation). Le combat lui-même reste celui de la Gen 9 : vos EV comptent comme d'habitude,
 pas de points de stats à la Champions.
 
-**Fenêtre des formats** : 53 formats Showdown compatibles avec le moteur, en quatre colonnes — **Simple**, **Double**,
+**Fenêtre des formats** : 52 formats Showdown compatibles avec le moteur, en quatre colonnes — **Simple**, **Double**,
 **Aléatoire**, **Autres** (Libre et les « Other Metagames » : AAA, STABmons, Monoletter, Balanced Hackmons, Monocolor,
 NFE…). Chaque colonne est rangée en sous-groupes (National Dex d'abord, puis Gen 9, puis Champions ; les
 aléatoires en Simple / Double), du plus joué au moins joué. Chaque carte montre ses
@@ -163,7 +163,7 @@ cachée (« ? »). Rechoisir un format aléatoire génère une nouvelle équipe.
 
 **Battle Stadium Singles** (BSS Reg I, Champions BSS) : 6 montrés, **3 choisis** dans l'ordre (le 1 commence), niveau 50.
 
-**Combat double** (Doubles OU, Doubles Ubers, Doubles UU, National Dex Doubles, Champions Doubles, VGC…, colonne
+**Combat double** (Doubles OU, Doubles Ubers, Doubles UU, National Dex Doubles, Champions Doubles OU, VGC…, colonne
 Double) : deux Pokémon par côté. Dans l'écran de préparation, cliquez vos Pokémon **dans l'ordre** :
 le 1 commence à gauche, le 2 à droite, les suivants attendent sur le banc dans cet ordre ; recliquer un Pokémon le
 retire (les suivants remontent). Ceux que vous ne choisissez pas suivent dans l'ordre de l'équipe. **Champions VGC**
