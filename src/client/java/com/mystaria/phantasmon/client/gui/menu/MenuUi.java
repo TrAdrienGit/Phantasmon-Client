@@ -128,6 +128,11 @@ public final class MenuUi {
 
 	/** A window's header bar: gradient, hatching on the right, accent line below, a small gem before the title. */
 	public static void header(GuiGraphics g, int left, int top, int right, int height) {
+		header(g, left, top, right, height, true);
+	}
+
+	/** {@code gem} false: no gem, the window draws its own emblem there (the Phantasmon menu's icon). */
+	public static void header(GuiGraphics g, int left, int top, int right, int height, boolean gem) {
 		Palette c = p();
 		int bottom = top + height;
 		g.fillGradient(left, top, right, bottom, c.edge(), c.raised());
@@ -140,8 +145,25 @@ public final class MenuUi {
 		}
 		g.fill(left, bottom - 2, right, bottom - 1, c.black());
 		g.fillGradient(left, bottom - 1, right, bottom, c.accent(), c.accentDim());
-		g.fill(left + 9, top + 8, left + 16, top + 15, c.black());
-		g.fillGradient(left + 10, top + 9, left + 15, top + 14, c.accentHot(), c.accentDim());
+		if (gem) {
+			g.fill(left + 9, top + 8, left + 16, top + 15, c.black());
+			g.fillGradient(left + 10, top + 9, left + 15, top + 14, c.accentHot(), c.accentDim());
+		}
+	}
+
+	/**
+	 * A texture drawn at {@code size}×{@code size}, multiplied by {@code tint} (white: as is). Flushes the pending
+	 * fills and texts first, so code order stays draw order.
+	 */
+	public static void icon(GuiGraphics g, net.minecraft.resources.ResourceLocation texture, int x, int y, int size, int tint) {
+		g.flush();
+		com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+		com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+		com.mojang.blaze3d.systems.RenderSystem.setShaderColor(((tint >> 16) & 0xFF) / 255f, ((tint >> 8) & 0xFF) / 255f,
+				(tint & 0xFF) / 255f, 1f);
+		g.blit(texture, x, y, size, size, 0f, 0f, 1, 1, 1, 1);
+		com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+		com.mojang.blaze3d.systems.RenderSystem.disableBlend();
 	}
 
 	/** A page title with its accent underline. */

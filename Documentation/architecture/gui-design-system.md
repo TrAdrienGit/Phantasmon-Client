@@ -158,6 +158,10 @@ Refonte des menus au niveau du menu de Cobblemon Battle Showtime (référence de
   et la musique du menu de Showtime (Musiques, `ShowtimeBridge`). Hors connexion au backend : pas de pages Replays ni
   Hubs ; sans adresse de backend, Paramètres seuls (`BackendGate`). L'onglet **Replays** n'a pas de page : il ouvre
   `PhantasmonReplayScreen` avec le menu pour parent (Échap y revient, H ou la croix ferment les deux).
+  Depuis le 2026-12-13, l'en-tête montre la Poké Ball de l'icône du mod (`textures/gui/menu/phantasmon.png`,
+  découpée à la main sans le texte de l'icône) et « Phantasmon · Menu principal ». Chaque onglet a une icône 16 × 16
+  dans le tiers gauche (`textures/gui/menu/<catégorie>.png`, dessinées par `tools/menu_icons.py`, blanches, teintées
+  par `MenuUi.icon` : blanc si choisi, gris sinon) ; un libellé trop long passe sur deux lignes à sa taille normale.
 - `RowList` : liste à lignes de Showtime (note, sous-titre, choix, interrupteur avec écoute et étoile, rangée de
   boutons, champ texte), défilement à la molette ou à la barre.
 - `MenuDialog` : fenêtre de saisie ou de confirmation (rouge si destructive), Tab / Entrée / Échap.
@@ -182,7 +186,7 @@ Refonte des menus au niveau du menu de Cobblemon Battle Showtime (référence de
   (Events : le maître du jeu de trahison). Ordre depuis le 2026-12-06 : Replays (ouvre l'écran des replays), Hubs,
   pages `MAIN`, Musique, pages `TOOLS`, Récompenses et Admins (admins), Réglages ; la page implémente `MenuPage`
   (publique), dessine avec `MenuUi` (publics aussi : `width`, `paragraph` pour un texte qui passe à la ligne) et reçoit un `MenuHost` (ligne d'état,
-  confirmation, petit formulaire). `MenuPage.wide()` agrandit le menu à 640 × 360. `PhantasmonApi.openMenu(id)`
+  confirmation, petit formulaire). Le champ facultatif `icon` de `MenuPageEntry` (2026-12-13) donne l'icône de l'onglet, une texture 16 × 16 dessinée comme celles de Phantasmon (Events : `tournaments.png`, `trahison.png`). `MenuPage.wide()` agrandit le menu à 640 × 360. `PhantasmonApi.openMenu(id)`
   ouvre le menu sur une page ; `PhantasmonApi.drawPlayerHead` dessine la tête d'un joueur (skin du serveur, sinon
   Mojang, gardé pour la session).
 - **Admin** : puces d'onglets « Hubs », ceux des add-ons (`PhantasmonApi.registerHubManagerTab`, interface

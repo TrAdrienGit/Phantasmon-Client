@@ -566,7 +566,7 @@
   "phantasmon.settings.save_failed": "Impossible d'écrire config/phantasmon.json.",
   "phantasmon.settings.saved_same": "Enregistré : c'est déjà l'adresse utilisée.",
   "phantasmon.settings.saved_applied": "Enregistré et utilisé : connexion à ce backend en cours (voir le chat).",
-  "phantasmon.menu.title": "Phantasmon",
+  "phantasmon.menu.title": "Phantasmon · Menu principal",
   "phantasmon.no_backend": "Phantasmon : renseigne d'abord l'adresse du backend de ta communauté dans le menu Phantasmon (%s), page Paramètres.",
   "phantasmon.key.menu": "touche %s",
   "phantasmon.key.menu_unbound": "aucune touche attribuée : choisis-en une dans Options → Commandes → Associations de touches → Phantasmon",

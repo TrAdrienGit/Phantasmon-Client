@@ -244,9 +244,18 @@ public final class PhantasmonApi {
 	 * A page an add-on adds to the Phantasmon menu (Phantasmon Events: Tournaments): its sidebar {@code id} and
 	 * {@code title}, whether it shows now ({@code visible}, asked each time the menu opens), and the page itself, made
 	 * once per menu with the menu's {@link MenuHost}. Draw it with {@link com.mystaria.phantasmon.client.gui.menu.MenuUi}.
+	 * {@code icon} (2026-12-13, may be null): the tab's 16×16 texture, drawn white with grey shading like Phantasmon's
+	 * own ({@code phantasmon:textures/gui/menu/}); the menu tints it.
 	 */
 	public record MenuPageEntry(String id, Component title, java.util.function.BooleanSupplier visible,
-			java.util.function.Function<MenuHost, com.mystaria.phantasmon.client.gui.menu.MenuPage> factory) {
+			java.util.function.Function<MenuHost, com.mystaria.phantasmon.client.gui.menu.MenuPage> factory,
+			net.minecraft.resources.ResourceLocation icon) {
+
+		/** An entry without an icon (the form before 2026-12-13). */
+		public MenuPageEntry(String id, Component title, java.util.function.BooleanSupplier visible,
+				java.util.function.Function<MenuHost, com.mystaria.phantasmon.client.gui.menu.MenuPage> factory) {
+			this(id, title, visible, factory, null);
+		}
 	}
 
 	/**

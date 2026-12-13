@@ -8,6 +8,7 @@ import com.cobblemon.mod.common.client.gui.ExitButton;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 import com.mystaria.phantasmon.client.admin.AdminSession;
 import com.mystaria.phantasmon.client.auth.AuthSession;
@@ -29,6 +30,9 @@ public final class PhantasmonMenuScreen extends Screen {
 	private static final int SIDEBAR_W = 92;
 	private static final int NAV_H = 24;
 	private static final int STATUS_H = 14;
+	/** A tab's icon column, a third of the sidebar (2026-12-13); the label takes the rest. */
+	private static final int ICON_ZONE = SIDEBAR_W / 3;
+	private static final ResourceLocation EMBLEM = ResourceLocation.fromNamespaceAndPath("phantasmon", "textures/gui/menu/phantasmon.png");
 
 	/** What the Hubs page needs; null outside a world (Mod Menu from the title screen): no Hubs page then. */
 	public record HubAccess(HubClient client, AuthSession session, HubController controller) {
@@ -293,7 +297,7 @@ public final class PhantasmonMenuScreen extends Screen {
 		int contentTop = top + HEADER_H;
 		g.fill(left + SIDEBAR_W, contentTop, right, bottom, c.dark());
 		MenuUi.dots(g, left + SIDEBAR_W, contentTop, right, bottom);
-		MenuUi.header(g, left, top, right, HEADER_H);
+		MenuUi.header(g, left, top, right, HEADER_H, false);
 		g.fillGradient(left, contentTop, left + SIDEBAR_W, bottom, c.panel(), c.dark());
 		g.fill(left + SIDEBAR_W - 1, contentTop, left + SIDEBAR_W, bottom, c.black());
 		g.fill(left + SIDEBAR_W, contentTop, left + SIDEBAR_W + 1, bottom, c.raised());
@@ -307,7 +311,8 @@ public final class PhantasmonMenuScreen extends Screen {
 		int mx = modal ? -1 : mouseX;
 		int my = modal ? -1 : mouseY;
 		super.render(g, mx, my, partialTick);
-		MenuUi.text(g, title.copy().withStyle(s -> s.withBold(true)), left + 21, top + 7, right - left - 150, c.white());
+		MenuUi.icon(g, EMBLEM, left + 6, top + 4, 16, 0xFFFFFF);
+		MenuUi.text(g, title.copy().withStyle(s -> s.withBold(true)), left + 28, top + 7, right - left - 157, c.white());
 		navigation(g, mx, my);
 		layoutPage();
 		MenuUi.title(g, page().title(), contentX(), top + HEADER_H + 7, right - 10);
@@ -322,6 +327,15 @@ public final class PhantasmonMenuScreen extends Screen {
 			dialog.render(g, width, height, mouseX, mouseY);
 			g.pose().popPose();
 		}
+	}
+
+	/** A tab's icon: Phantasmon's own, or the one an add-on gave its page (none: an empty column). */
+	private static ResourceLocation icon(Nav each) {
+		if (each.addon() != null) {
+			return each.addon().icon();
+		}
+		return ResourceLocation.fromNamespaceAndPath("phantasmon",
+				"textures/gui/menu/" + each.builtIn().name().toLowerCase(java.util.Locale.ROOT) + ".png");
 	}
 
 	private Component categoryName(Nav each) {
@@ -402,8 +416,20 @@ public final class PhantasmonMenuScreen extends Screen {
 				MenuUi.raised(g, left + 1, y, left + SIDEBAR_W - 1, y + NAV_H);
 			}
 			g.fill(left + 1, y + NAV_H, left + SIDEBAR_W - 1, y + NAV_H + 1, c.black());
-			g.fill(left + 9, y + 10, left + 13, y + 14, selected ? c.white() : c.edge());
-			MenuUi.text(g, categoryName(categories.get(i)), left + 17, y + 8, SIDEBAR_W - 26, selected ? c.white() : c.muted());
+			ResourceLocation icon = icon(categories.get(i));
+			if (icon != null) {
+				MenuUi.icon(g, icon, left + 2 + (ICON_ZONE - 16) / 2, y + 4, 16, selected ? c.white() : c.muted());
+			}
+			// A label too long for one line goes on two at its full size (2026-12-13: shrunk, it could not be read).
+			Component name = categoryName(categories.get(i));
+			int textX = left + ICON_ZONE + 2;
+			int textW = SIDEBAR_W - 8 - (ICON_ZONE + 2);
+			int color = selected ? c.white() : c.muted();
+			if (MenuUi.paragraphHeight(name, textW) > 10) {
+				MenuUi.paragraph(g, name, textX, y + 3, textW, color);
+			} else {
+				MenuUi.text(g, name, textX, y + 8, textW, color);
+			}
 		}
 	}
 
