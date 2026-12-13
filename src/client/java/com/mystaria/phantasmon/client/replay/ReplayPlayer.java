@@ -735,7 +735,9 @@ public final class ReplayPlayer {
 
 	private void clear() {
 		var battle = CobblemonClient.INSTANCE.getBattle();
-		if (cobblemonId != null && battle != null && cobblemonId.equals(battle.getBattleId())) {
+		// Also when Cobblemon already dropped the battle (2026-12-13): the end packet is what tells Showtime to take the
+		// battle's ambiance down and give the hidden blocks back; without it they stayed until the next replay.
+		if (cobblemonId != null && (battle == null || cobblemonId.equals(battle.getBattleId()))) {
 			CobblemonPackets.dispatchLocally(new BattleEndPacket());
 		}
 		// Cobblemon drops its battle at the end but leaves its screen open, empty (the recording's own end, 2026-11-30).
