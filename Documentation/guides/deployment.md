@@ -32,8 +32,8 @@ contient des chemins propres à la machine de développement) : il n'existe que 
 
 | Machine | Compte | Instance | Rôle |
 |---|---|---|---|
-| Développement (`192.0.2.10` sur Tailscale) | `MystAria_` | Cobblemon Academy 2.0 - MystAria_ | Premier client |
-| Développement | `TestPlayer2` | Cobblemon Academy 2.0 - TestPlayer2 | Second client |
+| Développement (`192.0.2.10` sur Tailscale) | `MystAria_` | Phantasmon - MystAria_ (Prism Launcher) | Premier client |
+| Développement | second compte de test | seconde instance `Phantasmon - …` (Prism Launcher) | Second client, lancé en même temps |
 | Serveur Ubuntu (`192.0.2.20`) | — | — | Backend + PostgreSQL (`guides/deploying-ubuntu.md` du dépôt Backend), et notre serveur Minecraft Cobblemon Academy (port 25565) où jouent les deux clients |
 
 Les deux clients doivent viser **le même backend** (celui du serveur Ubuntu) : `backend_url` de
