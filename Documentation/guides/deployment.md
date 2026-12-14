@@ -1,15 +1,15 @@
 # Déployer pour les tests
 
-> Le mod n'est pas encore publié (Phase 10). Ce guide décrit l'environnement de test actuel (2026-11-10).
+> Ce guide décrit l'environnement de test (mis à jour le 2026-12-14 : instances dev et prod).
 
 ## 1. Script de déploiement
 
 `scripts/deploy-to-prod-server.sh` (Bash, Git Bash sous Windows) :
 
 1. compile Showtime et Phantasmon, et avec `--events` Events et son bundle (`./gradlew build bundleJar`) ;
-2. copie les jars dans chaque instance Prism Launcher `%USERPROFILE%/Minecraft/Phantasmon*` dont le dossier
-   `minecraft/mods/` contient déjà Phantasmon, seul ou en bundle (« Phantasmon - MystAria_ » et une
-   seconde instance, un compte de test chacune, lançables en même temps), après y avoir supprimé tous nos
+2. copie les jars dans chaque instance Prism Launcher `%USERPROFILE%/Minecraft/Phantasmon Dev*` dont le dossier
+   `minecraft/mods/` contient déjà Phantasmon, seul ou en bundle (« Phantasmon Dev - MystAria_ » et une
+   seconde instance dev, un compte de test chacune, lançables en même temps), après y avoir supprimé tous nos
    anciens jars (Phantasmon seul, Events seul, bundle, Showtime). Prism Launcher est portable dans
    `%USERPROFILE%/PrismLauncher` (hors AppData), son dossier d'instances réglé sur `%USERPROFILE%/Minecraft` ;
 3. avec `--events` (depuis le 2026-12-05), les instances reçoivent Showtime et le **bundle**
@@ -20,6 +20,10 @@
 ```bash
 ./scripts/deploy-to-prod-server.sh
 ```
+
+Depuis le 2026-12-14, une instance **prod** (« Phantasmon Prod - MystAria_ ») joue les versions publiées : le script
+n'y touche jamais. Elle vise le backend de la prod (`phantasmon.duckdns.org`), les instances dev celui du dev. À chaque
+release, ses jars sont remplacés à la main par ceux de la release (le bundle et Showtime), une fois la release faite.
 
 Le 2026-11-10 au soir, Events est réinstallé dans les deux instances (`--events`) pour tester son onglet du
 gestionnaire des hubs. Plus tôt le même jour, les tests se faisaient **sans Events** : Phantasmon seul, sur notre serveur Minecraft, avec
@@ -32,11 +36,12 @@ contient des chemins propres à la machine de développement) : il n'existe que 
 
 | Machine | Compte | Instance | Rôle |
 |---|---|---|---|
-| Développement (`192.0.2.10` sur Tailscale) | `MystAria_` | Phantasmon - MystAria_ (Prism Launcher) | Premier client |
-| Développement | second compte de test | seconde instance `Phantasmon - …` (Prism Launcher) | Second client, lancé en même temps |
+| Développement (`192.0.2.10` sur Tailscale) | `MystAria_` | Phantasmon Dev - MystAria_ (Prism Launcher) | Premier client |
+| Développement | second compte de test | seconde instance `Phantasmon Dev - …` (Prism Launcher) | Second client, lancé en même temps |
+| Développement | `MystAria_` | Phantasmon Prod - MystAria_ (Prism Launcher) | Versions publiées, backend de la prod, aucun serveur au lancement |
 | Serveur Ubuntu (`192.0.2.20`) | — | — | Backend + PostgreSQL (`guides/deploying-ubuntu.md` du dépôt Backend), et notre serveur Minecraft Cobblemon Academy (port 25565) où jouent les deux clients |
 
-Les deux clients doivent viser **le même backend** (celui du serveur Ubuntu) : `backend_url` de
+Les deux clients dev doivent viser **le même backend** (celui du serveur de dev) : `backend_url` de
 `config/phantasmon.json` dans chaque instance, modifiable dans les Réglages du menu H (ou Mod Menu → Configurer),
 pris en compte dès l'enregistrement.
 
