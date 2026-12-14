@@ -217,8 +217,8 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
 
 - [x] **The backend of the published version is on `main`** (the hosting guide links `main`): `migration-oracle`
       merged into `main` on 2026-12-04. Keep it so: merge the backend's work into `main` before each release.
-- [ ] Showtime 1.7.39 or later is published, in its current version.
-- [x] Phantasmon Events' `fabric.mod.json` accepts Phantasmon 0.2.0 (`>=0.2.0 <0.3.0`, BUG-12, 2026-12-07).
+- [ ] Showtime 1.8.0 or later is published, in its current version (Phantasmon 0.3.0 asks `>=1.8.0`).
+- [x] Phantasmon Events' `fabric.mod.json` accepts Phantasmon 0.3.0 (`>=0.3.0 <0.4.0`, 2026-12-14; BUG-12's trap).
 - [ ] Both files built as above, then checked in a **clean instance**: Fabric API + Cobblemon + Showtime + the
       **bundle only**, no resource pack. It launches (Mod Menu lists Phantasmon and Phantasmon Events), connects nowhere
       (H shows only Settings); with a test backend it logs in, opens the PC, sends a Ghost out, runs a battle against a

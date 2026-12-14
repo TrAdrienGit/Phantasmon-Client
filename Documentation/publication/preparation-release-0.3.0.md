@@ -17,8 +17,8 @@ journaux git (`git log v1.7.95..` et `git log v0.2.0..` dans chaque dépôt).
 | 4 | « Aucune ambiance » coupe l'ambiance d'un combat vu de loin | Showtime | fait, validé le 2026-12-14 |
 | 5 | Deux correctifs de performance | Showtime | fait, validé le 2026-12-14 |
 | 6 | Copie des sauvegardes de la prod vers le dev | Backend (scripts) | fait le 2026-12-14 (copie nocturne à vérifier) |
-| 7 | Feuille de route de Showtime à jour | Showtime | à faire |
-| 8 | Numéros de version et bornes de dépendance | tous | à faire |
+| 7 | Feuille de route de Showtime à jour | Showtime | fait le 2026-12-14 (Modrinth abandonné) |
+| 8 | Numéros de version et bornes de dépendance | tous | fait, validé le 2026-12-14 (1.8 et 0.3) |
 | 9 | `/maj-documentation` sur chaque dépôt | tous | à faire |
 | 10 | Release (dev puis prod) | tous | sur son ordre |
 
