@@ -20,7 +20,7 @@ journaux git (`git log v1.7.95..` et `git log v0.2.0..` dans chaque dépôt).
 | 7 | Feuille de route de Showtime à jour | Showtime | fait le 2026-12-14 (Modrinth abandonné) |
 | 8 | Numéros de version et bornes de dépendance | tous | fait, validé le 2026-12-14 (1.8 et 0.3) |
 | 9 | `/maj-documentation` sur chaque dépôt | tous | fait le 2026-12-14 (Showtime 9d4f852, Client 5c2d169, Backend 79d2045, Events 6fffa95, Site 5ed0b23) |
-| 10 | Release (dev puis prod) | tous | sur son ordre |
+| 10 | Release (dev puis prod) | tous | fait le 2026-12-14 : dev et prod en 0.3.0, CurseForge accepté, releases GitHub Showtime `v1.8.0`, Client, Events et Backend `v0.3.0` publiées |
 
 ## 1. BUG-14 : test des dates de tournoi instable
 
