@@ -3,7 +3,7 @@
   "phantasmon.auth.already_connected": "[Phantasmon] Already connected.",
   "phantasmon.auth.no_backend": "[Phantasmon] No backend address set: enter your community's in the Phantasmon menu (%s), Settings page, and save.",
   "phantasmon.auth.offline_unsupported": "[Phantasmon] Offline (cracked) accounts are not supported — a Microsoft/Mojang account is required.",
-  "phantasmon.auth.version_incompatible": "[Phantasmon] Your mod version is too old (minimum supported: %s). Please update via Modrinth/CurseForge.",
+  "phantasmon.auth.version_incompatible": "[Phantasmon] Your mod version is too old (minimum supported: %s). Please update via CurseForge.",
   "phantasmon.update.available": "[Phantasmon] New version available: %s.",
   "phantasmon.auth.mojang_failed": "[Phantasmon] Mojang refused your session: sign out of your Microsoft account in the launcher and back in, restart the game, then /phantasmon login.",
   "phantasmon.auth.network_error": "[Phantasmon] Could not reach the backend.",
