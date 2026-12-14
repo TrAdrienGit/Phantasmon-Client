@@ -18,7 +18,7 @@ combat de **Ghost Pokémon**, en dialogue avec le
 | Comprendre le code | [`architecture/client-architecture.md`](architecture/client-architecture.md) |
 | Savoir où en est le projet | [`project/status.md`](project/status.md), [`project/known-issues.md`](project/known-issues.md) |
 | Coder sur ce dépôt (humain ou agent IA) | [`agents/client-agent-context.md`](agents/client-agent-context.md) |
-| Publier le mod (Modrinth, CurseForge, GitHub) | [`publication/release-checklist.md`](publication/release-checklist.md) |
+| Publier le mod (CurseForge, GitHub) | [`publication/release-checklist.md`](publication/release-checklist.md) |
 
 ## Organisation
 
@@ -53,7 +53,7 @@ Documentation/
 │   ├── status.md                    avancement, non implémenté (miroir)
 │   ├── known-issues.md              bugs connus, TODO, dette technique, limites (miroir)
 │   └── development-journal.md       historique détaillé des passes de développement (§4.1 à §4.111)
-├── publication/                     page Modrinth / CurseForge (en anglais), liste de contrôle, audit des plateformes
+├── publication/                     page CurseForge (en anglais), liste de contrôle, audit des plateformes (Modrinth abandonné le 2026-12-14)
 ├── agents/
 │   └── client-agent-context.md      règles pour les agents IA qui codent ici
 └── research/

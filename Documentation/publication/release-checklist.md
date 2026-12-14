@@ -1,4 +1,7 @@
-# Publishing on Modrinth and CurseForge: release checklist
+# Publishing on CurseForge: release checklist
+
+> **CurseForge only (decided 2026-12-14).** Phantasmon (bundle and Phantasmon alone) is published on CurseForge;
+> publishing on Modrinth was dropped, as for Showtime. The Modrinth rows and sections below are kept for reference only.
 
 > **One project since 2026-12-04**: Phantasmon and Phantasmon Events are published as a single project,
 > « Phantasmon », with two files per version (decision below). This file and [`description.md`](description.md) cover
@@ -24,7 +27,7 @@ hosting guide linked from the page: `Phantasmon-Backend/Documentation/guides/sel
 | Icon | Made by hand by MystAria. |
 | Version (2026-12-06) | **0.2.0** for the first public release: `version` in `gradle.properties`, the same as the backend's `phantasmon.version.current`. |
 | Channel | **Beta**. |
-| Order | Cobblemon Battle Showtime first (1.7.39 or later, as `fabric.mod.json` requires; in its current version), then Phantasmon. |
+| Order | Cobblemon Battle Showtime first (1.8.0 or later, as `fabric.mod.json` requires; in its current version), then Phantasmon. |
 | Events content (2026-11-18) | League logo, Unown glyphs, type symbols, `ai/smogon_sets.json`, `ai/reborn_moves.json`: checked by the author, fine to publish. Pokémon Reborn credited in the description, Events' `NOTICE` and `fabric.mod.json`; its texts and graphics stay out of the jar. The betrayal game ships, presented as in development. |
 | « Phantasmon Additional Resources » pack (lobby music and Mega models, one pack since 2026-12-13) | Never on Modrinth / CurseForge (Mega Showdown models, CC BY-NC-SA, D-42): shared only on the community cloud and download page. The page says the new Megas keep their normal model without it. |
 
@@ -73,7 +76,7 @@ Checked against Modrinth's Content Rules (version of 2026-08-13), as for Showtim
 |---|---|
 | Fabric API | Required |
 | Cobblemon (1.8.1+) | Required |
-| Cobblemon Battle Showtime (1.7.39+) | Required |
+| Cobblemon Battle Showtime (1.8.0+) | Required |
 | Simple Voice Chat | Optional |
 | Mod Menu | Optional |
 | Cobblemon Battle Extras | Optional (compatible) |
@@ -226,8 +229,7 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
 - [ ] Follow `self-hosting.md` once on a blank machine (or a VM), module included, to check that a stranger can do it.
 - [x] GitHub releases (0.2.0, 2026-12-07), as in « GitHub releases » above: `v<P>` on Phantasmon-Client (Phantasmon alone), `v<E>` on
       Phantasmon-Events (bundle, Events alone, server module), `v<P>` on Phantasmon-Backend (backend jar).
-- [ ] Modrinth: create the project, upload the version with both files, tick the disclosures. Reviewed before going
-      public.
+- [-] Modrinth: dropped on 2026-12-14 (CurseForge only).
 - [x] CurseForge: create the project, upload the bundle, then Phantasmon alone as its additional file. Reviewed before
       going public. Published: <https://www.curseforge.com/minecraft/mc-mods/phantasmon>.
 - [ ] Every later version: GitHub releases as drafts (Client and Events, tag `v` + version) with the CurseForge text,

@@ -8,7 +8,7 @@
 | Fabric Loader | 0.18.1 ou plus récent |
 | Fabric API | 0.116.17+1.21.1 ou compatible |
 | Cobblemon | **1.8.1**, build Fabric (embarque `fabric-language-kotlin`, rien à ajouter) |
-| Cobblemon Battle Showtime | **1.7.39** ou plus récent (1.x), obligatoire : il met en scène les combats |
+| Cobblemon Battle Showtime | **1.8.0** ou plus récent (1.x), obligatoire : il met en scène les combats |
 | Java (pour jouer) | 21 |
 | Compte | **Compte Microsoft / Minecraft premium** : les comptes hors-ligne sont refusés |
 | Backend | L'adresse d'un backend Phantasmon, donnée par votre communauté (aucune par défaut) |

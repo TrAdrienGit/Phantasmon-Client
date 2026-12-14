@@ -25,7 +25,7 @@ This project has two files for each version:
 | **`phantasmon-<version>+events-<version>.jar`** (main file) | Phantasmon **and** the Events extension, in one jar | Players of a community that runs events, and organisers. This is the one launchers install. |
 | `phantasmon-<version>.jar` (additional file) | Phantasmon alone | Communities that only want the Ghosts, trades, battles and hubs. |
 
-Install **one** of the two, never both. Both need [Cobblemon Battle Showtime](https://modrinth.com/mod/cobblemon-battle-showtime)
+Install **one** of the two, never both. Both need [Cobblemon Battle Showtime](https://www.curseforge.com/minecraft/mc-addons/cobblemon-battle-showtime)
 (see [Dependencies](#dependencies)).
 
 ## Where it comes from, and who it is for
@@ -102,7 +102,7 @@ Pick **Ghost Battle** in the wheel. A lobby opens on both screens:
 - the intro, the arena and the music, from Cobblemon Battle Showtime.
 
 The battle runs in Cobblemon's engine with Cobblemon's battle screen and animations, staged by
-[Cobblemon Battle Showtime](https://modrinth.com/mod/cobblemon-battle-showtime): cinematic camera, intros, battle
+[Cobblemon Battle Showtime](https://www.curseforge.com/minecraft/mc-addons/cobblemon-battle-showtime): cinematic camera, intros, battle
 ambiances and your own music. Mega Evolution, Z-Moves and Terastallization are played and staged.
 
 **New Megas:** the Mega Evolutions of Pokémon Legends Z-A and Pokémon Champions (49 forms, their Mega Stones and new
@@ -292,7 +292,7 @@ Phantasmon is an online mod: it needs a backend, and it talks to it while you pl
 | [Fabric Loader](https://fabricmc.net/use/) | 0.18.1 or later, Minecraft 1.21.1, Java 21 |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | any for 1.21.1 |
 | [Cobblemon](https://modrinth.com/mod/cobblemon) | 1.8.1 or later |
-| [Cobblemon Battle Showtime](https://modrinth.com/mod/cobblemon-battle-showtime) | 1.7.39 or later (1.x) |
+| [Cobblemon Battle Showtime](https://www.curseforge.com/minecraft/mc-addons/cobblemon-battle-showtime) | 1.8.0 or later (1.x) |
 
 **Optional mods**
 

@@ -1,5 +1,8 @@
 # Audit de conformité : Modrinth et CurseForge (Phantasmon et Phantasmon Events)
 
+> Depuis le 2026-12-14, Phantasmon n'est publié que sur CurseForge : les points propres à Modrinth sont gardés pour
+> mémoire.
+
 > Fait le 2026-11-25, avant la première publication. Il confronte les deux mods, **tels qu'ils sont dans le code au
 > 2026-11-25**, aux règles des deux plateformes et aux règles de Minecraft que CurseForge applique aussi. Les
 > descriptions et listes de contrôle de publication datent du 2026-11-18 : plusieurs points ci-dessous viennent de ce
