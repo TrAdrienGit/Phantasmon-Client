@@ -1,7 +1,5 @@
 package com.mystaria.phantasmon.client.gui;
 
-import java.util.HashSet;
-
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
@@ -11,10 +9,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import com.cobblemon.mod.common.client.CobblemonClient;
 import com.cobblemon.mod.common.client.gui.pc.PCGUI;
-import com.cobblemon.mod.common.client.gui.pc.PCGUIConfiguration;
-import com.cobblemon.mod.common.client.storage.ClientPC;
 import com.cobblemon.mod.common.net.messages.server.storage.pc.UnlinkPlayerFromPCPacket;
 
 import com.mystaria.phantasmon.client.auth.AuthSession;
@@ -36,13 +31,16 @@ public final class PcSwap {
 	private PcSwap() {
 	}
 
-	/** Cobblemon's PC this Phantasmon PC came from: its button goes back to it, closing it unlinks the server's PC. */
-	public record Link(ClientPC pc) {
+	/**
+	 * Cobblemon's PC screen this Phantasmon PC came from: its button goes back to it, closing it unlinks the server's PC.
+	 * The screen itself is kept, not rebuilt: PCGUI's constructor changed between Cobblemon 1.8.1 and 1.8.4 (an extra
+	 * boolean), so calling it would break on one of the two Academy packs.
+	 */
+	public record Link(PCGUI gui) {
 
-		/** Back to Cobblemon's PC, on the box last viewed there. */
+		/** Back to Cobblemon's PC screen (re-initialised by Minecraft). */
 		public void back() {
-			Minecraft.getInstance().setScreen(new PCGUI(pc, CobblemonClient.INSTANCE.getStorage().getParty(),
-					new PCGUIConfiguration(), CobblemonClient.INSTANCE.getLastPcBoxViewed(), new HashSet<>()));
+			Minecraft.getInstance().setScreen(gui);
 		}
 
 		/** The Phantasmon PC is closed: the server lets go of the PC, as when Cobblemon's PC closes. */
@@ -92,7 +90,7 @@ public final class PcSwap {
 	}
 
 	private static void toPhantasmon(PCGUI gui) {
-		Minecraft.getInstance().setScreen(new PhantasmonPcScreen(pokemonClient, session, null, null, new Link(gui.getPc())));
+		Minecraft.getInstance().setScreen(new PhantasmonPcScreen(pokemonClient, session, null, null, new Link(gui)));
 	}
 
 	/** Cobblemon's grey relief, with two turquoise arrows: Cobblemon's PC ⇄ Phantasmon's. */

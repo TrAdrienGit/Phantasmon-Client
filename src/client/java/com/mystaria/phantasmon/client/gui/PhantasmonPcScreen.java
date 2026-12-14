@@ -1043,7 +1043,7 @@ public final class PhantasmonPcScreen extends PhantasmonCanvasScreen {
 		}
 		if (overSwap(mouseX, mouseY)) {
 			com.mystaria.phantasmon.client.audio.PhantasmonSounds.play(com.mystaria.phantasmon.client.audio.PhantasmonSounds.Sfx.PC_LOGOUT);
-			cobblemonPc.back(); // the server's PC link stays: Cobblemon's PC opens again on its last box
+			cobblemonPc.back(); // the server's PC link stays: Cobblemon's PC screen opens again
 			return true;
 		}
 		if (inside(x, y, IMPORT_X, IMPORT_Y, IMPORT_W, IMPORT_H)) {
