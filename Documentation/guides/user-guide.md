@@ -112,7 +112,10 @@ Méga-Raichu X/Y et Méga-Absol Z. Donnez sa Méga-Gemme au Pokémon dans l'édi
 Showdown) ; elles ne marchent que dans les combats Phantasmon, en format « Libre » ou Champions. Pour voir leurs modèles, activez
 le pack de ressources « Phantasmon Additional Resources », sur la page de téléchargement (il apporte aussi les musiques du
 hall et remplace « Phantasmon Megas » et « Phantasmon Resource Pack » ; sans lui, le Pokémon garde son modèle normal ; Heatran, Darkrai,
-Zeraora, Tatsugiri, Magearna et Zygarde n'ont pas encore de modèle).
+Zeraora, Tatsugiri, Magearna et Zygarde n'ont pas encore de modèle). Placez-le **au-dessus** du pack « CCC » dans la
+liste des packs actifs : avec Cobblemon 1.8.4 (Academy 1.1.1), il corrige Amphinobi (Greninja), que CCC 2.2 rend
+invisible ou fait planter le jeu en combat. Sur un ancien pack en Cobblemon 1.8.1, n'utilisez pas la version de ce pack sortie après le 2026-12-14 :
+Amphinobi y deviendrait invisible.
 
 **Formats Champions** (Champions OU, Champions UU, Champions National Dex) : les équipes suivent les règles de
 Pokémon Champions (Pokémon, objets, attaques et talents disponibles dans ce jeu, niveau 50, un même objet une seule
