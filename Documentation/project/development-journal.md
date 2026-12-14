@@ -2756,3 +2756,28 @@ Validé en jeu le 2026-12-12.
 - Les messages d'erreur du backend sur les hubs ne nomment plus de touche : « la page Hubs du menu Phantasmon ».
 
 Validé en jeu le 2026-12-12.
+
+### 4.118 Menu, musiques et replays (2026-12-13)
+
+- En-tête du menu : la Poké Ball de l'icône du mod et « Phantasmon · Menu principal ». Chaque onglet a une icône
+  16 × 16 ; un libellé trop long passe à la ligne. Les add-ons donnent la leur par le champ `icon` de `MenuPageEntry`.
+- Page Musique : morceaux rangés par jeu, comme dans Showtime (nom complet, nombre de morceaux actifs, interrupteur
+  pour tout le jeu, repli mémorisé).
+- Les packs de musiques du lobby et des modèles Méga ne font plus qu'un : « Phantasmon Additional Resources ».
+- Replays : le bouton retour de Cobblemon terminait le combat sans le paquet de fin qu'attend Showtime ; l'ambiance
+  et les blocs masqués restaient. Il est masqué (`BattleBackButtonReplayMixin`), et la fermeture d'un replay envoie
+  toujours ce paquet.
+
+Validé en jeu le 2026-12-13.
+
+### 4.119 Préparation de la release 0.3.0 (2026-12-13 au 2026-12-14)
+
+Plan suivi point par point : `publication/preparation-release-0.3.0.md`.
+
+- BUG-14 (test de dates de tournoi instable), BUG-7 (tests qui lisaient un vieux cache Showdown local ; catalogue
+  ramené à 52 formats) et BUG-15 (hubs miroirs qui ne revenaient pas après une reconnexion) corrigés.
+- Copie quotidienne, à sens unique, des sauvegardes de la prod vers le serveur de dev (compte en lecture seule).
+- Versions : Phantasmon et Events 0.3.0, backend 0.3.0, Showtime 1.8.0 ; Phantasmon exige Showtime `>=1.8.0`, Events
+  accepte Phantasmon `>=0.3.0 <0.4.0`.
+
+Validé en jeu le 2026-12-14.

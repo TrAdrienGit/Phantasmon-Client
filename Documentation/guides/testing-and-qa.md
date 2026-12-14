@@ -20,6 +20,23 @@ relèvent de la recette manuelle ci-dessous (choix assumé du CAD Partie 4).
 | `version/VersionCompatibilityTest` | Comparaison de versions |
 | `trade/LiveTradeStateTest` | Miroir de l'état d'échange en direct |
 | `network/GsonUuidSanityTest` | Un `UUID` est sérialisé en chaîne par Gson (garde-fou permanent) |
+| `pokemon/showdown/ShowdownExporterTest` | Export au format de Showdown (valeurs implicites omises, Puissance Cachée) |
+| `pokemon/showdown/ShowdownFullTeamTest` | Une équipe complète de six importée d'un bloc |
+| `pokemon/showdown/ShowdownMegaImportTest` | Un Méga importé devient sa forme de base avec un talent de la base |
+| `pokemon/showdown/HyphenatedSpeciesTest` | Espèces et formes à tiret |
+| `pokemon/VirtualItemsTest` | Cristaux Z tenus « virtuellement » reconnus |
+| `pokemon/CobblemonDataVersionTest` | Version des données de Cobblemon (métadonnées de build ignorées) |
+| `pokemon/AnimationCyclesTest` | Une animation ponctuelle qui boucle s'arrête après un cycle |
+| `battle/ChoiceRollbackTest` | Un choix refusé retire ce qu'il avait ajouté (BUG-9) |
+| `battle/RelayedPacketPolicyTest` | Paquets du client hôte acceptés ou refusés |
+| `battle/IllusionVisualTest` | Déguisement d'Illusion transmis par le relais |
+| `hub/HubCoordinatesTest` | Passage des coordonnées du hub à celles d'une ancre |
+| `hub/HubSchematicTest` | Lecture des schematics (Litematica, régions de taille négative) |
+| `replay/ReplayFileTest` | Fichier de replay relu, tronqué ou invalide |
+| `network/BackendUrlFileTest` | `config/phantasmon.json` : absent, valide, vide ou invalide |
+| `network/CommunityBackendTest` | Offre du backend communautaire sur Cobblemon Academy seulement |
+| `network/OutageTimerTest` | Un message par panne du backend, pas pour une courte coupure |
+| `version/UpdateCheckTest` | Annonce d'une version plus récente |
 
 Le jeu de sources `client` est branché sur les tests dans `build.gradle`. Toute nouvelle logique sans dépendance à
 Minecraft doit être extraite dans une classe testable et couverte.

@@ -30,7 +30,7 @@ Racine : `com.mystaria.phantasmon.client`.
 | Paquet | Responsabilité | Classes principales |
 |---|---|---|
 | (racine) | Point d'entrée, câblage des événements, touches | `PhantasmonClient`, `PhantasmonKeybinds` |
-| `auth` | Handshake de version, preuve Mojang, JWT en mémoire, renouvellement | `AuthService`, `AuthSession`, `SessionRefreshScheduler` |
+| `auth` | Handshake de version, preuve Mojang, JWT en mémoire, renouvellement ; suppression du compte par le joueur (D-45) | `AuthService`, `AuthSession`, `SessionRefreshScheduler`, `AccountClient` |
 | `network` | Client REST JSON, client WebSocket, DTO communs, traduction des codes d'erreur, ping de santé | `BackendConfig`, `BackendJsonClient`, `PhantasmonWebSocketClient`, `BackendErrorMessages`, `BackendHealthPinger`, `PingToggle`, `BackendGate` (rien n'agit sans adresse de backend) |
 | `command` | Arbre Brigadier `/phantasmon …` | `PhantasmonCommands` |
 | `pokemon` | REST Pokémon, ouverture du PC, natures, Puissance Cachée, sexe, objets de combat et objets virtuels, types de boîtes, apparences (TODO-37), version des données Cobblemon | `PokemonClient`, `PcOpener`, `NatureModifiers`, `HiddenPowerCalculator`, `PokemonGender`, `CobblemonHeldItems`, `VirtualItems`, `PcBoxTypes`, `PokemonLook`, `LookTextures`, `CobblemonDataVersion` |
