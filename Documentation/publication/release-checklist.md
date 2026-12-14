@@ -103,6 +103,17 @@ Build with JDK 25, in this order:
 - CurseForge: upload the bundle as the file, then add Phantasmon alone as an additional file of it.
 - The first lines of each version's changelog say which file is which (see below).
 
+### Changelog 0.3.1
+
+Released 2026-12-14 (Events 0.3.1, Showtime 1.8.0, backend unchanged at 0.3.0): Cobblemon 1.8.4 support (Cobblemon
+Academy 1.1.1). Built as 0.3.0 was. Events 0.3.1 has no change of its own: its version rises so that its new version
+notice (D-46) sees the new bundle. The full notes and the CurseForge texts are on the two GitHub releases.
+
+- Phantasmon: going back from the Phantasmon PC to Cobblemon's PC no longer crashes on Cobblemon 1.8.4 (`PCGUI`'s
+  constructor changed).
+- « Phantasmon Additional Resources » 1.0.2 (download page only): Greninja's poser and animations from Cobblemon 1.8.4,
+  over those of CCC 2.2 (LIM-16). For Cobblemon 1.8.4 only.
+
 ### Changelog 0.3.0
 
 Released 2026-12-14 at exactly 0.3.0 (Events 0.3.0, Showtime 1.8.0): built with `./gradlew check publishToMavenLocal
@@ -253,7 +264,7 @@ In-game captures only, 1920×1080 if you can, HUD hidden (F1) where it helps:
       (H shows only Settings); with a test backend it logs in, opens the PC, sends a Ghost out, runs a battle against a
       second account, and the Tournaments page opens. Then the same with **Phantasmon alone**.
 - [ ] Follow `self-hosting.md` once on a blank machine (or a VM), module included, to check that a stranger can do it.
-- [x] GitHub releases (0.2.0, 2026-12-07; 0.3.0, 2026-12-14), as in « GitHub releases » above: `v<P>` on Phantasmon-Client (Phantasmon alone), `v<E>` on
+- [x] GitHub releases (0.2.0, 2026-12-07; 0.3.0 and 0.3.1, 2026-12-14), as in « GitHub releases » above: `v<P>` on Phantasmon-Client (Phantasmon alone), `v<E>` on
       Phantasmon-Events (bundle, Events alone, server module), `v<P>` on Phantasmon-Backend (backend jar).
 - [-] Modrinth: dropped on 2026-12-14 (CurseForge only).
 - [x] CurseForge: create the project, upload the bundle, then Phantasmon alone as its additional file. Reviewed before
