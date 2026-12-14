@@ -103,7 +103,33 @@ Build with JDK 25, in this order:
 - CurseForge: upload the bundle as the file, then add Phantasmon alone as an additional file of it.
 - The first lines of each version's changelog say which file is which (see below).
 
-### Changelog
+### Changelog 0.3.0
+
+Released 2026-12-14 at exactly 0.3.0 (Events 0.3.0, Showtime 1.8.0): built with `./gradlew check publishToMavenLocal
+uploadToCloud` (Events: `check bundleJar uploadToCloud`), which skip the local version bump.
+
+```
+Phantasmon 0.3.0: account deletion and privacy, new version notices, a clean stop when the backend session ends, and a reworked menu.
+
+**Requires:** Minecraft 1.21.1, Fabric Loader 0.18.1+, Fabric API, Cobblemon 1.8.1, Cobblemon Battle Showtime 1.8.0+, and a Phantasmon backend (v0.3.0).
+
+**What's new**
+- Settings: log out and clear the backend address, or also delete your account and all your data for good; a Privacy tab says what the backend knows about you (see `PRIVACY.md`)
+- A chat notice, once per game launch, when a newer Phantasmon is out, with the CurseForge link (can be turned off in Settings)
+- On Cobblemon Academy, players without a backend address are offered the community's in one click
+- When the backend session ends (address cleared or changed, account deleted, session expired, or 30 s without connection), every Phantasmon feature stops at once, and comes back on reconnection
+- Messages that send you to the Phantasmon menu name the key you bound to it
+- The menu has an emblem, a title and an icon on every tab; the Music page is grouped by game under foldable headers
+- One resource pack, "Phantasmon Additional Resources" (lobby music and Mega models), replaces the two former ones
+- Battles: Zoroark's Illusion disguises show on the field; one-off animations no longer loop; a battle seen from afar keeps its field on the send-out spots
+- Lobby formats follow Showdown: 52 formats, Champions Doubles is now Champions Doubles OU
+- Replays: Cobblemon's back button is hidden during playback (it left the ambiance in the world); close with the replay's own ✕
+
+**Files**
+- `phantasmon-0.3.0.jar`: Phantasmon alone. If you also want Phantasmon Events, take the bundle from the Phantasmon Events release instead, and never install both.
+```
+
+### Changelog 0.2.0 (first public release)
 
 ```
 First public release.
