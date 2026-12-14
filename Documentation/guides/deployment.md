@@ -6,11 +6,16 @@
 
 `scripts/deploy-to-prod-server.sh` (Bash, Git Bash sous Windows) :
 
-1. compile Showtime et Phantasmon (et Events avec `--events`) ;
-2. copie leurs jars dans chaque instance CurseForge locale « Cobblemon Academy 2.0 - … » dont le dossier `mods/`
-   contient déjà Phantasmon (« … - MystAria_ » et « … - TestPlayer2 »), en supprimant seulement leurs anciens jars ;
-3. sans `--events`, retire le jar de Phantasmon Events de ces instances : elles ont exactement ce que le déploiement
-   installe. Events (D-41) demande aussi son module dans le backend (`deploy-ubuntu.sh`, sans `--no-events`).
+1. compile Showtime et Phantasmon, et avec `--events` Events et son bundle (`./gradlew build bundleJar`) ;
+2. copie les jars dans chaque instance Prism Launcher `%USERPROFILE%/Minecraft/Phantasmon*` dont le dossier
+   `minecraft/mods/` contient déjà Phantasmon, seul ou en bundle (« Phantasmon - MystAria_ » et une
+   seconde instance, un compte de test chacune, lançables en même temps), après y avoir supprimé tous nos
+   anciens jars (Phantasmon seul, Events seul, bundle, Showtime). Prism Launcher est portable dans
+   `%USERPROFILE%/PrismLauncher` (hors AppData), son dossier d'instances réglé sur `%USERPROFILE%/Minecraft` ;
+3. avec `--events` (depuis le 2026-12-05), les instances reçoivent Showtime et le **bundle**
+   `phantasmon-<P>+events-<E>.jar`, le fichier principal publié (Events avec Phantasmon imbriqué) : on teste ce que
+   les joueurs installent. Sans `--events`, elles reçoivent Showtime et Phantasmon seul. Events (D-41) demande aussi
+   son module dans le backend (`deploy-ubuntu.sh`, sans `--no-events`).
 
 ```bash
 ./scripts/deploy-to-prod-server.sh

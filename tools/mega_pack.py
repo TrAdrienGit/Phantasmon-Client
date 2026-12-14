@@ -42,7 +42,7 @@ CACHE = os.path.join(BUILD, "mega-pack-cache")
 OUT = os.path.join(BUILD, "phantasmon-megas")
 OUT_ZIP = os.path.join(BUILD, "phantasmon-megas.zip")
 INSTANCE_PACKS = os.environ.get("PHANTASMON_RESOURCEPACKS") or os.path.expanduser(
-    "~/Minecraft/Phantasmon/resourcepacks")
+    "~/Minecraft/Phantasmon - MystAria_/minecraft/resourcepacks")
 INSTALL_NAME = "Phantasmon Additional Resources"
 # What --install owns in that pack; the rest (lobby music, pack.mcmeta, README) is left as it is.
 INSTALLED = ("assets/cobblemon", "CREDITS.txt", "LICENSE.md")
